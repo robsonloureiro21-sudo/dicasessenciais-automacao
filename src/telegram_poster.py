@@ -47,8 +47,11 @@ def montar_caption(r: Receita) -> str:
     """Monta a legenda da foto. Limite Telegram: 1024 caracteres."""
     partes = [f"🍰 *{_escape(r.titulo)}*"]
     if r.descricao:
+        desc = r.descricao.strip()
+        if desc:
+            desc = desc[0].upper() + desc[1:]
         partes.append("")
-        partes.append(_escape(r.descricao))
+        partes.append(_escape(desc))
     partes.append("")
     partes.append(f"👉 [Ver receita completa]({r.url})")
     partes.append("")
