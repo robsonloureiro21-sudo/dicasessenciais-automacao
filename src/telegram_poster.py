@@ -91,6 +91,23 @@ def postar_receita(r: Receita, *, bot_token: str, channel_id: str, sessao: reque
     return data
 
 
+def enviar_mensagem(texto: str, *, bot_token: str, channel_id: str, sessao: requests.Session | None = None) -> dict:
+    """Envia uma mensagem de texto simples (sem foto) ao canal."""
+    s = sessao or _sessao()
+    url = TG_API.format(token=bot_token, method="sendMessage")
+    payload = {
+        "chat_id": channel_id,
+        "text": texto,
+        "parse_mode": "Markdown",
+        "disable_web_page_preview": True,
+    }
+    resp = s.post(url, data=payload, timeout=HTTP_TIMEOUT)
+    data = resp.json()
+    if not data.get("ok"):
+        raise RuntimeError(f"Telegram rejeitou a mensagem: {data}")
+    return data
+
+
 def validar_bot(bot_token: str, sessao: requests.Session | None = None) -> dict:
     """Confirma que o token funciona e retorna infos do bot."""
     s = sessao or _sessao()
