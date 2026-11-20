@@ -16,13 +16,31 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+import time
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 from sitemap_reader import Receita, get_receitas
 
 TG_API = "https://api.telegram.org/bot{token}/{method}"
-HTTP_TIMEOUT = 30
+HTTP_TIMEOUT = 60  # segundos; Telegram pode ficar lento em picos
+
+
+def _sessao() -> requests.Session:
+    """Sessão com retry automático em erros transitórios."""
+    s = requests.Session()
+    retry = Retry(
+        total=4,
+        backoff_factor=2,  # 2s, 4s, 8s, 16s entre tentativas
+        status_forcelist=(500, 502, 503, 504, 429),
+        allowed_methods=frozenset(["GET", "POST"]),
+    )
+    adapter = HTTPAdapter(max_retries=retry)
+    s.mount("https://", adapter)
+    s.mount("http://", adapter)
+    return s
 
 
 def montar_caption(r: Receita) -> str:
@@ -48,11 +66,12 @@ def _escape(texto: str) -> str:
     return (texto or "").replace("*", "·").replace("_", " ").replace("`", "'").replace("[", "(").replace("]", ")")
 
 
-def postar_receita(r: Receita, *, bot_token: str, channel_id: str) -> dict:
+def postar_receita(r: Receita, *, bot_token: str, channel_id: str, sessao: requests.Session | None = None) -> dict:
     """Posta a receita no canal como foto + caption. Retorna o JSON do Telegram."""
     if not r.imagem:
         raise ValueError(f"Receita sem imagem (og:image): {r.url}")
 
+    s = sessao or _sessao()
     caption = montar_caption(r)
     url = TG_API.format(token=bot_token, method="sendPhoto")
     payload = {
@@ -62,16 +81,17 @@ def postar_receita(r: Receita, *, bot_token: str, channel_id: str) -> dict:
         "parse_mode": "Markdown",
         "disable_notification": False,
     }
-    resp = requests.post(url, data=payload, timeout=HTTP_TIMEOUT)
+    resp = s.post(url, data=payload, timeout=HTTP_TIMEOUT)
     data = resp.json()
     if not data.get("ok"):
         raise RuntimeError(f"Telegram rejeitou o post: {data}")
     return data
 
 
-def validar_bot(bot_token: str) -> dict:
+def validar_bot(bot_token: str, sessao: requests.Session | None = None) -> dict:
     """Confirma que o token funciona e retorna infos do bot."""
-    resp = requests.get(TG_API.format(token=bot_token, method="getMe"), timeout=HTTP_TIMEOUT)
+    s = sessao or _sessao()
+    resp = s.get(TG_API.format(token=bot_token, method="getMe"), timeout=HTTP_TIMEOUT)
     data = resp.json()
     if not data.get("ok"):
         raise RuntimeError(f"Token inválido: {data}")
