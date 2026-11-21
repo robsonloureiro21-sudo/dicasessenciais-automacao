@@ -209,7 +209,8 @@ def postar_imagem(
     caption = montar_caption(receita)
 
     # Baixa, redimensiona pra 1080x1350 e faz upload da imagem final.
-    imagem = preparar_para_fanpage(receita.imagem, fundo_blur=True)
+    # Padrão "cor_dominante" reproduz o estilo que o Robson já usava manualmente.
+    imagem = preparar_para_fanpage(receita.imagem, tipo_fundo="cor_dominante")
 
     s = sessao or _sessao()
     url = FB_API.format(path=f"{page_id}/photos")

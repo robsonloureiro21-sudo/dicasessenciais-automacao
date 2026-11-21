@@ -11,7 +11,9 @@ nem distorcer proporções.
 from __future__ import annotations
 
 import io
+from collections import Counter
 from dataclasses import dataclass
+from typing import Literal
 
 import requests
 from PIL import Image, ImageFilter
@@ -20,8 +22,9 @@ from PIL import Image, ImageFilter
 FB_FEED_W = 1080
 FB_FEED_H = 1350
 
-# Cor padrão do padding se nenhuma outra for escolhida.
 PADDING_BRANCO = (255, 255, 255)
+
+TipoFundo = Literal["blur", "cor_dominante", "branco"]
 
 
 @dataclass
@@ -42,19 +45,31 @@ def _baixar(url: str) -> Image.Image:
     return img
 
 
+def _cor_dominante(img: Image.Image, amostra: int = 32) -> tuple[int, int, int]:
+    """Retorna o pixel RGB mais comum da imagem (versão reduzida pra ser
+    rápida). Boa pra pegar a cor "chefe" de uma foto de comida.
+    """
+    pequena = img.resize((amostra, amostra), Image.Resampling.LANCZOS)
+    pixels = list(pequena.getdata())
+    cor = Counter(pixels).most_common(1)[0][0]
+    if len(cor) > 3:
+        cor = cor[:3]
+    return cor
+
+
 def _ajustar_para_vertical(
     img: Image.Image,
     largura: int = FB_FEED_W,
     altura: int = FB_FEED_H,
     *,
-    fundo_blur: bool = True,
+    tipo_fundo: TipoFundo = "cor_dominante",
 ) -> Image.Image:
-    """Escala a imagem pra caber em largura x altura mantendo proporção,
-    centraliza e completa o espaço vazio.
+    """Escala pra caber em largura x altura, centraliza e preenche o
+    espaço vazio conforme tipo_fundo.
 
-    Se fundo_blur=True, o fundo é uma versão BORRADA + ESCURECIDA da
-    própria imagem (cinematográfico, usado por grandes marcas de comida).
-    Se False, usa fundo branco liso.
+    - "blur": versão borrada + escurecida da própria imagem (cinematográfico)
+    - "cor_dominante": cor mais presente na imagem (estilo "hard edge" do Robson)
+    - "branco": branco liso (estilo instagram)
     """
     orig_w, orig_h = img.size
     escala = min(largura / orig_w, altura / orig_h)
@@ -62,37 +77,37 @@ def _ajustar_para_vertical(
     nova_h = int(round(orig_h * escala))
     thumb = img.resize((nova_w, nova_h), Image.Resampling.LANCZOS)
 
-    # Base com as dimensões-alvo
-    if fundo_blur:
-        # Usa a mesma imagem ampliada/cortada + blur pesado como fundo
+    if tipo_fundo == "blur":
         fundo = img.copy()
-        # cover: escala pra preencher todo o canvas, cortando o excesso
         esc_cover = max(largura / orig_w, altura / orig_h)
         fw = int(round(orig_w * esc_cover))
         fh = int(round(orig_h * esc_cover))
         fundo = fundo.resize((fw, fh), Image.Resampling.LANCZOS)
-        # crop central
         esq = (fw - largura) // 2
         top = (fh - altura) // 2
         fundo = fundo.crop((esq, top, esq + largura, top + altura))
         fundo = fundo.filter(ImageFilter.GaussianBlur(radius=60))
-        # escurece 35% pra dar contraste com a thumb no centro
         fundo = Image.eval(fundo, lambda p: int(p * 0.65))
         base = fundo
-    else:
+    elif tipo_fundo == "cor_dominante":
+        base = Image.new("RGB", (largura, altura), _cor_dominante(img))
+    else:  # "branco"
         base = Image.new("RGB", (largura, altura), PADDING_BRANCO)
 
-    # Cola a thumb centralizada
     offset_x = (largura - nova_w) // 2
     offset_y = (altura - nova_h) // 2
     base.paste(thumb, (offset_x, offset_y))
     return base
 
 
-def preparar_para_fanpage(url_imagem: str, *, fundo_blur: bool = True) -> ImagemProcessada:
+def preparar_para_fanpage(
+    url_imagem: str,
+    *,
+    tipo_fundo: TipoFundo = "cor_dominante",
+) -> ImagemProcessada:
     """Download + resize + pad pra 1080x1350. Retorna bytes JPEG prontos pra upload."""
     img = _baixar(url_imagem)
-    final = _ajustar_para_vertical(img, fundo_blur=fundo_blur)
+    final = _ajustar_para_vertical(img, tipo_fundo=tipo_fundo)
     buf = io.BytesIO()
     final.save(buf, format="JPEG", quality=90, optimize=True)
     return ImagemProcessada(bytes=buf.getvalue(), mime="image/jpeg", nome="receita.jpg")
@@ -101,12 +116,15 @@ def preparar_para_fanpage(url_imagem: str, *, fundo_blur: bool = True) -> Imagem
 if __name__ == "__main__":
     import sys
     if len(sys.argv) < 2:
-        print("Uso: python image_utils.py <url_imagem> [--sem-blur]")
+        print("Uso: python image_utils.py <url_imagem> [--fundo=blur|cor_dominante|branco]")
         sys.exit(1)
     url = sys.argv[1]
-    blur = "--sem-blur" not in sys.argv
-    img = preparar_para_fanpage(url, fundo_blur=blur)
-    saida = "/tmp/preview_fanpage.jpg"
+    tipo_fundo: TipoFundo = "cor_dominante"
+    for arg in sys.argv[2:]:
+        if arg.startswith("--fundo="):
+            tipo_fundo = arg.split("=", 1)[1]  # type: ignore
+    img = preparar_para_fanpage(url, tipo_fundo=tipo_fundo)
+    saida = f"/tmp/preview_fanpage_{tipo_fundo}.jpg"
     with open(saida, "wb") as f:
         f.write(img.bytes)
-    print(f"Imagem 1080x1350 gerada em {saida} ({len(img.bytes) // 1024} KB)")
+    print(f"Imagem 1080x1350 ({tipo_fundo}) gerada em {saida} ({len(img.bytes) // 1024} KB)")
