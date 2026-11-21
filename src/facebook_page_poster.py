@@ -220,6 +220,16 @@ def postar_imagem(
     data = resp.json()
     if "error" in data:
         raise RuntimeError(f"Facebook rejeitou o post: {data['error']}")
+
+    # Logo depois de postar, a página curte o próprio post pra dar o
+    # empurrão inicial ao algoritmo. Falha aqui não deve derrubar o post —
+    # já postou, se não conseguir curtir é só uma perda marginal.
+    post_id_para_like = data.get("post_id") or data.get("id")
+    if post_id_para_like:
+        try:
+            curtir_post(str(post_id_para_like), page_token=page_token, sessao=s)
+        except Exception as exc:  # noqa: BLE001
+            print(f"  aviso: falha ao curtir o post {post_id_para_like}: {exc}")
     return data
 
 
@@ -238,6 +248,27 @@ def postar_comentario(
     data = resp.json()
     if "error" in data:
         raise RuntimeError(f"Facebook rejeitou o comentário: {data['error']}")
+    return data
+
+
+def curtir_post(
+    post_id: str,
+    *,
+    page_token: str,
+    sessao: requests.Session | None = None,
+) -> dict:
+    """Curte um post na Fanpage. A própria Page vira o 1º like.
+
+    Esse "seed like" dá um empurrão inicial ao algoritmo do Facebook —
+    o post sai da linha de base de 0 interações, o que historicamente
+    aumenta o alcance orgânico inicial.
+    """
+    s = sessao or _sessao()
+    url = FB_API.format(path=f"{post_id}/likes")
+    resp = s.post(url, data={"access_token": page_token}, timeout=HTTP_TIMEOUT)
+    data = resp.json()
+    if "error" in data:
+        raise RuntimeError(f"Facebook rejeitou o like: {data['error']}")
     return data
 
 
