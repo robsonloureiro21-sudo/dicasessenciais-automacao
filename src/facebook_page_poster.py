@@ -21,7 +21,15 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-from fb_pools import CAPTIONS_CURTOS, CTAS_COMENTARIO
+from fb_pools import (
+    CAPTIONS_FIXAS,
+    PALAVRAS_CONEXAO,
+    TERMOS_INTERACAO,
+    URL_BASE_BUSCA,
+    URL_LEAD_MAGNET,
+    VERBOS_ACAO,
+    VERBOS_RESULTADO,
+)
 from sitemap_reader import Receita, _enrich, get_receitas
 
 FB_API = "https://graph.facebook.com/v21.0/{path}"
@@ -46,49 +54,137 @@ def _sessao() -> requests.Session:
     return s
 
 
-def montar_caption(receita: Receita, *, seed: int | None = None) -> str:
-    """Caption curto com "Ingredientes:" seguido da descrição.
+def _extrair_nome_curto(slug: str, max_palavras: int = 5) -> str:
+    """Devolve o nome da receita em 3-5 palavras ("Kibe de forno", "Cuca
+    Royal fofinha"). Para no primeiro delimitador que não faça sentido ou
+    quando bater o limite de palavras.
+    """
+    palavras = slug.replace("_", "-").split("-")
+    if not palavras:
+        return slug
+    escolhidas = palavras[:max_palavras]
+    # Title case, mas mantém palavras de conexão em minúscula no meio
+    resultado = []
+    for i, p in enumerate(escolhidas):
+        if i > 0 and p.lower() in PALAVRAS_CONEXAO:
+            resultado.append(p.lower())
+        else:
+            resultado.append(p.capitalize())
+    return " ".join(resultado)
 
-    O caption completo é longo o bastante para o Facebook truncar e mostrar
-    o botão "Ver mais" — só a primeira linha ("Anote essa receita") e o
-    começo da segunda ("Ingredient...") ficam visíveis no feed.
+
+def _termo_de_busca(slug: str) -> str:
+    """Primeira palavra significativa do slug, pra usar em ?s=termo.
+    Ex.: "pudim-de-morango" -> "pudim"; "bolo-de-leite-condensado" -> "bolo".
+    """
+    partes = slug.replace("_", "-").split("-")
+    for p in partes:
+        if p and p.lower() not in PALAVRAS_CONEXAO:
+            return p.lower()
+    return slug.split("-", 1)[0]
+
+
+def _termo_de_busca_expandido(slug: str, n_palavras: int = 2) -> str:
+    """Primeiras N palavras significativas do slug, com "+" separando (padrão
+    de query string do WordPress). Ex.: "batata-gratinada" -> "batata+gratinada".
+    """
+    partes = slug.replace("_", "-").split("-")
+    termos: list[str] = []
+    for p in partes:
+        if not p:
+            continue
+        if p.lower() in PALAVRAS_CONEXAO and termos:
+            # inclui conexão só se já tem pelo menos uma palavra válida
+            termos.append(p.lower())
+            continue
+        if p.lower() in PALAVRAS_CONEXAO:
+            continue
+        termos.append(p.lower())
+        if len([t for t in termos if t not in PALAVRAS_CONEXAO]) >= n_palavras:
+            break
+    return "+".join(termos) if termos else _termo_de_busca(slug)
+
+
+def _escolher_caption_curto(receita: Receita, rng: random.Random) -> str:
+    """50% chance de usar caption fixa ("Anote essa receita"), 50% usa o
+    nome curto extraído do slug ("Kibe de forno")."""
+    if rng.random() < 0.5:
+        return rng.choice(CAPTIONS_FIXAS)
+    return _extrair_nome_curto(receita.slug)
+
+
+def _gerar_cta_comentario(rng: random.Random) -> str:
+    """Combina os 3 componentes do CTA. Ex.: "Diga EU e receba a receita aqui 👇👇👇".
+    Combinações: 8 x 7 x 5 = 280 variações teóricas.
+    """
+    v1 = rng.choice(VERBOS_ACAO)
+    termo = rng.choice(TERMOS_INTERACAO)
+    v2 = rng.choice(VERBOS_RESULTADO)
+    return f"{v1} {termo} e {v2} a receita aqui 👇👇👇"
+
+
+def montar_caption(receita: Receita, *, seed: int | None = None) -> str:
+    """Caption curto do post. SEMPRE seguido de "Ingredient...Ver mais"
+    na linha de baixo, que faz o Facebook truncar e mostrar o botão.
+
+    Padrão (baseado nos exemplos reais do Robson):
+        <linha 1: curto, 2-5 palavras>
+        Ingredient...
+
+    O texto total precisa passar de ~280 chars pro Facebook mostrar o
+    botão "Ver mais" de fato, então a descrição da receita é concatenada
+    depois como filler (visível só pra quem clica em "Ver mais").
     """
     rng = random.Random(seed) if seed is not None else random
-    chamada = rng.choice(CAPTIONS_CURTOS)
+    chamada = _escolher_caption_curto(receita, rng)
     descricao = (receita.descricao or receita.titulo).strip()
     if descricao:
         descricao = descricao[0].upper() + descricao[1:]
 
-    partes = [chamada, "", "Ingredientes:", descricao]
+    # Linha 1 = chamada curta (visível no feed)
+    # Linha 2 = "Ingredient..." (visível no feed, cria curiosidade)
+    # Linhas 3+ = descricao completa (escondida sob "Ver mais")
+    partes = [chamada, "Ingredient...", "", descricao]
     caption = "\n".join(partes)
 
-    # Garante o truncamento: se por acaso a descricao for muito curta,
-    # completa com um teaser padrao.
     if len(caption) < CAPTION_MIN_CHARS:
-        padding = (
+        caption += (
             "\n\nReceita completa, com modo de preparo e dicas, no link"
-            " abaixo nos comentários — você vai amar essa!"
+            " nos comentários — você vai amar essa!"
         )
-        caption = caption + padding
     return caption
 
 
+def _gerar_link(receita: Receita, rng: random.Random) -> str:
+    """Escolhe o link a partir do slug.
+
+    Distribuição (anti-padrão):
+      50% — busca ampla: ?s={primeira palavra}    (ex.: "pudim")
+      20% — busca média: ?s={duas palavras}       (ex.: "batata+gratinada")
+      20% — página de captura (lead magnet)        (/dicas-receitasvip/)
+      10% — URL direta da receita                  (SEO/link juice)
+
+    A estratégia de SEARCH LINK é intencional: o WordPress lista múltiplas
+    receitas na busca, aumenta pageview e receita de AdSense.
+    """
+    r = rng.random()
+    if r < 0.5:
+        termo = _termo_de_busca(receita.slug)
+        return URL_BASE_BUSCA.format(termo=termo)
+    if r < 0.7:
+        termo = _termo_de_busca_expandido(receita.slug, n_palavras=2)
+        return URL_BASE_BUSCA.format(termo=termo)
+    if r < 0.9:
+        return URL_LEAD_MAGNET
+    return receita.url
+
+
 def montar_comentario(receita: Receita, *, seed: int | None = None) -> str:
-    """Primeiro comentário com CTA + link (postado 2-3h depois do post)."""
+    """Primeiro comentário com CTA + link, postado 2-3h depois do post."""
     rng = random.Random(seed) if seed is not None else random
-    cta = rng.choice(CTAS_COMENTARIO)
+    cta = _gerar_cta_comentario(rng)
     link = _gerar_link(receita, rng)
     return f"{cta}\n{link}"
-
-
-def _gerar_link(receita: Receita, rng: random.Random) -> str:
-    """Varia entre URL direta e URL de busca no blog, anti-spam."""
-    # 80% das vezes manda link direto (melhor pra SEO/AdSense)
-    # 20% manda link de busca (?s=termo) — variação anti-padrão
-    if rng.random() < 0.8:
-        return receita.url
-    termo = receita.slug.split("-", 1)[0]
-    return f"https://dicasessenciais.net/?s={termo}"
 
 
 def postar_imagem(
