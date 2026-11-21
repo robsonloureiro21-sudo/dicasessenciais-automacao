@@ -54,23 +54,39 @@ def _sessao() -> requests.Session:
     return s
 
 
-def _extrair_nome_curto(slug: str, max_palavras: int = 5) -> str:
-    """Devolve o nome da receita em 3-5 palavras ("Kibe de forno", "Cuca
-    Royal fofinha"). Para no primeiro delimitador que não faça sentido ou
-    quando bater o limite de palavras.
+def _extrair_nome_curto(receita: Receita, max_palavras: int = 5) -> str:
+    """Devolve o nome da receita em 3-5 palavras, preservando acentos do
+    título real quando possível.
+
+    Estratégia:
+    1. Pega o título do post e corta antes do primeiro ":" (os títulos do
+       Rank Math são "Nome da Receita: Subtítulo chamativo").
+    2. Trunca em max_palavras.
+    3. Se não houver título, cai no slug como fallback (sem acento).
     """
-    palavras = slug.replace("_", "-").split("-")
-    if not palavras:
-        return slug
-    escolhidas = palavras[:max_palavras]
-    # Title case, mas mantém palavras de conexão em minúscula no meio
-    resultado = []
-    for i, p in enumerate(escolhidas):
-        if i > 0 and p.lower() in PALAVRAS_CONEXAO:
-            resultado.append(p.lower())
-        else:
-            resultado.append(p.capitalize())
-    return " ".join(resultado)
+    titulo = (receita.titulo or "").strip()
+    nome = titulo.split(":", 1)[0].strip() if titulo else ""
+    if not nome:
+        # fallback via slug
+        palavras = receita.slug.replace("_", "-").split("-")
+        resultado: list[str] = []
+        for i, p in enumerate(palavras[:max_palavras]):
+            if i > 0 and p.lower() in PALAVRAS_CONEXAO:
+                resultado.append(p.lower())
+            else:
+                resultado.append(p.capitalize())
+        return " ".join(resultado)
+
+    # Trunca o título por palavras, preservando capitalização original.
+    palavras = nome.split()
+    if len(palavras) <= max_palavras:
+        return nome
+    cortadas = palavras[:max_palavras]
+    # Se a última palavra for conexão (de, com, na...), remove pra não
+    # deixar pendurado — melhor cortar antes do que ficar "Kibe de Forno Recheado com".
+    while cortadas and cortadas[-1].lower() in PALAVRAS_CONEXAO:
+        cortadas.pop()
+    return " ".join(cortadas)
 
 
 def _termo_de_busca(slug: str) -> str:
@@ -110,7 +126,7 @@ def _escolher_caption_curto(receita: Receita, rng: random.Random) -> str:
     nome curto extraído do slug ("Kibe de forno")."""
     if rng.random() < 0.5:
         return rng.choice(CAPTIONS_FIXAS)
-    return _extrair_nome_curto(receita.slug)
+    return _extrair_nome_curto(receita)
 
 
 def _gerar_cta_comentario(rng: random.Random) -> str:
