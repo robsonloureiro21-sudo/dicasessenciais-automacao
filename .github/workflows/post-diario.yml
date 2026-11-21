@@ -2,10 +2,12 @@ name: Post diário (cron)
 
 on:
   schedule:
-    # A cada 15 minutos entre 10:00 e 02:00 UTC — cobre 06:00 a 22:00 em Boa Vista (UTC-4).
-    # O scheduler.py em Python decide se agora é janela de postagem (bom-dia ou receita).
-    - cron: "*/15 10-23 * * *"
-    - cron: "*/15 0-2 * * *"
+    # A cada 15 minutos, mas em minutos "fora de pico" (:07, :22, :37, :52).
+    # Horário cheio sofre alto delay do GitHub Actions free tier.
+    # Cobre 10:07 UTC ate 02:52 UTC = 06:07 as 22:52 em Boa Vista (UTC-4).
+    # O scheduler.py em Python decide se agora e janela de postagem (bom-dia ou receita).
+    - cron: "7,22,37,52 10-23 * * *"
+    - cron: "7,22,37,52 0-2 * * *"
   workflow_dispatch:
     inputs:
       forcar:

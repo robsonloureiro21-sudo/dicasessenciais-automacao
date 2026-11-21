@@ -27,7 +27,7 @@ BOA_VISTA = timezone(timedelta(hours=-4))
 RAMPUP_DIAS = 12
 MAX_RECEITAS_DIA = 12
 JANELA_ANTES = timedelta(minutes=15)
-JANELA_DEPOIS = timedelta(minutes=15)
+JANELA_DEPOIS = timedelta(minutes=45)  # tolera atraso do cron GitHub Actions
 
 # Hora da mensagem de bom-dia (Boa Vista)
 HORA_BOM_DIA = time(7, 0)
