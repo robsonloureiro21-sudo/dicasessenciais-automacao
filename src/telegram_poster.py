@@ -14,6 +14,7 @@ Uso direto (teste manual):
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 import time
@@ -44,7 +45,12 @@ def _sessao() -> requests.Session:
 
 
 def montar_caption(r: Receita) -> str:
-    """Monta a legenda da foto. Limite Telegram: 1024 caracteres."""
+    """Monta a legenda da foto. Limite Telegram: 1024 caracteres.
+
+    Observação: o link para a receita NÃO entra no caption — ele vai em um
+    botão inline abaixo da mensagem (via reply_markup), que converte melhor
+    que texto corrido.
+    """
     partes = [f"🍰 *{_escape(r.titulo)}*"]
     if r.descricao:
         desc = r.descricao.strip()
@@ -53,8 +59,6 @@ def montar_caption(r: Receita) -> str:
         partes.append("")
         partes.append(_escape(desc))
     partes.append("")
-    partes.append(f"👉 [Ver receita completa]({r.url})")
-    partes.append("")
     partes.append("#LauraSchmidt #Receitas #DicasEssenciais")
     caption = "\n".join(partes)
     if len(caption) > 1024:
@@ -62,6 +66,16 @@ def montar_caption(r: Receita) -> str:
         r_cortada = Receita(url=r.url, titulo=r.titulo, descricao=descricao_recortada, imagem=r.imagem)
         return montar_caption(r_cortada)
     return caption
+
+
+def _reply_markup_receita(url_receita: str) -> str:
+    """Botão inline 'VER RECEITA COMPLETA' que leva ao post do blog."""
+    markup = {
+        "inline_keyboard": [
+            [{"text": "🟢 VER RECEITA COMPLETA  →", "url": url_receita}]
+        ]
+    }
+    return json.dumps(markup, ensure_ascii=False)
 
 
 def _escape(texto: str) -> str:
@@ -83,6 +97,7 @@ def postar_receita(r: Receita, *, bot_token: str, channel_id: str, sessao: reque
         "caption": caption,
         "parse_mode": "Markdown",
         "disable_notification": False,
+        "reply_markup": _reply_markup_receita(r.url),
     }
     resp = s.post(url, data=payload, timeout=HTTP_TIMEOUT)
     data = resp.json()
