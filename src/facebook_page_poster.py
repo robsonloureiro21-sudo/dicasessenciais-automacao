@@ -30,6 +30,7 @@ from fb_pools import (
     VERBOS_ACAO,
     VERBOS_RESULTADO,
 )
+from image_utils import preparar_para_fanpage
 from sitemap_reader import Receita, _enrich, get_receitas
 
 FB_API = "https://graph.facebook.com/v21.0/{path}"
@@ -200,18 +201,21 @@ def postar_imagem(
     page_token: str,
     sessao: requests.Session | None = None,
 ) -> dict:
-    """Publica a foto da receita na Fanpage. Retorna {id, post_id}."""
+    """Publica a foto da receita na Fanpage em formato 1080x1350 (4:5)
+    com fundo blur cinematográfico. Retorna {id, post_id}.
+    """
     if not receita.imagem:
         raise ValueError(f"Receita sem og:image: {receita.url}")
     caption = montar_caption(receita)
+
+    # Baixa, redimensiona pra 1080x1350 e faz upload da imagem final.
+    imagem = preparar_para_fanpage(receita.imagem, fundo_blur=True)
+
     s = sessao or _sessao()
     url = FB_API.format(path=f"{page_id}/photos")
-    payload = {
-        "url": receita.imagem,
-        "caption": caption,
-        "access_token": page_token,
-    }
-    resp = s.post(url, data=payload, timeout=HTTP_TIMEOUT)
+    payload = {"caption": caption, "access_token": page_token}
+    arquivos = {"source": (imagem.nome, imagem.bytes, imagem.mime)}
+    resp = s.post(url, data=payload, files=arquivos, timeout=HTTP_TIMEOUT)
     data = resp.json()
     if "error" in data:
         raise RuntimeError(f"Facebook rejeitou o post: {data['error']}")
