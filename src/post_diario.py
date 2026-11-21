@@ -128,9 +128,11 @@ def main() -> int:
             hist[-1]["posicao"] = decisao.posicao_no_dia
             from scheduler import _salvar_historico
             _salvar_historico(hist)
-        commit_historico(
-            f"bot: receita {decisao.posicao_no_dia}/{decisao.total_hoje} — {receita.slug}"
-        )
+        if decisao.posicao_no_dia and decisao.total_hoje:
+            msg = f"bot: receita {decisao.posicao_no_dia}/{decisao.total_hoje} — {receita.slug}"
+        else:
+            msg = f"bot: receita forçada — {receita.slug}"
+        commit_historico(msg)
         print("✅ receita postada.")
         return 0
 
