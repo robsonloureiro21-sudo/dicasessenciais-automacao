@@ -10,5 +10,11 @@
     "tipo": "receita",
     "id": "pave-olho-de-sogra",
     "quando": "2026-11-20T21:41:20.908577-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "lasanha-de-batata",
+    "quando": "2026-11-20T21:47:07.313580-04:00"
   }
 ]
