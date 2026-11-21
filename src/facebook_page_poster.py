@@ -35,10 +35,12 @@ from sitemap_reader import Receita, _enrich, get_receitas
 FB_API = "https://graph.facebook.com/v21.0/{path}"
 HTTP_TIMEOUT = 60
 
-# Caracteres mínimos no caption pra o Facebook mostrar o botão "Ver mais".
-# Acima disso, a legenda aparece truncada com o botão, que é o efeito que
-# queremos.
-CAPTION_MIN_CHARS = 280
+# Linha "Ingredient..." com "Ver mais" como TEXTO LITERAL. Isso simula o
+# botão nativo do Facebook e gera curiosidade sem precisar de caption longo.
+# O usuário vê "Ingredient...Ver mais" achando que o post foi truncado,
+# clica na imagem esperando ver mais, e acaba abrindo o post em tela cheia
+# — onde vê o primeiro comentário com o link.
+LINHA_VER_MAIS = "Ingredient...Ver mais"
 
 
 def _sessao() -> requests.Session:
@@ -142,35 +144,20 @@ def _gerar_cta_comentario(rng: random.Random) -> str:
 
 
 def montar_caption(receita: Receita, *, seed: int | None = None) -> str:
-    """Caption curto do post. SEMPRE seguido de "Ingredient...Ver mais"
-    na linha de baixo, que faz o Facebook truncar e mostrar o botão.
+    """Caption curto do post — somente 2 linhas.
 
-    Padrão (baseado nos exemplos reais do Robson):
-        <linha 1: curto, 2-5 palavras>
-        Ingredient...
+    Padrão (baseado nos posts reais do Robson):
+        <linha 1: chamada curta>
+        Ingredient...Ver mais
 
-    O texto total precisa passar de ~280 chars pro Facebook mostrar o
-    botão "Ver mais" de fato, então a descrição da receita é concatenada
-    depois como filler (visível só pra quem clica em "Ver mais").
+    "Ver mais" é texto LITERAL (não botão do Facebook). Simula uma
+    truncagem fake pra gerar curiosidade — o usuário clica na imagem
+    pensando que tem conteúdo escondido e acaba abrindo o post em tela
+    cheia, onde vê o primeiro comentário com o link.
     """
     rng = random.Random(seed) if seed is not None else random
     chamada = _escolher_caption_curto(receita, rng)
-    descricao = (receita.descricao or receita.titulo).strip()
-    if descricao:
-        descricao = descricao[0].upper() + descricao[1:]
-
-    # Linha 1 = chamada curta (visível no feed)
-    # Linha 2 = "Ingredient..." (visível no feed, cria curiosidade)
-    # Linhas 3+ = descricao completa (escondida sob "Ver mais")
-    partes = [chamada, "Ingredient...", "", descricao]
-    caption = "\n".join(partes)
-
-    if len(caption) < CAPTION_MIN_CHARS:
-        caption += (
-            "\n\nReceita completa, com modo de preparo e dicas, no link"
-            " nos comentários — você vai amar essa!"
-        )
-    return caption
+    return f"{chamada}\n{LINHA_VER_MAIS}"
 
 
 def _gerar_link(receita: Receita, rng: random.Random) -> str:
