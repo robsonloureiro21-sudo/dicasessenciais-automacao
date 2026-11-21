@@ -1,11 +1,14 @@
 """Entry-point do cron diário.
 
-Este script é chamado a cada 15 min pelo GitHub Actions. Ele:
-1. Olha o relógio e decide se agora é janela de postagem (via scheduler.decidir)
-2. Se for bom-dia: pega a mensagem do dia e envia
-3. Se for receita: escolhe uma receita que não foi postada recentemente e envia
+Este script é chamado a cada 15 min pelo GitHub Actions e processa TODOS
+os canais ativos (Telegram, Facebook Page, etc.). Para cada canal:
+
+1. Olha o relógio e decide se agora é janela de postagem (scheduler.decidir)
+2. Escolhe o conteúdo (bom-dia ou receita)
+3. Posta
 4. Grava no histórico
-5. Atualiza o histórico no git e faz commit (se houve mudança)
+5. Para Facebook Page: agenda o comentário com link pra 2-3h depois
+6. Commita o histórico atualizado no git
 """
 from __future__ import annotations
 
@@ -15,26 +18,28 @@ import subprocess
 import sys
 from datetime import datetime, timedelta
 
+import facebook_page_poster
+import telegram_poster
+from comment_queue import agendar as agendar_comentario
+from facebook_page_poster import montar_comentario as montar_comentario_fb
 from mensagens_bom_dia import mensagem_do_dia
 from scheduler import (
     BOA_VISTA,
     _carregar_historico,
+    _salvar_historico,
     decidir,
     registrar_post,
 )
 from sitemap_reader import _enrich, get_receitas
-from telegram_poster import enviar_mensagem, postar_receita, validar_bot
 
-CANAL = "telegram"
 DIAS_SEM_REPETIR_RECEITA = 30
 
 
-def _slugs_postadas_recentemente(dias: int = DIAS_SEM_REPETIR_RECEITA) -> set[str]:
-    """Pega as slugs de receitas postadas no canal nos últimos N dias."""
+def _slugs_postadas_recentemente(canal: str, dias: int = DIAS_SEM_REPETIR_RECEITA) -> set[str]:
     corte = datetime.now(BOA_VISTA) - timedelta(days=dias)
     out: set[str] = set()
     for h in _carregar_historico():
-        if h.get("canal") != CANAL or h.get("tipo") != "receita":
+        if h.get("canal") != canal or h.get("tipo") != "receita":
             continue
         try:
             quando = datetime.fromisoformat(h["quando"]).astimezone(BOA_VISTA)
@@ -45,12 +50,11 @@ def _slugs_postadas_recentemente(dias: int = DIAS_SEM_REPETIR_RECEITA) -> set[st
     return out
 
 
-def escolher_receita():
-    """Escolhe uma receita priorizando as nunca postadas, depois as mais antigas."""
+def escolher_receita(canal: str):
     receitas = get_receitas()
     if not receitas:
         raise RuntimeError("Sitemap não retornou receitas")
-    recentes = _slugs_postadas_recentemente()
+    recentes = _slugs_postadas_recentemente(canal)
     candidatas = [r for r in receitas if r.slug not in recentes]
     if not candidatas:
         candidatas = receitas
@@ -58,19 +62,21 @@ def escolher_receita():
 
 
 def _run_git(*args: str) -> tuple[int, str]:
-    r = subprocess.run(["git", *args], capture_output=True, text=True, cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    r = subprocess.run(
+        ["git", *args], capture_output=True, text=True,
+        cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    )
     return r.returncode, (r.stdout + r.stderr).strip()
 
 
-def commit_historico(mensagem: str) -> None:
-    """Commita data/historico_posts.json se houve mudança, pra não perder entre runs."""
+def commit_dados(mensagem: str) -> None:
+    """Commita arquivos de data/* se houve mudança."""
     _run_git("config", "user.email", "actions@github.com")
     _run_git("config", "user.name", "Laura Schmidt Bot")
-    code, out = _run_git("status", "--porcelain", "data/historico_posts.json")
+    _run_git("add", "data/")
+    code, out = _run_git("status", "--porcelain", "data/")
     if code != 0 or not out:
-        print("sem mudanças no histórico, nada a commitar")
         return
-    _run_git("add", "data/historico_posts.json")
     code, out = _run_git("commit", "-m", mensagem)
     if code != 0:
         print(f"falha ao commitar: {out}")
@@ -80,64 +86,130 @@ def commit_historico(mensagem: str) -> None:
         print(f"falha ao fazer push: {out}")
 
 
-def main() -> int:
-    bot_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    channel_id = os.environ.get("TELEGRAM_CHANNEL_ID", "").strip()
-    if not bot_token or not channel_id:
-        print("ERRO: TELEGRAM_BOT_TOKEN e TELEGRAM_CHANNEL_ID são obrigatórios.", file=sys.stderr)
-        return 2
+def _patch_posicao_no_historico(posicao: int | None) -> None:
+    """Adiciona 'posicao' no último item do histórico (pra evitar duplicata)."""
+    if posicao is None:
+        return
+    hist = _carregar_historico()
+    if hist:
+        hist[-1]["posicao"] = posicao
+        _salvar_historico(hist)
 
-    forcar = os.environ.get("FORCAR_POST", "").strip().lower()
 
-    decisao = decidir(canal=CANAL)
-    print(f"Agora (Boa Vista): {decisao.agora_local.strftime('%Y-%m-%d %H:%M')}")
-    print(f"Decisão: {decisao.tipo} — {decisao.motivo}")
-
-    if forcar in {"bom_dia", "receita"}:
-        print(f"⚠️ FORCAR_POST={forcar} — ignorando janela de horário")
-        decisao.tipo = forcar  # type: ignore[assignment]
-
-    if decisao.tipo == "nada":
-        return 0
-
-    print("Validando bot...")
-    bot = validar_bot(bot_token)
-    print(f"  OK — @{bot['username']}")
-
+def processar_telegram(decisao, *, bot_token: str, channel_id: str) -> str | None:
+    """Executa a decisão do scheduler para o canal Telegram. Retorna msg de commit."""
     if decisao.tipo == "bom_dia":
-        mensagem = mensagem_do_dia(decisao.agora_local.date())
-        print(f"Enviando bom-dia: {mensagem[:60]}...")
-        enviar_mensagem(mensagem, bot_token=bot_token, channel_id=channel_id)
-        registrar_post(CANAL, "bom_dia", mensagem[:60], decisao.agora_local)
-        commit_historico(f"bot: bom-dia {decisao.agora_local.strftime('%Y-%m-%d')}")
-        print("✅ bom-dia enviado.")
-        return 0
+        texto = mensagem_do_dia(decisao.agora_local.date())
+        print(f"[telegram] bom-dia: {texto[:60]}...")
+        telegram_poster.enviar_mensagem(texto, bot_token=bot_token, channel_id=channel_id)
+        registrar_post("telegram", "bom_dia", texto[:60], decisao.agora_local)
+        return f"bot: [telegram] bom-dia {decisao.agora_local.strftime('%Y-%m-%d')}"
 
     if decisao.tipo == "receita":
-        receita = escolher_receita()
-        print(f"Receita escolhida: {receita.slug}")
-        receita = _enrich(receita)
-        print(f"  Título: {receita.titulo}")
-        postar_receita(receita, bot_token=bot_token, channel_id=channel_id)
-        import dataclasses
-        historico_entry = dataclasses.replace(receita)
-        registrar_post(CANAL, "receita", receita.slug, decisao.agora_local)
-        # grava também a posição no dia pra evitar duplicata na mesma janela
-        hist = _carregar_historico()
-        if hist and decisao.posicao_no_dia is not None:
-            hist[-1]["posicao"] = decisao.posicao_no_dia
-            from scheduler import _salvar_historico
-            _salvar_historico(hist)
+        receita = _enrich(escolher_receita("telegram"))
+        print(f"[telegram] receita: {receita.slug}")
+        telegram_poster.postar_receita(receita, bot_token=bot_token, channel_id=channel_id)
+        registrar_post("telegram", "receita", receita.slug, decisao.agora_local)
+        _patch_posicao_no_historico(decisao.posicao_no_dia)
         if decisao.posicao_no_dia and decisao.total_hoje:
-            msg = f"bot: receita {decisao.posicao_no_dia}/{decisao.total_hoje} — {receita.slug}"
-        else:
-            msg = f"bot: receita forçada — {receita.slug}"
-        commit_historico(msg)
-        print("✅ receita postada.")
-        return 0
+            return f"bot: [telegram] receita {decisao.posicao_no_dia}/{decisao.total_hoje} — {receita.slug}"
+        return f"bot: [telegram] receita forçada — {receita.slug}"
 
-    print(f"⚠️ tipo inesperado: {decisao.tipo}")
-    return 1
+    return None
+
+
+def processar_facebook_page(decisao, *, page_token: str, page_id: str) -> str | None:
+    """Executa a decisão do scheduler para a Fanpage. Retorna msg de commit."""
+    if decisao.tipo != "receita":
+        # Facebook Page não tem bom-dia; qualquer outro tipo vira nada.
+        return None
+
+    receita = _enrich(escolher_receita("facebook_page"))
+    print(f"[facebook_page] receita: {receita.slug}")
+    resultado = facebook_page_poster.postar_imagem(
+        receita, page_id=page_id, page_token=page_token
+    )
+    post_id = resultado.get("post_id") or resultado.get("id")
+    print(f"  post_id: {post_id}")
+
+    registrar_post("facebook_page", "receita", receita.slug, decisao.agora_local)
+    _patch_posicao_no_historico(decisao.posicao_no_dia)
+
+    # Agenda o primeiro comentário com link pra 2-3h depois (anti-penalidade).
+    comentario = montar_comentario_fb(receita)
+    agendado_para = agendar_comentario(
+        post_id=str(post_id),
+        page_id=page_id,
+        texto=comentario,
+        receita_slug=receita.slug,
+    )
+    print(f"  comentário agendado para: {agendado_para.strftime('%Y-%m-%d %H:%M')}")
+
+    if decisao.posicao_no_dia and decisao.total_hoje:
+        return (f"bot: [facebook_page] receita {decisao.posicao_no_dia}/{decisao.total_hoje}"
+                f" — {receita.slug} (comentário em {agendado_para.strftime('%H:%M')})")
+    return f"bot: [facebook_page] receita forçada — {receita.slug}"
+
+
+def main() -> int:
+    forcar = os.environ.get("FORCAR_POST", "").strip().lower()
+    forcar_canal = os.environ.get("FORCAR_CANAL", "").strip().lower()
+    telegram_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    telegram_channel = os.environ.get("TELEGRAM_CHANNEL_ID", "").strip()
+    fb_token = os.environ.get("FACEBOOK_PAGE_ACCESS_TOKEN", "").strip()
+    fb_page_id = os.environ.get("FACEBOOK_PAGE_ID", "").strip()
+
+    canais_pra_rodar: list[str] = []
+    if not forcar_canal or forcar_canal == "telegram":
+        canais_pra_rodar.append("telegram")
+    if not forcar_canal or forcar_canal == "facebook_page":
+        canais_pra_rodar.append("facebook_page")
+
+    mensagens_commit: list[str] = []
+
+    for canal in canais_pra_rodar:
+        print(f"\n=== Canal: {canal} ===")
+        decisao = decidir(canal=canal)
+        print(f"Agora (BV): {decisao.agora_local.strftime('%Y-%m-%d %H:%M')}")
+        print(f"Decisão: {decisao.tipo} — {decisao.motivo}")
+
+        if forcar in {"bom_dia", "receita"}:
+            if forcar == "bom_dia" and canal == "facebook_page":
+                print("  (FB Page não tem bom-dia; ignorando forçar=bom_dia)")
+                continue
+            print(f"  ⚠️ FORCAR_POST={forcar} — ignorando janela")
+            decisao.tipo = forcar  # type: ignore[assignment]
+
+        if decisao.tipo == "nada":
+            continue
+
+        try:
+            if canal == "telegram":
+                if not telegram_token or not telegram_channel:
+                    print("  Telegram token/channel ausente, pulando.")
+                    continue
+                msg = processar_telegram(
+                    decisao, bot_token=telegram_token, channel_id=telegram_channel,
+                )
+            elif canal == "facebook_page":
+                if not fb_token or not fb_page_id:
+                    print("  Facebook token/page_id ausente, pulando.")
+                    continue
+                msg = processar_facebook_page(
+                    decisao, page_token=fb_token, page_id=fb_page_id,
+                )
+            else:
+                continue
+            if msg:
+                mensagens_commit.append(msg)
+        except Exception as exc:  # noqa: BLE001
+            print(f"  ERRO ao postar em {canal}: {exc}")
+
+    if mensagens_commit:
+        commit_dados("\n\n".join(mensagens_commit))
+    else:
+        print("\nNenhum post realizado neste run.")
+    return 0
 
 
 if __name__ == "__main__":

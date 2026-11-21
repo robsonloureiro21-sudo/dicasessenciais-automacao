@@ -1,4 +1,25 @@
 {
-  "rampup_inicio": "2026-11-21",
-  "comentario": "data em que começa a contar o Dia 1 do ramp-up (Boa Vista). Dia 1 = 1 receita, Dia 2 = 2 receitas... até Dia 12 = 12 receitas/dia. Alterar essa data atrasa/adianta todo o ramp-up."
+  "canais": {
+    "telegram": {
+      "ativo": true,
+      "rampup_inicio": "2026-11-21",
+      "rampup_inicial": 1,
+      "rampup_passo_por_dia": 1,
+      "max_receitas_dia": 12,
+      "hora_bom_dia": "07:00",
+      "hora_inicio_receitas": "07:30",
+      "hora_fim_receitas": "22:00"
+    },
+    "facebook_page": {
+      "ativo": true,
+      "rampup_inicio": "2026-11-21",
+      "rampup_inicial": 3,
+      "rampup_passo_por_dia": 1,
+      "max_receitas_dia": 8,
+      "hora_bom_dia": null,
+      "hora_inicio_receitas": "07:30",
+      "hora_fim_receitas": "22:00"
+    }
+  },
+  "comentario": "cada canal tem sua curva de ramp-up. telegram: comeca com 1 receita no dia 1 e sobe ate 12 no dia 12. facebook_page: comeca com 3 receitas no dia 1 e sobe ate 8 no dia 6."
 }

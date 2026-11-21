@@ -1,0 +1,35 @@
+name: Processar comentários FB (cron)
+
+on:
+  schedule:
+    # Mesma estratégia de minutos fora de pico, a cada 15 min, cobrindo toda
+    # a janela de 06h a 23h em Boa Vista. O comment_queue.py em Python decide
+    # se algum comentário na fila ja passou do horario agendado.
+    - cron: "4,19,34,49 10-23 * * *"
+    - cron: "4,19,34,49 0-2 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  processar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Processar fila de comentarios
+        env:
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+        run: |
+          cd src
+          python comment_queue.py
