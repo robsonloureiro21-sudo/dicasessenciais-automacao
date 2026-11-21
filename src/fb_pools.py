@@ -11,19 +11,29 @@ variação e dificultar detecção de padrão pelo Meta.
 Combinações possíveis: 5 x 4 x 3 = 60 variações únicas.
 """
 
-# Captions fixas (usadas em metade dos posts; na outra metade, usa o nome
-# da receita extraído do slug).
+# Captions fixas (usadas em ~metade dos posts; na outra metade, usa o nome
+# da receita extraído do slug). Baseadas nos exemplos reais do Robson.
 CAPTIONS_FIXAS: tuple[str, ...] = (
+    # Clássicos imperativos
     "Anote essa receita",
-    "Anote essa receita",  # repetida pra aumentar peso desse clássico
-    "Receita pra você testar",
+    "Anote essa receita",  # peso extra pra esse clássico
+    "Anote essa receita maravilhosa",
+    "Anote essa receita que é sucesso",
     "Olha essa receita",
-    "Receita boa demais",
-    "Essa receita é top",
-    "Receita que você vai amar",
+    # Personais/humanos — os que mais engajam
+    "Fiz e não sobrou nada dessa delícia",
+    "Quando eu faço não sobra nada",
+    "Quando eu faço nao sobra nada",  # variação sem acento (humano)
+    "Fiz e me surpreendi",
+    "Fiz essa receita e amei",
+    "Testei essa receita e ficou top",
+    "Fiz hoje e já virou favorita",
+    "Fiz e aprovei",
+    "Essa receita conquistou minha família",
+    # Convites suaves
+    "Receita pra você testar",
     "Prepare essa receita",
-    "Receita da Laura",
-    "Receita de sucesso",
+    "Receita que você vai amar",
 )
 
 # Componentes do CTA de comentário. Gerado em runtime combinando um de cada.

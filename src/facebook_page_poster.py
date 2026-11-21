@@ -115,12 +115,14 @@ def _escolher_caption_curto(receita: Receita, rng: random.Random) -> str:
 
 def _gerar_cta_comentario(rng: random.Random) -> str:
     """Combina os 3 componentes do CTA. Ex.: "Diga EU e receba a receita aqui 👇👇👇".
-    Combinações: 8 x 7 x 5 = 280 variações teóricas.
+    Combinações: 8 x 7 x 5 = 280 variações teóricas, x2 pelo emoji opcional = 560.
     """
     v1 = rng.choice(VERBOS_ACAO)
     termo = rng.choice(TERMOS_INTERACAO)
     v2 = rng.choice(VERBOS_RESULTADO)
-    return f"{v1} {termo} e {v2} a receita aqui 👇👇👇"
+    # 60% com setinha tripla (padrão clássico), 40% sem (versão mais sóbria)
+    sufixo = " 👇👇👇" if rng.random() < 0.6 else ""
+    return f"{v1} {termo} e {v2} a receita aqui{sufixo}"
 
 
 def montar_caption(receita: Receita, *, seed: int | None = None) -> str:
@@ -158,25 +160,26 @@ def montar_caption(receita: Receita, *, seed: int | None = None) -> str:
 def _gerar_link(receita: Receita, rng: random.Random) -> str:
     """Escolhe o link a partir do slug.
 
-    Distribuição (anti-padrão):
-      50% — busca ampla: ?s={primeira palavra}    (ex.: "pudim")
+    Distribuição (anti-padrão, ajustada com base nos exemplos reais):
+      35% — busca ampla: ?s={primeira palavra}    (ex.: "pudim")
       20% — busca média: ?s={duas palavras}       (ex.: "batata+gratinada")
+      25% — URL direta da receita                  (SEO/link juice, usado real)
       20% — página de captura (lead magnet)        (/dicas-receitasvip/)
-      10% — URL direta da receita                  (SEO/link juice)
 
-    A estratégia de SEARCH LINK é intencional: o WordPress lista múltiplas
-    receitas na busca, aumenta pageview e receita de AdSense.
+    O link de busca lista várias receitas na página de resultados do
+    WordPress, aumentando pageview e AdSense. A URL direta reforça SEO.
+    O lead magnet captura pra WhatsApp.
     """
     r = rng.random()
-    if r < 0.5:
+    if r < 0.35:
         termo = _termo_de_busca(receita.slug)
         return URL_BASE_BUSCA.format(termo=termo)
-    if r < 0.7:
+    if r < 0.55:
         termo = _termo_de_busca_expandido(receita.slug, n_palavras=2)
         return URL_BASE_BUSCA.format(termo=termo)
-    if r < 0.9:
-        return URL_LEAD_MAGNET
-    return receita.url
+    if r < 0.80:
+        return receita.url
+    return URL_LEAD_MAGNET
 
 
 def montar_comentario(receita: Receita, *, seed: int | None = None) -> str:
