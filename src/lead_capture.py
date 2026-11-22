@@ -35,6 +35,7 @@ from urllib3.util.retry import Retry
 
 from lead_pools import (
     BOTAO_TEXTOS,
+    COMMENT_PUBLIC_REPLIES,
     COMMENT_REPLY_MENSAGENS,
     DM_REPLY_MENSAGENS,
     FALLBACK_NOME,
@@ -153,6 +154,36 @@ def _enviar_private_reply_a_comentario(
     return data
 
 
+def _responder_publicamente_no_comentario(
+    comment_id: str, texto: str, *, page_token: str, s: requests.Session,
+) -> dict:
+    """POST /{comment-id}/comments — reply público no comentário original.
+
+    Serve 3 propósitos: a pessoa vê que foi avisada ("confere o privado"),
+    social proof pra quem lê a thread, e sinal de engajamento pro algoritmo.
+    """
+    url = FB_API.format(path=f"{comment_id}/comments")
+    resp = s.post(
+        url, data={"message": texto, "access_token": page_token}, timeout=HTTP_TIMEOUT,
+    )
+    data = resp.json()
+    if "error" in data:
+        raise RuntimeError(f"reply publico falhou: {data['error']}")
+    return data
+
+
+def _curtir_comentario(
+    comment_id: str, *, page_token: str, s: requests.Session,
+) -> dict:
+    """POST /{comment-id}/likes — a Page curte o comentário."""
+    url = FB_API.format(path=f"{comment_id}/likes")
+    resp = s.post(url, data={"access_token": page_token}, timeout=HTTP_TIMEOUT)
+    data = resp.json()
+    if "error" in data:
+        raise RuntimeError(f"like em comentario falhou: {data['error']}")
+    return data
+
+
 def _enviar_dm_direta(
     psid: str, mensagem_text: str, *, page_token: str, s: requests.Session,
 ) -> dict:
@@ -231,6 +262,21 @@ def processar_comentarios(page_id: str, page_token: str) -> list[Lead]:
         except Exception as exc:  # noqa: BLE001
             print(f"  erro em comment {c['comment_id']}: {exc}")
             continue
+
+        # Pós-DM: ação pública no comentário (igual ManyChat antigo).
+        # Falha aqui NÃO desfaz o lead — DM já foi, o importante aconteceu.
+        reply_publico = random.choice(COMMENT_PUBLIC_REPLIES).format(nome=nome)
+        try:
+            _responder_publicamente_no_comentario(
+                c["comment_id"], reply_publico, page_token=page_token, s=s,
+            )
+        except Exception as exc:  # noqa: BLE001
+            print(f"  aviso: reply publico falhou em {c['comment_id']}: {exc}")
+        try:
+            _curtir_comentario(c["comment_id"], page_token=page_token, s=s)
+        except Exception as exc:  # noqa: BLE001
+            print(f"  aviso: like em comentario falhou em {c['comment_id']}: {exc}")
+
         lead = Lead(
             tipo="comment",
             user_id=c["user_id"],

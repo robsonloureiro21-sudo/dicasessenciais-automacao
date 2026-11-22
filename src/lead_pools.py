@@ -80,3 +80,30 @@ BOTAO_TEXTOS: tuple[str, ...] = (
 # URL destino do botão. A landing page `/dicas-receitasvip/` já tem o
 # funil de captura pro grupo WhatsApp.
 URL_LANDING = "https://dicasessenciais.net/dicas-receitasvip/"
+
+# Respostas PÚBLICAS no comentário avisando que a DM foi enviada.
+# Serve 3 propósitos: (1) a pessoa checar a DM, (2) social proof pra quem
+# lê a thread, (3) sinal de engajamento pro algoritmo do Facebook.
+# Baseado nas 20 variações reais do ManyChat antigo do Robson.
+COMMENT_PUBLIC_REPLIES: tuple[str, ...] = (
+    "Obrigada, {nome}! Acabei de te chamar no privado. 🤗",
+    "Obrigada, {nome}! Mandei mensagem no seu privado. 💖",
+    "Valeu, {nome}! Te enviei uma DM agora. 😉",
+    "Obrigada, {nome}! Confere sua inbox privada. ✨",
+    "Obrigada, {nome}! Te escrevi no direct. 💬",
+    "Obrigada, {nome}! Chegou uma mensagem minha no privado. 📬",
+    "OBRIGADA, {nome}! Olha o privado aí. 😍",
+    "Obrigada, {nome}! Já te chamei no direct. 😘",
+    "Obrigada, {nome}! Te mandei um alô no privado. 👋",
+    "Obrigada, {nome}! Acabei de mandar uma msg no seu privado. 💖",
+    "Obrigada, {nome}! Dá uma olhada no direct. 👀",
+    "Obrigada, {nome}! Te enviei uma mensagem por DM. 💌",
+    "Obrigada, {nome}! Falei contigo no privado agora. 💫",
+    "Obrigada, {nome}! Te chamei no inbox. 😊",
+    "Obrigada, {nome}! Mensagem no privado enviada! ✅",
+    "Obrigada, {nome}! Te mandei um recadinho no direct. 🥰",
+    "Obrigada, {nome}! Confere o privado, por favor. 🙏",
+    "Obrigada, {nome}! Tem novidade tua no inbox. 📩",
+    "Obrigada, {nome}! Respondi no seu privado. 💌",
+    "Obrigada, {nome}! Já segui mensagem no direct. ✨",
+)
