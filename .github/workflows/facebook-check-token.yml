@@ -47,29 +47,16 @@ jobs:
           echo "$DEBUG_RESPONSE" | python3 -m json.tool
           echo ""
 
-          echo "=== 4. Permissões do token ==="
-          PERMS_RESPONSE=$(curl -s -G \
-            "https://graph.facebook.com/v21.0/me/permissions" \
-            --data-urlencode "access_token=$FACEBOOK_PAGE_ACCESS_TOKEN")
-          echo "$PERMS_RESPONSE" | python3 -m json.tool
+          echo "=== 4. Permissões do token (obs: scopes já listados no debug_token acima) ==="
+          echo "Pulando /me/permissions — só funciona com User Token, não Page Token"
           echo ""
 
-          echo "=== 5. Teste leitura da página ==="
+          echo "=== 5. Teste leitura da página (sem pedir access_token) ==="
           PAGE_RESPONSE=$(curl -s -G \
             "https://graph.facebook.com/v21.0/$FACEBOOK_PAGE_ID" \
             --data-urlencode "access_token=$FACEBOOK_PAGE_ACCESS_TOKEN" \
-            --data-urlencode "fields=id,name,access_token,fan_count")
-          # Oculta o access_token da página no log
-          echo "$PAGE_RESPONSE" | python3 -c "
-          import json, sys
-          try:
-              data = json.loads(sys.stdin.read())
-              if 'access_token' in data:
-                  data['access_token'] = f'<HIDDEN - {len(data[\"access_token\"])} chars>'
-              print(json.dumps(data, indent=2, ensure_ascii=False))
-          except Exception as e:
-              print(f'Erro ao processar: {e}')
-          "
+            --data-urlencode "fields=id,name,fan_count,followers_count")
+          echo "$PAGE_RESPONSE" | python3 -m json.tool
           echo ""
 
           echo "=== CONCLUSÃO ==="
