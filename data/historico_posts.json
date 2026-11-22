@@ -16,5 +16,11 @@
     "tipo": "receita",
     "id": "lasanha-de-batata",
     "quando": "2026-11-20T21:47:07.313580-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "bom_dia",
+    "id": "☕ Bom dia! Acabei de passar o café e já venho correndo com a",
+    "quando": "2026-11-22T12:00:41.348307-04:00"
   }
 ]
