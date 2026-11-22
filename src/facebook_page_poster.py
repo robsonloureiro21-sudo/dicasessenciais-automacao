@@ -13,6 +13,7 @@ Variáveis de ambiente:
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import random
 import sys
@@ -161,39 +162,92 @@ def montar_caption(receita: Receita, *, seed: int | None = None) -> str:
     return f"{chamada}\n{LINHA_VER_MAIS}"
 
 
-def _gerar_link(receita: Receita, rng: random.Random) -> str:
+def _slot_do_dia(
+    posicao_no_dia: int, total_hoje: int, data_iso: str, proporcao_landing: float = 0.4,
+) -> str:
+    """Decide se o post desta posição vai pra 'blog' ou 'landing'.
+
+    Garante distribuição DETERMINÍSTICA 60/40 no dia (em vez de só
+    estatística por sorteio), com a ordem embaralhada por data pra não
+    ficar "primeiro post sempre é landing" etc.
+
+    Exemplo: dia com 8 posts → 3 landing, 5 blog (ordem varia).
+    Exemplo: dia com 5 posts → 2 landing, 3 blog.
+    """
+    qtd_landing = round(total_hoje * proporcao_landing)
+    qtd_blog = max(0, total_hoje - qtd_landing)
+    slots = ["blog"] * qtd_blog + ["landing"] * qtd_landing
+    # Seed baseada na data pra ordem variar por dia mas ser estável dentro dele
+    seed = int(hashlib.md5(data_iso.encode()).hexdigest()[:8], 16)
+    rng_slot = random.Random(seed)
+    rng_slot.shuffle(slots)
+    idx = max(0, min(len(slots) - 1, posicao_no_dia - 1))
+    return slots[idx] if slots else "landing"
+
+
+def _gerar_link(
+    receita: Receita,
+    rng: random.Random,
+    *,
+    posicao_no_dia: int | None = None,
+    total_hoje: int | None = None,
+    data_iso: str | None = None,
+) -> str:
     """Escolhe o link a partir do slug.
 
-    Distribuição definida pelo Robson: 60% do tráfego pro blog (gera
-    pageview e AdSense) e 40% pra landing /dicas-receitasvip/ (que
-    redireciona pro canal Telegram, captura o lead).
+    Distribuição pedida pelo Robson: 60% dos posts do DIA levam tráfego
+    pro blog (pageview + AdSense), 40% pra landing /dicas-receitasvip/
+    (captura pro canal Telegram). Determinístico pela data+posição.
 
-    Dentro dos 60% do blog, varia o formato de URL pra não ficar
-    previsível ao Meta:
-      25% — busca ampla: ?s={primeira palavra}    (ex.: "pudim")
-      15% — busca média: ?s={duas palavras}       (ex.: "batata+gratinada")
-      20% — URL direta da receita                  (SEO/link juice)
+    Quando posicao_no_dia/total_hoje NÃO são passados (teste manual,
+    força post, etc.), cai no modo probabilístico 60/40.
 
-    Fora dos 60% do blog:
-      40% — landing /dicas-receitasvip/            (captação pro Telegram)
+    Dentro dos links de blog, varia o formato:
+      ≈42% — busca ampla ?s={1 palavra}
+      ≈25% — busca média ?s={2 palavras}
+      ≈33% — URL direta da receita
     """
+    if posicao_no_dia and total_hoje and data_iso:
+        slot = _slot_do_dia(posicao_no_dia, total_hoje, data_iso)
+    else:
+        slot = "landing" if rng.random() < 0.4 else "blog"
+
+    if slot == "landing":
+        return URL_LEAD_MAGNET
+
+    # Dentro do blog, sorteia o formato
     r = rng.random()
-    if r < 0.25:
-        termo = _termo_de_busca(receita.slug)
-        return URL_BASE_BUSCA.format(termo=termo)
-    if r < 0.40:
-        termo = _termo_de_busca_expandido(receita.slug, n_palavras=2)
-        return URL_BASE_BUSCA.format(termo=termo)
-    if r < 0.60:
-        return receita.url
-    return URL_LEAD_MAGNET
+    if r < 0.42:
+        return URL_BASE_BUSCA.format(termo=_termo_de_busca(receita.slug))
+    if r < 0.67:
+        return URL_BASE_BUSCA.format(
+            termo=_termo_de_busca_expandido(receita.slug, n_palavras=2)
+        )
+    return receita.url
 
 
-def montar_comentario(receita: Receita, *, seed: int | None = None) -> str:
-    """Primeiro comentário com CTA + link, postado 2-3h depois do post."""
+def montar_comentario(
+    receita: Receita,
+    *,
+    seed: int | None = None,
+    posicao_no_dia: int | None = None,
+    total_hoje: int | None = None,
+    data_iso: str | None = None,
+) -> str:
+    """Primeiro comentário com CTA + link, postado 2-3h depois do post.
+
+    Se posicao_no_dia + total_hoje + data_iso forem passados, a escolha
+    do link segue a distribuição determinística 60/40 do dia. Caso
+    contrário, cai no modo probabilístico (útil pra teste manual).
+    """
     rng = random.Random(seed) if seed is not None else random
     cta = _gerar_cta_comentario(rng)
-    link = _gerar_link(receita, rng)
+    link = _gerar_link(
+        receita, rng,
+        posicao_no_dia=posicao_no_dia,
+        total_hoje=total_hoje,
+        data_iso=data_iso,
+    )
     return f"{cta}\n{link}"
 
 

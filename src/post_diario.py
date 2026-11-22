@@ -136,7 +136,14 @@ def processar_facebook_page(decisao, *, page_token: str, page_id: str) -> str | 
     _patch_posicao_no_historico(decisao.posicao_no_dia)
 
     # Agenda o primeiro comentário com link pra 2-3h depois (anti-penalidade).
-    comentario = montar_comentario_fb(receita)
+    # Passa a posição do post no dia para que o _gerar_link mantenha a
+    # distribuição determinística 60% blog / 40% landing nos 8 posts do dia.
+    comentario = montar_comentario_fb(
+        receita,
+        posicao_no_dia=decisao.posicao_no_dia,
+        total_hoje=decisao.total_hoje,
+        data_iso=decisao.agora_local.date().isoformat(),
+    )
     agendado_para = agendar_comentario(
         post_id=str(post_id),
         page_id=page_id,
