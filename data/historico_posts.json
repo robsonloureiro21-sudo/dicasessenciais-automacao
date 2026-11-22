@@ -22,5 +22,11 @@
     "tipo": "bom_dia",
     "id": "☕ Bom dia! Acabei de passar o café e já venho correndo com a",
     "quando": "2026-11-22T12:00:41.348307-04:00"
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "overnight-de-aveia",
+    "quando": "2026-11-22T19:59:46.253403-04:00"
   }
 ]
