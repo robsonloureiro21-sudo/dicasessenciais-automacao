@@ -17,32 +17,32 @@ page de captura que leva pro grupo do WhatsApp).
 # {nome} será substituído pelo primeiro nome do usuário, ou cai no fallback
 # "amiga" quando o nome não for obtido.
 COMMENT_REPLY_MENSAGENS: tuple[str, ...] = (
-    "Oi {nome}, vi que vc comentou em nossa publicação! Diga SIM e toque aqui 👇👇👇",
-    "Oiê {nome}! Vi seu comentário. Diga SIM e toque abaixo pra receita completa 👇",
-    "Oi {nome}, que bom que gostou! Clica aqui pra receita completa 👇👇👇",
-    "Olá {nome}! Vi seu comentário. Quer a receita? Toca aqui 👇👇",
-    "Oi {nome}! A receita tá aqui embaixo, toca pra ver 👇👇👇",
-    "{nome}, vi que vc quer a receita! Toca aqui que te mando 👇",
-    "Oiê {nome}, aqui tá a receita completinha pra vc 👇👇👇",
-    "Oi {nome}! Receita completa aqui, aproveita 😊 👇",
-    "{nome}, pega a receita completa aqui 👇👇👇",
-    "Oi {nome}! Clica no botão abaixo pra pegar a receita 👇",
+    "Oi {nome}, vi que vc comentou! Receitas novas todo dia direto no seu celular, entra aqui 👇👇👇",
+    "Oiê {nome}! Vi seu comentário. Pega a receita e muitas outras aqui 👇",
+    "Oi {nome}, que bom que gostou! Entra no meu canal pra receber receitas novas todo dia 👇",
+    "Olá {nome}! Vi seu comentário. Quer receber receitas direto no celular? Toca aqui 👇👇",
+    "Oi {nome}! A receita tá aqui, entra no canal pra ver essa e muitas outras 👇👇👇",
+    "{nome}, vi que vc quer a receita! Entra no canal que posto várias por dia 👇",
+    "Oiê {nome}, aqui tá a receita e muito mais pra vc 👇👇👇",
+    "Oi {nome}! Receitas novas todo dia aqui, entra pra ver 😊 👇",
+    "{nome}, pega aqui essa e várias outras receitas 👇👇👇",
+    "Oi {nome}! Clica no botão e entra no canal de receitas 👇",
 )
 
 # Pool de mensagens pra DM Auto-Reply.
 # Formato parecido, mas texto de abertura diferente (a pessoa veio na DM
 # direto, não comentando — então "vi que vc comentou" não faz sentido).
 DM_REPLY_MENSAGENS: tuple[str, ...] = (
-    "Oi {nome}! A receita está aqui, toca abaixo 👇👇👇",
-    "Oiê {nome}! Pega a receita aqui 👇",
-    "Oi {nome}! Clica aqui pra ver a receita completa 👇👇👇",
-    "{nome}, receita completa aqui embaixo 👇",
-    "Oi {nome}! Toca no botão abaixo pra receita 👇👇👇",
-    "Oiê {nome}! Receita completa aqui, aproveita 😊 👇",
-    "Oi {nome}! A receita tá pronta aqui pra vc 👇👇👇",
-    "{nome}, pega aqui a receita completa 👇",
-    "Oi {nome}! Toca abaixo e aproveita a receita 👇👇👇",
-    "Olá {nome}! Receita completinha aqui 👇",
+    "Oi {nome}! A receita está no meu canal, entra aqui 👇👇👇",
+    "Oiê {nome}! Pega a receita e muitas outras aqui 👇",
+    "Oi {nome}! Clica aqui pra entrar no canal de receitas 👇👇👇",
+    "{nome}, receitas novas todo dia aqui embaixo 👇",
+    "Oi {nome}! Toca abaixo pra receber receitas no seu celular 👇👇👇",
+    "Oiê {nome}! Canal com receita todo dia, entra aí 😊 👇",
+    "Oi {nome}! A receita tá aqui no canal, aproveita 👇👇👇",
+    "{nome}, pega aqui essa e várias outras receitas 👇",
+    "Oi {nome}! Toca abaixo e já começa a receber receitas 👇👇👇",
+    "Olá {nome}! Canal com várias receitas aqui 👇",
 )
 
 # Nome de fallback quando a Graph API não devolve first_name (usuário
@@ -71,15 +71,17 @@ KEYWORDS_DM: tuple[str, ...] = (
 BOTAO_TEXTOS: tuple[str, ...] = (
     "Sim",
     "SIM",
-    "Quero a receita",
+    "Entrar no canal",
+    "Entrar no Telegram",
+    "Ver no Telegram",
+    "Quero receber",
     "Receita aqui",
-    "Pegar receita",
-    "Ver receita",
 )
 
-# URL destino do botão. A landing page `/dicas-receitasvip/` já tem o
-# funil de captura pro grupo WhatsApp.
-URL_LANDING = "https://dicasessenciais.net/dicas-receitasvip/"
+# URL destino do botão. A estratégia do Robson virou enviar todos os
+# leads direto pro canal do Telegram @lauraschmidtreceitas — zero fricção,
+# ativo próprio, escala ilimitada, sem risco de banimento como no WhatsApp.
+URL_LANDING = "https://t.me/lauraschmidtreceitas"
 
 # Respostas PÚBLICAS no comentário avisando que a DM foi enviada.
 # Serve 3 propósitos: (1) a pessoa checar a DM, (2) social proof pra quem
