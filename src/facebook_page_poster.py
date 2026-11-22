@@ -164,24 +164,27 @@ def montar_caption(receita: Receita, *, seed: int | None = None) -> str:
 def _gerar_link(receita: Receita, rng: random.Random) -> str:
     """Escolhe o link a partir do slug.
 
-    Distribuição (anti-padrão, ajustada com base nos exemplos reais):
-      35% — busca ampla: ?s={primeira palavra}    (ex.: "pudim")
-      20% — busca média: ?s={duas palavras}       (ex.: "batata+gratinada")
-      25% — URL direta da receita                  (SEO/link juice, usado real)
-      20% — página de captura (lead magnet)        (/dicas-receitasvip/)
+    Distribuição definida pelo Robson: 60% do tráfego pro blog (gera
+    pageview e AdSense) e 40% pra landing /dicas-receitasvip/ (que
+    redireciona pro canal Telegram, captura o lead).
 
-    O link de busca lista várias receitas na página de resultados do
-    WordPress, aumentando pageview e AdSense. A URL direta reforça SEO.
-    O lead magnet captura pra WhatsApp.
+    Dentro dos 60% do blog, varia o formato de URL pra não ficar
+    previsível ao Meta:
+      25% — busca ampla: ?s={primeira palavra}    (ex.: "pudim")
+      15% — busca média: ?s={duas palavras}       (ex.: "batata+gratinada")
+      20% — URL direta da receita                  (SEO/link juice)
+
+    Fora dos 60% do blog:
+      40% — landing /dicas-receitasvip/            (captação pro Telegram)
     """
     r = rng.random()
-    if r < 0.35:
+    if r < 0.25:
         termo = _termo_de_busca(receita.slug)
         return URL_BASE_BUSCA.format(termo=termo)
-    if r < 0.55:
+    if r < 0.40:
         termo = _termo_de_busca_expandido(receita.slug, n_palavras=2)
         return URL_BASE_BUSCA.format(termo=termo)
-    if r < 0.80:
+    if r < 0.60:
         return receita.url
     return URL_LEAD_MAGNET
 
