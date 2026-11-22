@@ -77,11 +77,10 @@ PALAVRAS_CONEXAO: frozenset[str] = frozenset({
     "em", "ou",
 })
 
-# Link do canal Telegram — usado como variação anti-spam em ~20% dos
-# primeiros comentários dos posts da Fanpage. Substitui a antiga landing
-# /dicas-receitasvip/ (que direcionava pro grupo WhatsApp) porque a
-# estratégia virou concentrar tudo no canal Telegram Laura Schmidt.
-URL_LEAD_MAGNET = "https://t.me/lauraschmidtreceitas"
+# Landing page do painel do Robson (`/dicas-receitasvip/`). Hoje
+# redireciona pro canal Telegram Laura Schmidt, mas o painel permite
+# trocar destino/rotacionar grupos sem mexer no código.
+URL_LEAD_MAGNET = "https://dicasessenciais.net/dicas-receitasvip/"
 
 # Base do site pra montar URLs de busca (?s=termo).
 URL_BASE_BUSCA = "https://dicasessenciais.net/?s={termo}"

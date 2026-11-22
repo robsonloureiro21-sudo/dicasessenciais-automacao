@@ -78,10 +78,15 @@ BOTAO_TEXTOS: tuple[str, ...] = (
     "Receita aqui",
 )
 
-# URL destino do botão. A estratégia do Robson virou enviar todos os
-# leads direto pro canal do Telegram @lauraschmidtreceitas — zero fricção,
-# ativo próprio, escala ilimitada, sem risco de banimento como no WhatsApp.
-URL_LANDING = "https://t.me/lauraschmidtreceitas"
+# URL destino do botão. A landing page tem um painel PHP próprio do
+# Robson que:
+#   1. Conta visitas (analytics por dia)
+#   2. Redireciona pro canal/grupo ATUAL (hoje é Telegram Laura Schmidt)
+#   3. Rotaciona entre múltiplos destinos quando bate um threshold
+#      ("Intervalo de Mudança de Grupo")
+# Mandar os leads por aqui preserva as métricas e deixa o Robson mudar
+# o destino final sem mexer no código.
+URL_LANDING = "https://dicasessenciais.net/dicas-receitasvip/"
 
 # Respostas PÚBLICAS no comentário avisando que a DM foi enviada.
 # Serve 3 propósitos: (1) a pessoa checar a DM, (2) social proof pra quem
