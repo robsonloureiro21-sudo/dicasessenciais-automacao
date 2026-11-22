@@ -1,0 +1,82 @@
+"""Pools de mensagens para os pipelines de lead capture.
+
+Baseado nos fluxos reais do ManyChat antigo do Robson:
+- Comment Reply: Private Reply quando alguém comenta em QUALQUER post da Fanpage
+- DM Auto-Reply: resposta quando alguém manda DM pra Fanpage com keyword
+
+Ambos enviam Button Template com link pra /dicas-receitasvip/ (landing
+page de captura que leva pro grupo do WhatsApp).
+"""
+
+# Template base (ManyChat original):
+#   "Oi, [Primeiro Nome]! Vi que vc comentou em nossa publicação!
+#    Diga SIM e toque aqui 👇👇👇"
+#   [Botão: Sim] → /dicas-receitasvip/
+
+# Pool de mensagens pra Comment Reply (Private Reply em comentário).
+# {nome} será substituído pelo primeiro nome do usuário, ou cai no fallback
+# "amiga" quando o nome não for obtido.
+COMMENT_REPLY_MENSAGENS: tuple[str, ...] = (
+    "Oi {nome}, vi que vc comentou em nossa publicação! Diga SIM e toque aqui 👇👇👇",
+    "Oiê {nome}! Vi seu comentário. Diga SIM e toque abaixo pra receita completa 👇",
+    "Oi {nome}, que bom que gostou! Clica aqui pra receita completa 👇👇👇",
+    "Olá {nome}! Vi seu comentário. Quer a receita? Toca aqui 👇👇",
+    "Oi {nome}! A receita tá aqui embaixo, toca pra ver 👇👇👇",
+    "{nome}, vi que vc quer a receita! Toca aqui que te mando 👇",
+    "Oiê {nome}, aqui tá a receita completinha pra vc 👇👇👇",
+    "Oi {nome}! Receita completa aqui, aproveita 😊 👇",
+    "{nome}, pega a receita completa aqui 👇👇👇",
+    "Oi {nome}! Clica no botão abaixo pra pegar a receita 👇",
+)
+
+# Pool de mensagens pra DM Auto-Reply.
+# Formato parecido, mas texto de abertura diferente (a pessoa veio na DM
+# direto, não comentando — então "vi que vc comentou" não faz sentido).
+DM_REPLY_MENSAGENS: tuple[str, ...] = (
+    "Oi {nome}! A receita está aqui, toca abaixo 👇👇👇",
+    "Oiê {nome}! Pega a receita aqui 👇",
+    "Oi {nome}! Clica aqui pra ver a receita completa 👇👇👇",
+    "{nome}, receita completa aqui embaixo 👇",
+    "Oi {nome}! Toca no botão abaixo pra receita 👇👇👇",
+    "Oiê {nome}! Receita completa aqui, aproveita 😊 👇",
+    "Oi {nome}! A receita tá pronta aqui pra vc 👇👇👇",
+    "{nome}, pega aqui a receita completa 👇",
+    "Oi {nome}! Toca abaixo e aproveita a receita 👇👇👇",
+    "Olá {nome}! Receita completinha aqui 👇",
+)
+
+# Nome de fallback quando a Graph API não devolve first_name (usuário
+# com perfil restrito, bot sem permissão, etc.).
+FALLBACK_NOME = "amiga"
+
+# Keywords que ativam o DM Auto-Reply (lower case, compara case-insensitive
+# com a mensagem inteira; qualquer ocorrência basta). Mesma lista do fluxo
+# ManyChat original.
+KEYWORDS_DM: tuple[str, ...] = (
+    "comecar", "começar",
+    "quero",
+    "receita",
+    "oi", "olá", "ola",
+    "eu",
+    "cade", "cadê",
+    "up",
+    "link",
+    "sim",
+    "aceito",
+    "adoro",
+    "amo",
+)
+
+# Botões possíveis (variação anti-spam).
+BOTAO_TEXTOS: tuple[str, ...] = (
+    "Sim",
+    "SIM",
+    "Quero a receita",
+    "Receita aqui",
+    "Pegar receita",
+    "Ver receita",
+)
+
+# URL destino do botão. A landing page `/dicas-receitasvip/` já tem o
+# funil de captura pro grupo WhatsApp.
+URL_LANDING = "https://dicasessenciais.net/dicas-receitasvip/"

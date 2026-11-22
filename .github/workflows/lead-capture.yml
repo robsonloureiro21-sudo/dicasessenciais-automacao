@@ -1,0 +1,36 @@
+name: Lead Capture (Messenger)
+
+on:
+  schedule:
+    # A cada 10 min, em minutos fora de pico. Cobre a janela 06h-23h BV.
+    # Minutos escolhidos pra nao conflitar com post-diario (:07,:22,:37,:52)
+    # nem processar-comentarios (:04,:19,:34,:49).
+    - cron: "11,26,41,56 10-23 * * *"
+    - cron: "11,26,41,56 0-2 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Processar comentarios e DMs
+        env:
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+        run: |
+          cd src
+          python lead_capture.py
