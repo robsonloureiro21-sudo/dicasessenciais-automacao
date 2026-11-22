@@ -1,0 +1,80 @@
+name: Facebook — verificar token
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Debug token (não expõe valor)
+        env:
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+        run: |
+          set -eo pipefail
+
+          echo "=== 1. Verificação básica: token existe? ==="
+          if [ -z "$FACEBOOK_PAGE_ACCESS_TOKEN" ]; then
+            echo "❌ FACEBOOK_PAGE_ACCESS_TOKEN está vazio"
+            exit 1
+          fi
+          echo "✅ Token presente (${#FACEBOOK_PAGE_ACCESS_TOKEN} caracteres)"
+          echo ""
+
+          echo "=== 2. Chamada /me (identifica token) ==="
+          ME_RESPONSE=$(curl -s -G \
+            "https://graph.facebook.com/v21.0/me" \
+            --data-urlencode "access_token=$FACEBOOK_PAGE_ACCESS_TOKEN" \
+            --data-urlencode "fields=id,name")
+          echo "$ME_RESPONSE"
+          echo ""
+
+          # Se retornar erro, falha
+          if echo "$ME_RESPONSE" | grep -q '"error"'; then
+            echo "❌ TOKEN INVÁLIDO OU EXPIRADO"
+            exit 1
+          fi
+
+          echo "=== 3. Informações sobre o token (debug_token) ==="
+          DEBUG_RESPONSE=$(curl -s -G \
+            "https://graph.facebook.com/v21.0/debug_token" \
+            --data-urlencode "input_token=$FACEBOOK_PAGE_ACCESS_TOKEN" \
+            --data-urlencode "access_token=$FACEBOOK_PAGE_ACCESS_TOKEN")
+          echo "$DEBUG_RESPONSE" | python3 -m json.tool
+          echo ""
+
+          echo "=== 4. Permissões do token ==="
+          PERMS_RESPONSE=$(curl -s -G \
+            "https://graph.facebook.com/v21.0/me/permissions" \
+            --data-urlencode "access_token=$FACEBOOK_PAGE_ACCESS_TOKEN")
+          echo "$PERMS_RESPONSE" | python3 -m json.tool
+          echo ""
+
+          echo "=== 5. Teste leitura da página ==="
+          PAGE_RESPONSE=$(curl -s -G \
+            "https://graph.facebook.com/v21.0/$FACEBOOK_PAGE_ID" \
+            --data-urlencode "access_token=$FACEBOOK_PAGE_ACCESS_TOKEN" \
+            --data-urlencode "fields=id,name,access_token,fan_count")
+          # Oculta o access_token da página no log
+          echo "$PAGE_RESPONSE" | python3 -c "
+          import json, sys
+          try:
+              data = json.loads(sys.stdin.read())
+              if 'access_token' in data:
+                  data['access_token'] = f'<HIDDEN - {len(data[\"access_token\"])} chars>'
+              print(json.dumps(data, indent=2, ensure_ascii=False))
+          except Exception as e:
+              print(f'Erro ao processar: {e}')
+          "
+          echo ""
+
+          echo "=== CONCLUSÃO ==="
+          if echo "$PAGE_RESPONSE" | grep -q '"error"'; then
+            echo "❌ Token válido MAS não tem acesso à página ou a página está restrita"
+            exit 1
+          fi
+          echo "✅ Token íntegro e com acesso à página"
