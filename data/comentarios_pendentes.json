@@ -9,24 +9,9 @@
     "editar_em": "2026-11-23T15:46:13.735013-04:00",
     "comment_id": null,
     "criado_em": "2026-11-22T19:59:55.709168-04:00",
-    "tentativas_publicar": 3,
+    "tentativas_publicar": 4,
     "tentativas_editar": 0,
-    "ultimo_erro": "publicar: Facebook rejeitou o comentário: {'message': \"Unsupported post request. Object with ID '100252632672159_1142365445176076' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\", 'type': 'GraphMethodException', 'code': 100, 'error_subcode': 33, 'fbtrace_id': 'AUMrhad8STyUPCUzJUSjFZt'}"
-  },
-  {
-    "post_id": "100252632672159_1143034231775864",
-    "page_id": "100252632672159",
-    "receita_slug": "pave-natalino-de-frutas",
-    "texto_sem_link": "Digite QUERO e confira a receita aqui 👇👇👇",
-    "texto_com_link": "Digite QUERO e confira a receita aqui 👇👇👇\nhttps://dicasessenciais.net/?s=pave+natalino",
-    "publicar_em": "2026-11-23T11:23:34.383979-04:00",
-    "editar_em": "2026-11-23T16:02:34.383979-04:00",
-    "comment_id": "1143034231775864_1132272663048856",
-    "criado_em": "2026-11-23T11:00:34.383979-04:00",
-    "tentativas_publicar": 0,
-    "tentativas_editar": 0,
-    "ultimo_erro": null,
-    "publicado_em": "2026-11-23T11:30:21.624407-04:00"
+    "ultimo_erro": "publicar: Facebook rejeitou o comentário: {'message': \"Unsupported post request. Object with ID '100252632672159_1142365445176076' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\", 'type': 'GraphMethodException', 'code': 100, 'error_subcode': 33, 'fbtrace_id': 'A4z08fFSHsPZjBlPMvaMKpv'}"
   },
   {
     "post_id": "100252632672159_1143213178424636",
