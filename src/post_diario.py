@@ -118,22 +118,75 @@ def processar_telegram(decisao, *, bot_token: str, channel_id: str) -> str | Non
     return None
 
 
+def _nomes_imagens_recentes(canal: str, dias: int = DIAS_SEM_REPETIR_RECEITA) -> set[str]:
+    """Lê do histórico os nomes de imagens já usadas recentemente na Fanpage."""
+    corte = datetime.now(BOA_VISTA) - timedelta(days=dias)
+    nomes: set[str] = set()
+    for h in _carregar_historico():
+        if h.get("canal") != canal:
+            continue
+        try:
+            quando = datetime.fromisoformat(h["quando"]).astimezone(BOA_VISTA)
+        except (ValueError, KeyError):
+            continue
+        if quando < corte:
+            continue
+        nome = h.get("imagem") or ""
+        if nome:
+            nomes.add(nome.rsplit(".", 1)[0])
+    return nomes
+
+
 def processar_facebook_page(decisao, *, page_token: str, page_id: str) -> str | None:
-    """Executa a decisão do scheduler para a Fanpage. Retorna msg de commit."""
+    """Executa a decisão do scheduler para a Fanpage. Retorna msg de commit.
+
+    Estratégia: sorteia uma imagem do banco viral no Drive, procura a
+    receita correspondente no sitemap e posta o par. Isso garante que
+    a foto, o caption e o link no comentário apontam para o mesmo prato.
+    Fallback: receita aleatória + og:image redimensionado.
+    """
     if decisao.tipo != "receita":
-        # Facebook Page não tem bom-dia; qualquer outro tipo vira nada.
         return None
 
-    receita = _enrich(escolher_receita("facebook_page"))
-    print(f"[facebook_page] receita: {receita.slug}")
-    resultado = facebook_page_poster.postar_imagem(
-        receita, page_id=page_id, page_token=page_token
+    todas_receitas = get_receitas()
+    if not todas_receitas:
+        raise RuntimeError("Sitemap não retornou receitas")
+
+    recentes_slug = _slugs_postadas_recentemente("facebook_page")
+    recentes_img = _nomes_imagens_recentes("facebook_page")
+
+    par = facebook_page_poster.escolher_par_imagem_receita(
+        todas_receitas, slugs_recentes=recentes_img,
     )
+
+    imagem_nome = None
+    if par is not None:
+        img_meta, receita = par
+        receita = _enrich(receita)
+        print(f"[facebook_page] par: {img_meta.nome} ↔ {receita.slug}")
+        resultado = facebook_page_poster.postar_par(
+            receita, img_meta, page_id=page_id, page_token=page_token,
+        )
+        imagem_nome = img_meta.nome
+    else:
+        # Fallback: receita aleatória (evita recentes) + og:image resize
+        candidatas = [r for r in todas_receitas if r.slug not in recentes_slug] or todas_receitas
+        receita = _enrich(random.choice(candidatas))
+        print(f"[facebook_page] fallback receita: {receita.slug}")
+        resultado = facebook_page_poster.postar_imagem(
+            receita, page_id=page_id, page_token=page_token,
+        )
+
     post_id = resultado.get("post_id") or resultado.get("id")
     print(f"  post_id: {post_id}")
 
     registrar_post("facebook_page", "receita", receita.slug, decisao.agora_local)
     _patch_posicao_no_historico(decisao.posicao_no_dia)
+    if imagem_nome:
+        hist = _carregar_historico()
+        if hist:
+            hist[-1]["imagem"] = imagem_nome
+            _salvar_historico(hist)
 
     # Agenda o primeiro comentário com link pra 2-3h depois (anti-penalidade).
     # Passa a posição do post no dia para que o _gerar_link mantenha a

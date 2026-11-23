@@ -35,10 +35,19 @@ from image_utils import preparar_para_fanpage
 from sitemap_reader import Receita, _enrich, get_receitas
 
 try:
-    from drive_images import baixar_imagem as _drive_baixar, escolher_imagem as _drive_escolher
+    from drive_images import (
+        ImagemViral,
+        _score_match,
+        baixar_imagem as _drive_baixar,
+        escolher_imagem as _drive_escolher,
+        listar_imagens as _drive_listar,
+        slug_bate,
+        slug_from_filename,
+    )
     _DRIVE_DISPONIVEL = True
 except ImportError:
     _DRIVE_DISPONIVEL = False
+    ImagemViral = None  # type: ignore[misc,assignment]
 
 FB_API = "https://graph.facebook.com/v21.0/{path}"
 HTTP_TIMEOUT = 60
@@ -257,45 +266,118 @@ def montar_comentario(
     return f"{cta}\n{link}"
 
 
-def _obter_imagem_para_post(receita: Receita) -> tuple[bytes, str, str]:
-    """Decide de onde vem a imagem do post FB Page.
+def _drive_habilitado() -> bool:
+    return (
+        _DRIVE_DISPONIVEL
+        and bool(os.environ.get("GOOGLE_DRIVE_CREDENTIALS_JSON", "").strip())
+    )
 
-    Prioridade:
-    1. Banco de virais no Drive (1080x1350 já pronto) — se disponível
-    2. og:image do blog + resize cor_dominante (fallback)
 
-    Retorna (bytes, mime, nome_arquivo).
+def escolher_par_imagem_receita(
+    receitas: list[Receita],
+    *,
+    slugs_recentes: set[str] | None = None,
+    seed: int | None = None,
+):
+    """Sorteia uma imagem do Drive e procura a receita correspondente no sitemap.
+
+    Garante que imagem postada + caption + link do comentário apontam
+    para o MESMO prato. Evita o cenário de postar "Selinho de Marido"
+    com link pra "Pavê Napolitano".
+
+    Retorna (ImagemViral, Receita) ou None se o Drive não estiver
+    disponível ou nenhuma imagem tiver receita correspondente.
     """
-    if _DRIVE_DISPONIVEL and os.environ.get("GOOGLE_DRIVE_CREDENTIALS_JSON", "").strip():
-        try:
-            img_meta = _drive_escolher()
-            bytes_img = _drive_baixar(img_meta.file_id)
-            print(f"  imagem (Drive): {img_meta.nome}")
-            return bytes_img, img_meta.mime, img_meta.nome
-        except Exception as exc:  # noqa: BLE001
-            print(f"  aviso: falha ao buscar imagem do Drive ({exc}) — usando og:image")
+    if not _drive_habilitado():
+        return None
 
-    # Fallback: og:image do blog com resize cor_dominante.
+    try:
+        imagens = _drive_listar()
+    except Exception as exc:  # noqa: BLE001
+        print(f"  aviso: falha ao listar Drive ({exc})")
+        return None
+    if not imagens:
+        return None
+
+    recentes = slugs_recentes or set()
+    # Remove recentes (nome sem extensão); se sobrar vazio, ignora o filtro
+    candidatas = [i for i in imagens if i.nome.rsplit(".", 1)[0] not in recentes]
+    if not candidatas:
+        candidatas = imagens
+
+    rng = random.Random(seed) if seed is not None else random
+    # Embaralha pra variar qual imagem é testada primeiro
+    ordem = list(candidatas)
+    rng.shuffle(ordem)
+
+    # Mapa de slug da receita para a receita
+    receitas_por_slug = {r.slug: r for r in receitas}
+
+    sem_match: list[str] = []
+    for img in ordem:
+        slug_img = slug_from_filename(img.nome)
+        if not slug_img:
+            continue
+        # 1) Igualdade exata ganha
+        if slug_img in receitas_por_slug:
+            return img, receitas_por_slug[slug_img]
+        # 2) Melhor match por palavras-chave (menor diferença)
+        melhores: list[tuple[int, Receita]] = []
+        for slug_r, receita in receitas_por_slug.items():
+            score = _score_match(slug_img, slug_r)
+            if score >= 0:
+                melhores.append((score, receita))
+        if melhores:
+            melhores.sort(key=lambda t: -t[0])
+            return img, melhores[0][1]
+        sem_match.append(img.nome)
+
+    if sem_match:
+        print(f"  aviso: {len(sem_match)} imagens do Drive sem receita correspondente")
+        print(f"    (primeiras: {', '.join(sem_match[:3])})")
+    return None
+
+
+def _obter_imagem_para_post(receita: Receita) -> tuple[bytes, str, str]:
+    """Baixa a imagem do Drive por slug da receita OU gera pelo og:image.
+
+    Preferência: busca no Drive uma imagem cujo nome case com o slug
+    da receita (ex: slug 'selinho-de-marido' procura
+    'Selinho de Marido.*'). Se não achar, cai pro og:image do blog.
+
+    Essa função é usada quando a receita já foi escolhida antes
+    (modo compatível com o fluxo antigo); o fluxo novo usa
+    `escolher_par_imagem_receita` e passa a imagem diretamente.
+    """
+    if _drive_habilitado():
+        try:
+            imagens = _drive_listar()
+            for img in imagens:
+                if slug_bate(slug_from_filename(img.nome), receita.slug):
+                    bytes_img = _drive_baixar(img.file_id)
+                    print(f"  imagem (Drive, slug match): {img.nome}")
+                    return bytes_img, img.mime, img.nome
+        except Exception as exc:  # noqa: BLE001
+            print(f"  aviso: falha no Drive ({exc}) — usando og:image")
+
     if not receita.imagem:
-        raise ValueError(f"Receita sem og:image e Drive indisponível: {receita.url}")
+        raise ValueError(f"Receita sem og:image e Drive sem match: {receita.url}")
     imagem = preparar_para_fanpage(receita.imagem, tipo_fundo="cor_dominante")
     print(f"  imagem (og:image resized): {receita.slug}")
     return imagem.bytes, imagem.mime, imagem.nome
 
 
-def postar_imagem(
-    receita: Receita,
+def _postar_bytes(
+    bytes_img: bytes,
+    nome_img: str,
+    mime_img: str,
+    caption: str,
     *,
     page_id: str,
     page_token: str,
-    sessao: requests.Session | None = None,
+    sessao: requests.Session | None,
 ) -> dict:
-    """Publica a foto na Fanpage. Usa banco de virais do Drive se disponível,
-    senão cai no og:image com resize 1080x1350. Retorna {id, post_id}.
-    """
-    caption = montar_caption(receita)
-    bytes_img, mime_img, nome_img = _obter_imagem_para_post(receita)
-
+    """Upload bruto de uma imagem já em bytes."""
     s = sessao or _sessao()
     url = FB_API.format(path=f"{page_id}/photos")
     payload = {"caption": caption, "access_token": page_token}
@@ -305,9 +387,6 @@ def postar_imagem(
     if "error" in data:
         raise RuntimeError(f"Facebook rejeitou o post: {data['error']}")
 
-    # Logo depois de postar, a página curte o próprio post pra dar o
-    # empurrão inicial ao algoritmo. Falha aqui não deve derrubar o post —
-    # já postou, se não conseguir curtir é só uma perda marginal.
     post_id_para_like = data.get("post_id") or data.get("id")
     if post_id_para_like:
         try:
@@ -315,6 +394,47 @@ def postar_imagem(
         except Exception as exc:  # noqa: BLE001
             print(f"  aviso: falha ao curtir o post {post_id_para_like}: {exc}")
     return data
+
+
+def postar_imagem(
+    receita: Receita,
+    *,
+    page_id: str,
+    page_token: str,
+    sessao: requests.Session | None = None,
+) -> dict:
+    """Publica a foto na Fanpage. Procura no Drive uma imagem cujo nome
+    case com o slug da receita; se não achar, cai no og:image resized.
+    """
+    caption = montar_caption(receita)
+    bytes_img, mime_img, nome_img = _obter_imagem_para_post(receita)
+    return _postar_bytes(
+        bytes_img, nome_img, mime_img, caption,
+        page_id=page_id, page_token=page_token, sessao=sessao,
+    )
+
+
+def postar_par(
+    receita: Receita,
+    img_meta,
+    *,
+    page_id: str,
+    page_token: str,
+    sessao: requests.Session | None = None,
+) -> dict:
+    """Publica um par (imagem do Drive, receita correspondente) já resolvido.
+
+    Usado pelo fluxo que sorteia imagem primeiro e busca receita correspondente,
+    garantindo que a imagem na foto, o caption e o link no comentário apontam
+    para o mesmo prato.
+    """
+    caption = montar_caption(receita)
+    bytes_img = _drive_baixar(img_meta.file_id)
+    print(f"  imagem (par Drive): {img_meta.nome} → receita {receita.slug}")
+    return _postar_bytes(
+        bytes_img, img_meta.nome, img_meta.mime, caption,
+        page_id=page_id, page_token=page_token, sessao=sessao,
+    )
 
 
 def postar_comentario(

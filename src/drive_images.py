@@ -4,6 +4,10 @@ Lê a pasta "Dicas Essenciais - Virais" (ID em DRIVE_FOLDER_ID) usando
 Service Account. Lista imagens disponíveis, escolhe uma (evitando
 repetir recentes) e baixa os bytes JPEG prontos pra upload no Facebook.
 
+Também expõe utilitário para normalizar o nome de arquivo em slug, de
+modo que a imagem possa ser pareada com a receita correspondente no
+sitemap (ex: "Selinho de Marido.jpeg" -> "selinho-de-marido").
+
 Variáveis de ambiente:
     GOOGLE_DRIVE_CREDENTIALS_JSON   — JSON completo da Service Account
                                       (conteúdo do arquivo .json)
@@ -14,6 +18,8 @@ import io
 import json
 import os
 import random
+import re
+import unicodedata
 from dataclasses import dataclass
 from typing import Optional
 
@@ -117,6 +123,78 @@ def escolher_imagem(
 def _nome_sem_ext(nome: str) -> str:
     """'Leite de Passaro.png' -> 'Leite de Passaro'"""
     return nome.rsplit(".", 1)[0] if "." in nome else nome
+
+
+def slug_from_filename(nome: str) -> str:
+    """'Selinho de Marido.jpeg' -> 'selinho-de-marido'.
+
+    - Remove extensão
+    - Remove sufixo numérico (ex: 'cuca royal 02' -> 'cuca royal')
+    - Remove acentos
+    - Lowercase
+    - Troca não-alfanumérico por hífen
+    """
+    base = _nome_sem_ext(nome)
+    base = re.sub(r"\s+\d+$", "", base)
+    base = unicodedata.normalize("NFKD", base).encode("ascii", "ignore").decode()
+    base = base.lower().strip()
+    base = re.sub(r"[^a-z0-9]+", "-", base).strip("-")
+    return base
+
+
+CONECTIVOS_SLUG = frozenset({
+    "de", "do", "da", "dos", "das", "com", "para", "por",
+    "e", "em", "na", "no", "nas", "nos", "a", "o", "ao",
+})
+
+
+def _palavras_significativas(slug: str) -> set[str]:
+    """'bolo-de-leite-condensado' -> {'bolo', 'leite', 'condensado'}."""
+    return {
+        p for p in slug.split("-")
+        if p and p not in CONECTIVOS_SLUG and not p.isdigit() and len(p) >= 2
+    }
+
+
+def slug_bate(slug_img: str, slug_receita: str) -> bool:
+    """Decide se o slug de uma imagem corresponde ao slug de uma receita.
+
+    Regra: todas as palavras significativas da imagem precisam aparecer
+    no slug da receita (ignorando conectivos como 'de', 'com', 'para').
+
+    Exemplos:
+      'leite-de-passaro' vs 'leite-de-passaro'               ✓
+      'bolo-leite-condensado' vs 'bolo-de-leite-condensado'  ✓
+      'torta-liquidificador' vs 'torta-salgada-liquidificador' ✓
+      'selinho-de-marido' vs 'selinho-de-marido-2'           ✓
+      'pimentao-com-carne-moida' vs 'pimentao-recheado'      ✗
+    """
+    if not slug_img or not slug_receita:
+        return False
+    if slug_img == slug_receita:
+        return True
+    pal_img = _palavras_significativas(slug_img)
+    pal_receita = _palavras_significativas(slug_receita)
+    if not pal_img:
+        return False
+    return pal_img.issubset(pal_receita)
+
+
+def _score_match(slug_img: str, slug_receita: str) -> int:
+    """Pontuação pro desempate quando uma imagem bate com mais de uma receita.
+
+    - Igualdade exata ganha tudo
+    - Senão, menor diferença de palavras extras na receita ganha
+    - Negativo = não bate
+    """
+    if slug_img == slug_receita:
+        return 1_000_000
+    if not slug_bate(slug_img, slug_receita):
+        return -1
+    pal_img = _palavras_significativas(slug_img)
+    pal_receita = _palavras_significativas(slug_receita)
+    extras = len(pal_receita - pal_img)
+    return 1000 - extras
 
 
 if __name__ == "__main__":
