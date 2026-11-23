@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Operação Dicas Essenciais</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📊%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+:root {
+  --bg: #0b0f14;
+  --surface: #121823;
+  --surface-2: #1a2331;
+  --surface-3: #232d3f;
+  --border: #2a3448;
+  --fg: #e6ebf3;
+  --fg-muted: #8b94a8;
+  --fg-dim: #5b6479;
+  --accent: #22c55e;
+  --accent-soft: rgba(34,197,94,0.15);
+  --warning: #eab308;
+  --warning-soft: rgba(234,179,8,0.14);
+  --danger: #ef4444;
+  --danger-soft: rgba(239,68,68,0.14);
+  --info: #3b82f6;
+  --info-soft: rgba(59,130,246,0.14);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+img { max-width: 100%; }
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+}
+h1, h2, h3 {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  text-wrap: balance;
+  margin: 0;
+}
+h1 { font-size: 1.6rem; line-height: 1.2; }
+h2 {
+  font-size: 1rem; color: var(--fg-muted);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.hdr {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.now { font-size: 0.8rem; color: var(--fg-dim); font-variant-numeric: tabular-nums; }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.status-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.75rem; font-weight: 600;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.status-pill.loading { background: var(--warning-soft); color: var(--warning); }
+.status-pill.error { background: var(--danger-soft); color: var(--danger); }
+.status-pill::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
+  70% { box-shadow: 0 0 0 10px rgba(34,197,94,0); }
+  100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+}
+.refresh-btn {
+  background: var(--surface); color: var(--fg-muted);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 6px 12px; font-size: 0.8rem; font-weight: 600;
+  cursor: pointer; font-family: inherit;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.refresh-btn:hover { background: var(--surface-2); color: var(--fg); }
+.refresh-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.refresh-btn:disabled { opacity: 0.5; cursor: wait; }
+.refresh-btn.spinning .refresh-icon { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.kpis {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 10px; margin: 24px 0 32px;
+}
+@media (min-width: 640px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+.kpi {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px; min-width: 0;
+}
+.kpi-label {
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-dim); font-weight: 600; margin-bottom: 6px;
+}
+.kpi-value {
+  font-size: 1.75rem; font-weight: 700; line-height: 1;
+  font-variant-numeric: tabular-nums; color: var(--fg);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+.kpi-sub { font-size: 0.75rem; color: var(--fg-muted); margin-top: 6px; }
+
+section { margin-bottom: 36px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px; min-width: 0;
+}
+
+.timeline { display: flex; flex-direction: column; gap: 2px; }
+.row {
+  display: grid; grid-template-columns: 56px 12px 1fr auto;
+  gap: 12px; align-items: center;
+  padding: 10px 0; min-width: 0;
+}
+.row .time {
+  font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  font-size: 0.85rem; font-weight: 600; color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+.row .dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--fg-dim); justify-self: center;
+}
+.row.done .dot { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.row.upcoming .dot { background: var(--info); box-shadow: 0 0 0 3px var(--info-soft); }
+.row.missed .dot { background: var(--danger); box-shadow: 0 0 0 3px var(--danger-soft); }
+.row .what {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--fg);
+}
+.row .tag {
+  font-size: 0.7rem; font-weight: 600; padding: 3px 8px; border-radius: 6px;
+  background: var(--surface-3); color: var(--fg-muted);
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.row.done .tag { background: var(--accent-soft); color: var(--accent); }
+.row.upcoming .tag { background: var(--info-soft); color: var(--info); }
+.row.missed .tag { background: var(--danger-soft); color: var(--danger); }
+
+.channel-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.channel-head .name {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 600; font-size: 0.95rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.channel-head .meta {
+  font-size: 0.75rem; color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+.channel-grid {
+  display: grid; grid-template-columns: 1fr; gap: 20px;
+}
+@media (min-width: 780px) { .channel-grid { grid-template-columns: 1fr 1fr; } }
+
+.history-list { display: flex; flex-direction: column; }
+.history-row {
+  display: grid; grid-template-columns: auto 1fr auto;
+  gap: 12px; align-items: center; padding: 10px 0;
+  border-bottom: 1px solid var(--border); min-width: 0;
+}
+.history-row:last-child { border-bottom: none; }
+.history-row .chan {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px; border-radius: 4px;
+}
+.chan.telegram { background: rgba(58,139,218,0.18); color: #6ab3ea; }
+.chan.facebook_page { background: rgba(24,119,242,0.18); color: #7ba6f7; }
+.history-row .descr {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--fg); font-size: 0.9rem;
+}
+.history-row .when {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem; color: var(--fg-dim); font-variant-numeric: tabular-nums;
+}
+
+.status-grid {
+  display: grid; grid-template-columns: 1fr; gap: 10px;
+}
+@media (min-width: 640px) { .status-grid { grid-template-columns: 1fr 1fr; } }
+.status-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; background: var(--surface-2);
+  border-radius: 10px; border: 1px solid var(--border);
+  min-width: 0;
+}
+.status-item .light {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--accent); flex-shrink: 0;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.status-item.warn .light { background: var(--warning); box-shadow: 0 0 0 3px var(--warning-soft); }
+.status-item .meta { min-width: 0; }
+.status-item .title { font-weight: 600; font-size: 0.9rem; color: var(--fg); }
+.status-item .sub { font-size: 0.75rem; color: var(--fg-muted); margin-top: 2px; }
+
+.footer {
+  margin-top: 40px; padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem; color: var(--fg-dim); text-align: center;
+}
+.footer code {
+  background: var(--surface-2); padding: 1px 6px; border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace; color: var(--fg-muted);
+}
+
+.empty {
+  padding: 24px; text-align: center;
+  color: var(--fg-muted); font-size: 0.85rem; font-style: italic;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 50%, var(--surface-2) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+  height: 1em;
+  display: inline-block;
+  min-width: 2ch;
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hdr">
+    <div>
+      <h1>Operação Dicas Essenciais</h1>
+      <div class="now" id="now-stamp">calculando…</div>
+    </div>
+    <div class="topbar-right">
+      <span class="status-pill loading" id="status-pill">carregando</span>
+      <button class="refresh-btn" id="refresh-btn" type="button" aria-label="Atualizar dados">
+        <span class="refresh-icon" aria-hidden="true">↻</span>
+        <span>Atualizar</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="kpi-label">Posts totais</div>
+      <div class="kpi-value" id="kpi-posts"><span class="skeleton" style="width:3ch"></span></div>
+      <div class="kpi-sub">no histórico</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Posts hoje</div>
+      <div class="kpi-value" id="kpi-hoje"><span class="skeleton" style="width:2ch"></span></div>
+      <div class="kpi-sub" id="kpi-hoje-sub">—</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Próximo post</div>
+      <div class="kpi-value" id="kpi-next"><span class="skeleton" style="width:4ch"></span></div>
+      <div class="kpi-sub" id="kpi-next-sub">—</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Dia ramp-up</div>
+      <div class="kpi-value" id="kpi-rampup"><span class="skeleton" style="width:3ch"></span></div>
+      <div class="kpi-sub" id="kpi-rampup-sub">—</div>
+    </div>
+  </div>
+
+  <section>
+    <h2 id="titulo-hoje">Hoje</h2>
+    <div class="channel-grid">
+      <div class="card">
+        <div class="channel-head">
+          <div class="name">📱 Telegram</div>
+          <div class="meta" id="meta-tg-hoje">—</div>
+        </div>
+        <div class="timeline" id="tl-tg-hoje"></div>
+      </div>
+      <div class="card">
+        <div class="channel-head">
+          <div class="name">📘 Facebook Page</div>
+          <div class="meta" id="meta-fb-hoje">—</div>
+        </div>
+        <div class="timeline" id="tl-fb-hoje"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="titulo-amanha">Amanhã</h2>
+    <div class="channel-grid">
+      <div class="card">
+        <div class="channel-head">
+          <div class="name">📱 Telegram</div>
+          <div class="meta" id="meta-tg-amanha">—</div>
+        </div>
+        <div class="timeline" id="tl-tg-amanha"></div>
+      </div>
+      <div class="card">
+        <div class="channel-head">
+          <div class="name">📘 Facebook Page</div>
+          <div class="meta" id="meta-fb-amanha">—</div>
+        </div>
+        <div class="timeline" id="tl-fb-amanha"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Histórico recente</h2>
+    <div class="card">
+      <div class="history-list" id="history">
+        <div class="empty">Carregando histórico…</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Saúde do sistema</h2>
+    <div class="status-grid">
+      <div class="status-item">
+        <div class="light"></div>
+        <div class="meta">
+          <div class="title">cron-job.org</div>
+          <div class="sub">3 jobs ativos, disparando a cada 15 min</div>
+        </div>
+      </div>
+      <div class="status-item">
+        <div class="light"></div>
+        <div class="meta">
+          <div class="title">Canal Telegram</div>
+          <div class="sub">@lauraschmidtreceitas · bot oficial</div>
+        </div>
+      </div>
+      <div class="status-item">
+        <div class="light"></div>
+        <div class="meta">
+          <div class="title">Fanpage Facebook</div>
+          <div class="sub">Inspire Sabor & Vida · token permanente · auto-like ativo</div>
+        </div>
+      </div>
+      <div class="status-item">
+        <div class="light"></div>
+        <div class="meta">
+          <div class="title">Banco de virais (Drive)</div>
+          <div class="sub">Pasta 'Dicas Essenciais - Virais' · 29+ imagens 1080x1350</div>
+        </div>
+      </div>
+      <div class="status-item">
+        <div class="light"></div>
+        <div class="meta">
+          <div class="title">Landing /dicas-receitasvip/</div>
+          <div class="sub">Redirect → t.me/lauraschmidtreceitas · rodízio ativo</div>
+        </div>
+      </div>
+      <div class="status-item warn">
+        <div class="light"></div>
+        <div class="meta">
+          <div class="title">Lead Capture</div>
+          <div class="sub">Pool 1.200+ variações pronto · reativação pós-restauração FB</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    Dados ao vivo de <code>github.com/robsonloureiro21-sudo/dicasessenciais-automacao</code>
+    · última atualização <code id="last-refresh">—</code>
+  </div>
+</div>
+
+<script>
+const REPO = 'robsonloureiro21-sudo/dicasessenciais-automacao';
+const BRANCH = 'main';
+const RAW = (path) => `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${path}?t=${Date.now()}`;
+
+let STATE = {
+  historico: [],
+  config: null,
+  lastRefresh: null,
+};
+
+const tsPad = (n) => String(n).padStart(2, '0');
+
+function boaVistaNow() {
+  // Boa Vista = UTC-4, sem horário de verão
+  const utc = new Date();
+  return new Date(utc.getTime() - 4 * 3600 * 1000);
+}
+
+function boaVistaDateStr(offsetDays = 0) {
+  const d = boaVistaNow();
+  d.setUTCDate(d.getUTCDate() + offsetDays);
+  return `${tsPad(d.getUTCDate())}/${tsPad(d.getUTCMonth() + 1)}/${d.getUTCFullYear()}`;
+}
+
+function boaVistaIsoDate(offsetDays = 0) {
+  const d = boaVistaNow();
+  d.setUTCDate(d.getUTCDate() + offsetDays);
+  return `${d.getUTCFullYear()}-${tsPad(d.getUTCMonth() + 1)}-${tsPad(d.getUTCDate())}`;
+}
+
+function minutesNowBV() {
+  const d = boaVistaNow();
+  return d.getUTCHours() * 60 + d.getUTCMinutes();
+}
+
+function parseHHMM(s) {
+  const [h, m] = s.split(':').map(Number);
+  return { h, m, min: h * 60 + m };
+}
+
+function diasSinceStart(rampupInicio, dataIso) {
+  const a = new Date(rampupInicio + 'T00:00:00Z').getTime();
+  const b = new Date(dataIso + 'T00:00:00Z').getTime();
+  return Math.max(0, Math.round((b - a) / (24 * 3600 * 1000)));
+}
+
+function receitasNoDia(canalCfg, dataIso) {
+  const dias = diasSinceStart(canalCfg.rampup_inicio, dataIso);
+  const n = canalCfg.rampup_inicial + dias * canalCfg.rampup_passo_por_dia;
+  return Math.min(n, canalCfg.max_receitas_dia);
+}
+
+function gerarAgenda(canalCfg, dataIso) {
+  const n = receitasNoDia(canalCfg, dataIso);
+  const eventos = [];
+  if (canalCfg.hora_bom_dia) {
+    eventos.push({ tipo: 'bom_dia', hora: canalCfg.hora_bom_dia });
+  }
+  const inicio = parseHHMM(canalCfg.hora_inicio_receitas).min;
+  const fim = parseHHMM(canalCfg.hora_fim_receitas).min;
+  if (n === 1) {
+    const h = Math.floor(inicio / 60);
+    const m = inicio % 60;
+    eventos.push({ tipo: 'receita', hora: `${tsPad(h)}:${tsPad(m)}`, i: 1, n });
+  } else {
+    const intervalo = (fim - inicio) / (n - 1);
+    for (let i = 0; i < n; i++) {
+      const min = Math.round(inicio + i * intervalo);
+      const h = Math.floor(min / 60);
+      const m = min % 60;
+      eventos.push({ tipo: 'receita', hora: `${tsPad(h)}:${tsPad(m)}`, i: i + 1, n });
+    }
+  }
+  return eventos;
+}
+
+function statusDe(evento, isToday) {
+  if (!isToday) return 'upcoming';
+  const { min } = parseHHMM(evento.hora);
+  const agora = minutesNowBV();
+  if (agora >= min + 30) return 'missed';
+  return 'upcoming';
+}
+
+function renderTimeline(elId, eventos, isToday) {
+  const el = document.getElementById(elId);
+  if (!eventos.length) {
+    el.innerHTML = '<div class="empty">Sem eventos nesse dia</div>';
+    return;
+  }
+  el.innerHTML = eventos.map(e => {
+    const st = statusDe(e, isToday);
+    const tag = e.tipo === 'bom_dia' ? 'BOM DIA' : `${e.i}/${e.n}`;
+    const label = e.tipo === 'bom_dia' ? 'Mensagem motivacional' : 'Receita do dia';
+    return `<div class="row ${st}">
+      <div class="time">${e.hora}</div>
+      <div class="dot"></div>
+      <div class="what">${label}</div>
+      <div class="tag">${tag}</div>
+    </div>`;
+  }).join('');
+}
+
+function formatSlug(id) {
+  return id.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+}
+
+function renderHistorico() {
+  const el = document.getElementById('history');
+  if (!STATE.historico.length) {
+    el.innerHTML = '<div class="empty">Nenhum post registrado ainda</div>';
+    return;
+  }
+  const items = [...STATE.historico].reverse().slice(0, 20);
+  el.innerHTML = items.map(p => {
+    const dt = new Date(p.quando);
+    const bvDt = new Date(dt.getTime() - 4 * 3600 * 1000);
+    const when = `${tsPad(bvDt.getUTCDate())}/${tsPad(bvDt.getUTCMonth() + 1)} ${tsPad(bvDt.getUTCHours())}:${tsPad(bvDt.getUTCMinutes())}`;
+    let desc = p.id;
+    if (p.tipo === 'receita') desc = formatSlug(p.id);
+    const chanLabel = p.canal === 'telegram' ? 'TG' : 'FB';
+    return `<div class="history-row">
+      <span class="chan ${p.canal}">${chanLabel}</span>
+      <div class="descr">${desc}</div>
+      <div class="when">${when}</div>
+    </div>`;
+  }).join('');
+}
+
+function postsFeitosHoje() {
+  const hojeIso = boaVistaIsoDate(0);
+  return STATE.historico.filter(p => {
+    const dt = new Date(p.quando);
+    const bvDt = new Date(dt.getTime() - 4 * 3600 * 1000);
+    const iso = `${bvDt.getUTCFullYear()}-${tsPad(bvDt.getUTCMonth() + 1)}-${tsPad(bvDt.getUTCDate())}`;
+    return iso === hojeIso;
+  });
+}
+
+function proximoPost() {
+  if (!STATE.config) return null;
+  const agora = minutesNowBV();
+  const agTg = gerarAgenda(STATE.config.canais.telegram, boaVistaIsoDate(0));
+  const agFb = gerarAgenda(STATE.config.canais.facebook_page, boaVistaIsoDate(0));
+  const todos = [
+    ...agTg.map(e => ({ ...e, canal: 'Telegram', dia: 'hoje' })),
+    ...agFb.map(e => ({ ...e, canal: 'Facebook', dia: 'hoje' })),
+  ];
+  const futuros = todos.filter(e => parseHHMM(e.hora).min >= agora - 15)
+                        .sort((a, b) => parseHHMM(a.hora).min - parseHHMM(b.hora).min);
+  if (futuros.length) return futuros[0];
+  const agTgAm = gerarAgenda(STATE.config.canais.telegram, boaVistaIsoDate(1));
+  const primeiro = agTgAm[0];
+  if (primeiro) return { ...primeiro, canal: 'Telegram', dia: 'amanhã' };
+  return null;
+}
+
+function updateUI() {
+  const bv = boaVistaNow();
+  const nowStr = `${tsPad(bv.getUTCDate())}/${tsPad(bv.getUTCMonth() + 1)} · ${tsPad(bv.getUTCHours())}:${tsPad(bv.getUTCMinutes())} BV`;
+  document.getElementById('now-stamp').textContent = nowStr;
+
+  const hojeStr = boaVistaDateStr(0);
+  const amanhaStr = boaVistaDateStr(1);
+
+  if (STATE.config) {
+    const diasRampup = diasSinceStart(STATE.config.canais.telegram.rampup_inicio, boaVistaIsoDate(0));
+    document.getElementById('titulo-hoje').textContent = `Hoje · ${hojeStr} · Dia ${diasRampup + 1}`;
+    document.getElementById('titulo-amanha').textContent = `Amanhã · ${amanhaStr} · Dia ${diasRampup + 2}`;
+
+    const agTgHoje = gerarAgenda(STATE.config.canais.telegram, boaVistaIsoDate(0));
+    const agFbHoje = gerarAgenda(STATE.config.canais.facebook_page, boaVistaIsoDate(0));
+    const agTgAmanha = gerarAgenda(STATE.config.canais.telegram, boaVistaIsoDate(1));
+    const agFbAmanha = gerarAgenda(STATE.config.canais.facebook_page, boaVistaIsoDate(1));
+
+    renderTimeline('tl-tg-hoje', agTgHoje, true);
+    renderTimeline('tl-fb-hoje', agFbHoje, true);
+    renderTimeline('tl-tg-amanha', agTgAmanha, false);
+    renderTimeline('tl-fb-amanha', agFbAmanha, false);
+
+    const recTg = agTgHoje.filter(e => e.tipo === 'receita').length;
+    const recFb = agFbHoje.filter(e => e.tipo === 'receita').length;
+    const bdTg = agTgHoje.some(e => e.tipo === 'bom_dia');
+    document.getElementById('meta-tg-hoje').textContent = `${recTg} receitas${bdTg ? ' + bom-dia' : ''}`;
+    document.getElementById('meta-fb-hoje').textContent = `${recFb} posts`;
+
+    const recTgA = agTgAmanha.filter(e => e.tipo === 'receita').length;
+    const recFbA = agFbAmanha.filter(e => e.tipo === 'receita').length;
+    const bdTgA = agTgAmanha.some(e => e.tipo === 'bom_dia');
+    document.getElementById('meta-tg-amanha').textContent = `${recTgA} receitas${bdTgA ? ' + bom-dia' : ''}`;
+    document.getElementById('meta-fb-amanha').textContent = `${recFbA} posts`;
+
+    document.getElementById('kpi-rampup').textContent = `D${diasRampup + 1}`;
+    document.getElementById('kpi-rampup-sub').textContent = `${recTg + recFb} posts esperados hoje`;
+
+    const prox = proximoPost();
+    if (prox) {
+      document.getElementById('kpi-next').textContent = prox.hora;
+      document.getElementById('kpi-next-sub').textContent = `${prox.canal} · ${prox.dia}`;
+    } else {
+      document.getElementById('kpi-next').textContent = '—';
+      document.getElementById('kpi-next-sub').textContent = 'fim do ciclo';
+    }
+  }
+
+  document.getElementById('kpi-posts').textContent = STATE.historico.length;
+  const hoje = postsFeitosHoje();
+  document.getElementById('kpi-hoje').textContent = hoje.length;
+  const tgHoje = hoje.filter(p => p.canal === 'telegram').length;
+  const fbHoje = hoje.filter(p => p.canal === 'facebook_page').length;
+  document.getElementById('kpi-hoje-sub').textContent = `${tgHoje} TG · ${fbHoje} FB`;
+
+  renderHistorico();
+
+  if (STATE.lastRefresh) {
+    const r = STATE.lastRefresh;
+    const bvh = (r.getUTCHours() - 4 + 24) % 24;
+    document.getElementById('last-refresh').textContent =
+      `${tsPad(r.getUTCDate())}/${tsPad(r.getUTCMonth() + 1)} ${tsPad(bvh)}:${tsPad(r.getUTCMinutes())} BV`;
+  }
+}
+
+async function fetchDados() {
+  const pill = document.getElementById('status-pill');
+  const btn = document.getElementById('refresh-btn');
+  pill.className = 'status-pill loading';
+  pill.textContent = 'carregando';
+  btn.classList.add('spinning');
+  btn.disabled = true;
+
+  try {
+    const [resHistorico, resConfig] = await Promise.all([
+      fetch(RAW('data/historico_posts.json')),
+      fetch(RAW('data/config.json')),
+    ]);
+    if (!resHistorico.ok) throw new Error(`histórico HTTP ${resHistorico.status}`);
+    if (!resConfig.ok) throw new Error(`config HTTP ${resConfig.status}`);
+    STATE.historico = await resHistorico.json();
+    STATE.config = await resConfig.json();
+
+    STATE.lastRefresh = new Date();
+    pill.className = 'status-pill';
+    pill.textContent = 'cron ativo';
+    updateUI();
+  } catch (err) {
+    pill.className = 'status-pill error';
+    pill.textContent = 'erro ao carregar';
+    console.error(err);
+  } finally {
+    btn.classList.remove('spinning');
+    btn.disabled = false;
+  }
+}
+
+document.getElementById('refresh-btn').addEventListener('click', fetchDados);
+
+setInterval(() => {
+  const bv = boaVistaNow();
+  document.getElementById('now-stamp').textContent =
+    `${tsPad(bv.getUTCDate())}/${tsPad(bv.getUTCMonth() + 1)} · ${tsPad(bv.getUTCHours())}:${tsPad(bv.getUTCMinutes())} BV`;
+}, 30000);
+
+setInterval(fetchDados, 120 * 1000);
+fetchDados();
+</script>
+</body>
+</html>
