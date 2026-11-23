@@ -9,24 +9,9 @@
     "editar_em": "2026-11-23T15:46:13.735013-04:00",
     "comment_id": null,
     "criado_em": "2026-11-22T19:59:55.709168-04:00",
-    "tentativas_publicar": 2,
+    "tentativas_publicar": 3,
     "tentativas_editar": 0,
-    "ultimo_erro": "publicar: Facebook rejeitou o comentário: {'message': \"Unsupported post request. Object with ID '100252632672159_1142365445176076' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\", 'type': 'GraphMethodException', 'code': 100, 'error_subcode': 33, 'fbtrace_id': 'AhA9C_nnHkReo3wdU7q6YuO'}"
-  },
-  {
-    "post_id": "100252632672159_1142433528502601",
-    "page_id": "100252632672159",
-    "receita_slug": "frango-crocante-com-alho",
-    "texto_sem_link": "Escreva ACEITO e confira a receita aqui 👇👇👇",
-    "texto_com_link": "Escreva ACEITO e confira a receita aqui 👇👇👇\nhttps://dicasessenciais.net/?s=frango",
-    "publicar_em": "2026-11-23T10:32:13.735013-04:00",
-    "editar_em": "2026-11-23T15:48:13.735013-04:00",
-    "comment_id": "1142433528502601_1358171727389558",
-    "criado_em": "2026-11-22T21:45:35.091468-04:00",
-    "tentativas_publicar": 0,
-    "tentativas_editar": 0,
-    "ultimo_erro": null,
-    "publicado_em": "2026-11-23T10:45:21.655810-04:00"
+    "ultimo_erro": "publicar: Facebook rejeitou o comentário: {'message': \"Unsupported post request. Object with ID '100252632672159_1142365445176076' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\", 'type': 'GraphMethodException', 'code': 100, 'error_subcode': 33, 'fbtrace_id': 'AUMrhad8STyUPCUzJUSjFZt'}"
   },
   {
     "post_id": "100252632672159_1143034231775864",
