@@ -54,5 +54,20 @@
     "tipo": "bom_dia",
     "id": "🌼 Bom dia! A cozinha é meu lugar favorito pra pensar. Hoje p",
     "quando": "2026-11-23T06:45:17.327316-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "arroz-com-ossobuco",
+    "quando": "2026-11-23T07:15:22.749271-04:00",
+    "posicao": 1
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "rabanada-de-forno",
+    "quando": "2026-11-23T07:15:27.664783-04:00",
+    "posicao": 1,
+    "imagem": "rabanada.png"
   }
 ]
