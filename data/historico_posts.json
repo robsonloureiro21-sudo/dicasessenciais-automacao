@@ -27,13 +27,15 @@
     "canal": "facebook_page",
     "tipo": "receita",
     "id": "overnight-de-aveia",
-    "quando": "2026-11-22T19:59:46.253403-04:00"
+    "quando": "2026-11-22T19:59:46.253403-04:00",
+    "id_post_fb": "100252632672159_1142365445176076"
   },
   {
     "canal": "facebook_page",
     "tipo": "receita",
     "id": "pave-napolitano",
-    "quando": "2026-11-22T20:23:29.441358-04:00"
+    "quando": "2026-11-22T20:23:29.441358-04:00",
+    "id_post_fb": "100252632672159_1142379498508004"
   },
   {
     "canal": "telegram",
@@ -47,7 +49,8 @@
     "tipo": "receita",
     "id": "frango-crocante-com-alho",
     "quando": "2026-11-22T21:45:25.969972-04:00",
-    "posicao": 4
+    "posicao": 4,
+    "id_post_fb": "100252632672159_1142433528502601"
   },
   {
     "canal": "telegram",
@@ -68,7 +71,8 @@
     "id": "rabanada-de-forno",
     "quando": "2026-11-23T07:15:27.664783-04:00",
     "posicao": 1,
-    "imagem": "rabanada.png"
+    "imagem": "rabanada.png",
+    "id_post_fb": "100252632672159_1142828205129800"
   },
   {
     "canal": "facebook_page",
@@ -76,7 +80,8 @@
     "id": "pave-natalino-de-frutas",
     "quando": "2026-11-23T11:00:25.601815-04:00",
     "posicao": 2,
-    "imagem": "pave natalino.png"
+    "imagem": "pave natalino.png",
+    "id_post_fb": "100252632672159_1143034231775864"
   },
   {
     "canal": "telegram",
@@ -91,6 +96,7 @@
     "id": "marinada-para-chester",
     "quando": "2026-11-23T14:30:31.250998-04:00",
     "posicao": 3,
-    "imagem": "marinada para chester.png"
+    "imagem": "marinada para chester.png",
+    "id_post_fb": "100252632672159_1143213178424636"
   }
 ]

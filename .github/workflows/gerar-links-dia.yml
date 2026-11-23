@@ -1,0 +1,50 @@
+name: Gerar links do dia para Plubee
+
+on:
+  schedule:
+    # Todo dia às 15:00 UTC = 11:00 BV (bem depois do último post da Fanpage
+    # ~10:39 e com todos os links editados). Com margem de segurança.
+    - cron: "0 15 * * *"
+    # Reforço às 19:00 UTC = 15:00 BV (caso algo atrase).
+    - cron: "0 19 * * *"
+  workflow_dispatch:
+    inputs:
+      data:
+        description: "Data (YYYY-MM-DD, 'hoje' ou 'ontem'). Vazio = hoje."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Gerar documento de links
+        run: |
+          cd src
+          python gerar_links_do_dia.py "${{ inputs.data }}"
+
+      - name: Commit e push dos arquivos gerados
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "Laura Schmidt Bot"
+          git add docs/links/
+          if git diff --cached --quiet; then
+            echo "Nada a commitar."
+            exit 0
+          fi
+          data_label="${{ inputs.data }}"
+          [ -z "$data_label" ] && data_label="hoje"
+          git commit -m "docs: gera links do dia ($data_label) para Plubee"
+          git push

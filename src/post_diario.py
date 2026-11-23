@@ -182,11 +182,15 @@ def processar_facebook_page(decisao, *, page_token: str, page_id: str) -> str | 
 
     registrar_post("facebook_page", "receita", receita.slug, decisao.agora_local)
     _patch_posicao_no_historico(decisao.posicao_no_dia)
-    if imagem_nome:
-        hist = _carregar_historico()
-        if hist:
+    # Enriquece o último item com imagem usada + post_id do FB (pra depois
+    # gerar o documento de links do dia pra Plubee).
+    hist = _carregar_historico()
+    if hist:
+        if imagem_nome:
             hist[-1]["imagem"] = imagem_nome
-            _salvar_historico(hist)
+        if post_id:
+            hist[-1]["id_post_fb"] = str(post_id)
+        _salvar_historico(hist)
 
     # Agenda o ciclo de 2 fases (anti-penalidade do Facebook):
     #   Fase 1: publica comentário SEM link logo após o post (10-30 min)
