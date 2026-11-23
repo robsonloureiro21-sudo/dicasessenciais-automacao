@@ -77,5 +77,20 @@
     "quando": "2026-11-23T11:00:25.601815-04:00",
     "posicao": 2,
     "imagem": "pave natalino.png"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "carne-com-creme-de-batata",
+    "quando": "2026-11-23T14:30:24.533755-04:00",
+    "posicao": 2
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "marinada-para-chester",
+    "quando": "2026-11-23T14:30:31.250998-04:00",
+    "posicao": 3,
+    "imagem": "marinada para chester.png"
   }
 ]

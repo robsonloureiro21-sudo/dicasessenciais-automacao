@@ -42,5 +42,19 @@
     "tentativas_editar": 0,
     "ultimo_erro": null,
     "publicado_em": "2026-11-23T11:30:21.624407-04:00"
+  },
+  {
+    "post_id": "100252632672159_1143213178424636",
+    "page_id": "100252632672159",
+    "receita_slug": "marinada-para-chester",
+    "texto_sem_link": "Fala AMO e receba a receita aqui",
+    "texto_com_link": "Fala AMO e receba a receita aqui\nhttps://dicasessenciais.net/?s=marinada",
+    "publicar_em": "2026-11-23T14:58:40.694743-04:00",
+    "editar_em": "2026-11-23T20:13:40.694743-04:00",
+    "comment_id": null,
+    "criado_em": "2026-11-23T14:30:40.694743-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null
   }
 ]
