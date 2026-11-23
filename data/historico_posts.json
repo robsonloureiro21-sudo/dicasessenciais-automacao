@@ -69,5 +69,13 @@
     "quando": "2026-11-23T07:15:27.664783-04:00",
     "posicao": 1,
     "imagem": "rabanada.png"
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "pave-natalino-de-frutas",
+    "quando": "2026-11-23T11:00:25.601815-04:00",
+    "posicao": 2,
+    "imagem": "pave natalino.png"
   }
 ]
