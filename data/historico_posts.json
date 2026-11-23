@@ -34,5 +34,19 @@
     "tipo": "receita",
     "id": "pave-napolitano",
     "quando": "2026-11-22T20:23:29.441358-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "plantas-da-prosperidade",
+    "quando": "2026-11-22T21:45:19.607560-04:00",
+    "posicao": 2
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "frango-crocante-com-alho",
+    "quando": "2026-11-22T21:45:25.969972-04:00",
+    "posicao": 4
   }
 ]
