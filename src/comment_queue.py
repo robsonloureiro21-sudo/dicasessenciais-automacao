@@ -52,13 +52,13 @@ from scheduler import BOA_VISTA
 QUEUE_PATH = Path(__file__).parent.parent / "data" / "comentarios_pendentes.json"
 HISTORICO_PATH = Path(__file__).parent.parent / "data" / "historico_comentarios.json"
 
-# Fase 1: publicar comentário SEM link (logo após o post, natural)
-DELAY_PUBLICAR_MIN = 10     # min após o post
-DELAY_PUBLICAR_MAX = 30     # min após o post
+# Fase 1: publicar comentário SEM link (2-5 min após o post, natural)
+DELAY_PUBLICAR_MIN = 2      # min após o post
+DELAY_PUBLICAR_MAX = 5      # min após o post
 
-# Fase 2: editar adicionando o link
-DELAY_EDITAR_MIN = 5 * 60   # min após o post (5h)
-DELAY_EDITAR_MAX = 6 * 60   # min após o post (6h)
+# Fase 2: editar adicionando o link (>3h após o post)
+DELAY_EDITAR_MIN = 3 * 60       # min após o post (3h)
+DELAY_EDITAR_MAX = 3 * 60 + 45  # min após o post (3h45)
 
 HORA_INICIO_SEGURA = time(7, 0)
 HORA_FIM_SEGURA = time(23, 0)
