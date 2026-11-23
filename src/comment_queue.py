@@ -1,8 +1,39 @@
-"""Fila de comentários atrasados.
+"""Fila de comentários em 2 fases.
 
-Um post na Fanpage não publica o link imediatamente — isso derruba o alcance.
-A gente agenda o primeiro comentário com link pra 2-3h depois (aleatório),
-e esse módulo processa a fila a cada 15 min.
+Estratégia (herdada da operação pré-automação do Robson):
+
+  FASE 1 — Comentário SEM link
+    Logo após o post (30-90 min depois), a Fanpage publica o primeiro
+    comentário no próprio post contendo APENAS o CTA, sem URL. O post
+    permanece "limpo" aos olhos do Facebook — sem link no corpo, sem
+    link no primeiro comentário — e o alcance orgânico inicial é
+    preservado.
+
+  FASE 2 — Edição do comentário INJETANDO o link
+    Entre 5h e 6h depois do post, a Fanpage EDITA o mesmo comentário,
+    adicionando a URL após o CTA. Como o post já capturou sua audiência
+    orgânica inicial, a injeção do link posteriormente tem impacto
+    muito menor no alcance.
+
+Formato do item na fila (`comentarios_pendentes.json`):
+  {
+    "post_id": "100252...",
+    "page_id": "...",
+    "receita_slug": "pave-napolitano",
+    "texto_sem_link": "Manda SIM e veja a receita aqui 👇",
+    "texto_com_link": "Manda SIM e veja a receita aqui 👇\\nhttps://...",
+    "publicar_em": "2026-11-23T14:30:00-04:00",
+    "editar_em": "2026-11-23T19:00:00-04:00",
+    "comment_id": null,      # preenchido após Fase 1
+    "criado_em": "2026-11-23T13:45:00-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null
+  }
+
+O arquivo processar_pendentes() roda a cada 15 min pelo cron:
+  - Se comment_id=null e publicar_em≤agora → publica (Fase 1)
+  - Se comment_id!=null e editar_em≤agora → edita (Fase 2)
 """
 from __future__ import annotations
 
@@ -15,16 +46,20 @@ from dataclasses import asdict, dataclass
 from datetime import datetime, time, timedelta
 from pathlib import Path
 
-import requests
-
-from facebook_page_poster import postar_comentario
+from facebook_page_poster import editar_comentario, postar_comentario
 from scheduler import BOA_VISTA
 
 QUEUE_PATH = Path(__file__).parent.parent / "data" / "comentarios_pendentes.json"
 HISTORICO_PATH = Path(__file__).parent.parent / "data" / "historico_comentarios.json"
 
-DELAY_MIN_MINUTOS = 2 * 60      # 2h
-DELAY_MAX_MINUTOS = 3 * 60      # 3h
+# Fase 1: publicar comentário SEM link (logo após o post, natural)
+DELAY_PUBLICAR_MIN = 10     # min após o post
+DELAY_PUBLICAR_MAX = 30     # min após o post
+
+# Fase 2: editar adicionando o link
+DELAY_EDITAR_MIN = 5 * 60   # min após o post (5h)
+DELAY_EDITAR_MAX = 6 * 60   # min após o post (6h)
+
 HORA_INICIO_SEGURA = time(7, 0)
 HORA_FIM_SEGURA = time(23, 0)
 
@@ -33,10 +68,16 @@ HORA_FIM_SEGURA = time(23, 0)
 class ComentarioPendente:
     post_id: str
     page_id: str
-    texto: str
-    agendado_para: str  # ISO datetime Boa Vista
     receita_slug: str
+    texto_sem_link: str
+    texto_com_link: str
+    publicar_em: str
+    editar_em: str
+    comment_id: str | None
     criado_em: str
+    tentativas_publicar: int = 0
+    tentativas_editar: int = 0
+    ultimo_erro: str | None = None
 
 
 def _carregar(path: Path, default):
@@ -58,13 +99,11 @@ def _agora_local() -> datetime:
 
 
 def _ajusta_para_janela_humana(dt: datetime) -> datetime:
-    """Se o horário cair fora da janela 07h-23h, empurra pra manhã seguinte."""
+    """Se cair fora de 07h-23h, empurra pra 07h da manhã seguinte."""
     hora = dt.time()
     if hora < HORA_INICIO_SEGURA:
-        # madrugada — adia pra 07:00-07:45 do mesmo dia
         return dt.replace(hour=7, minute=random.randint(0, 45), second=random.randint(0, 59))
     if hora > HORA_FIM_SEGURA:
-        # noite alta — adia pra 07:00-08:00 do dia seguinte
         amanha = dt + timedelta(days=1)
         return amanha.replace(hour=7, minute=random.randint(0, 59), second=random.randint(0, 59))
     return dt
@@ -74,81 +113,131 @@ def agendar(
     *,
     post_id: str,
     page_id: str,
-    texto: str,
+    texto_sem_link: str,
+    texto_com_link: str,
     receita_slug: str,
     agora: datetime | None = None,
-) -> datetime:
-    """Adiciona um comentário à fila para publicação futura."""
+) -> tuple[datetime, datetime]:
+    """Agenda o ciclo completo (publicar sem link + editar com link).
+
+    Retorna (quando_publica, quando_edita) para log.
+    """
     agora = agora or _agora_local()
-    atraso = timedelta(minutes=random.randint(DELAY_MIN_MINUTOS, DELAY_MAX_MINUTOS))
-    alvo = _ajusta_para_janela_humana(agora + atraso)
+    publicar_em = _ajusta_para_janela_humana(
+        agora + timedelta(minutes=random.randint(DELAY_PUBLICAR_MIN, DELAY_PUBLICAR_MAX))
+    )
+    # Garante que a edição é SEMPRE após a publicação (com margem)
+    editar_em = _ajusta_para_janela_humana(
+        agora + timedelta(minutes=random.randint(DELAY_EDITAR_MIN, DELAY_EDITAR_MAX))
+    )
+    if editar_em <= publicar_em + timedelta(hours=2):
+        editar_em = publicar_em + timedelta(hours=random.randint(4, 5),
+                                            minutes=random.randint(0, 59))
+        editar_em = _ajusta_para_janela_humana(editar_em)
 
     fila: list[dict] = _carregar(QUEUE_PATH, [])
-    fila.append(
-        asdict(
-            ComentarioPendente(
-                post_id=post_id,
-                page_id=page_id,
-                texto=texto,
-                agendado_para=alvo.isoformat(),
-                receita_slug=receita_slug,
-                criado_em=agora.isoformat(),
-            )
-        )
+    item = ComentarioPendente(
+        post_id=post_id,
+        page_id=page_id,
+        receita_slug=receita_slug,
+        texto_sem_link=texto_sem_link,
+        texto_com_link=texto_com_link,
+        publicar_em=publicar_em.isoformat(),
+        editar_em=editar_em.isoformat(),
+        comment_id=None,
+        criado_em=agora.isoformat(),
     )
+    fila.append(asdict(item))
     _salvar(QUEUE_PATH, fila)
-    return alvo
+    return publicar_em, editar_em
 
 
-def processar_pendentes(*, page_token: str, agora: datetime | None = None) -> list[dict]:
-    """Posta todos os comentários cuja hora já passou. Retorna lista de ações."""
+def _parse_iso(s: str) -> datetime | None:
+    try:
+        return datetime.fromisoformat(s).astimezone(BOA_VISTA)
+    except (ValueError, TypeError):
+        return None
+
+
+def processar_pendentes(*, page_token: str, agora: datetime | None = None) -> dict:
+    """Processa fase 1 e fase 2 dos comentários pendentes.
+
+    Retorna {'publicados': int, 'editados': int, 'falhas': int}.
+    """
     agora = agora or _agora_local()
     fila: list[dict] = _carregar(QUEUE_PATH, [])
     if not fila:
-        return []
+        return {"publicados": 0, "editados": 0, "falhas": 0}
 
     remanescentes: list[dict] = []
-    publicados: list[dict] = []
     historico: list[dict] = _carregar(HISTORICO_PATH, [])
+    publicados = 0
+    editados = 0
+    falhas = 0
 
     for item in fila:
-        try:
-            alvo = datetime.fromisoformat(item["agendado_para"]).astimezone(BOA_VISTA)
-        except (KeyError, ValueError):
-            remanescentes.append(item)
+        comment_id = item.get("comment_id")
+
+        # ---- Fase 2: Editar (comentário já publicado) ----
+        if comment_id:
+            editar_em = _parse_iso(item.get("editar_em", ""))
+            if not editar_em or editar_em > agora:
+                remanescentes.append(item)
+                continue
+
+            try:
+                editar_comentario(
+                    comment_id, item["texto_com_link"], page_token=page_token,
+                )
+                historico.append({
+                    **item,
+                    "editado_em": agora.isoformat(),
+                    "status": "editado_com_link",
+                })
+                editados += 1
+                # Ciclo completo — item sai da fila (não vai pra remanescentes)
+            except Exception as exc:  # noqa: BLE001
+                item["tentativas_editar"] = item.get("tentativas_editar", 0) + 1
+                item["ultimo_erro"] = f"editar: {exc}"
+                if item["tentativas_editar"] >= 5:
+                    historico.append({
+                        **item, "status": "falha_editar",
+                    })
+                    falhas += 1
+                else:
+                    remanescentes.append(item)
             continue
 
-        if alvo > agora:
+        # ---- Fase 1: Publicar comentário SEM link ----
+        publicar_em = _parse_iso(item.get("publicar_em", ""))
+        if not publicar_em or publicar_em > agora:
             remanescentes.append(item)
             continue
 
         try:
             resultado = postar_comentario(
-                item["post_id"], item["texto"], page_token=page_token
+                item["post_id"], item["texto_sem_link"], page_token=page_token,
             )
-            historico.append(
-                {
-                    **item,
-                    "publicado_em": agora.isoformat(),
-                    "comment_id": resultado.get("id"),
-                }
-            )
-            publicados.append(item)
+            comment_id_novo = resultado.get("id")
+            if not comment_id_novo:
+                raise RuntimeError(f"resposta sem id: {resultado}")
+            item["comment_id"] = comment_id_novo
+            item["publicado_em"] = agora.isoformat()
+            publicados += 1
+            # Item permanece na fila (ainda precisa de edição)
+            remanescentes.append(item)
         except Exception as exc:  # noqa: BLE001
-            # erro transitório: mantém na fila com tentativas
-            item["tentativas"] = item.get("tentativas", 0) + 1
-            item["ultimo_erro"] = str(exc)
-            if item["tentativas"] >= 5:
-                # desiste após 5 tentativas; vai pro histórico como "falha"
-                historico.append(
-                    {**item, "publicado_em": None, "status": "falhou"}
-                )
+            item["tentativas_publicar"] = item.get("tentativas_publicar", 0) + 1
+            item["ultimo_erro"] = f"publicar: {exc}"
+            if item["tentativas_publicar"] >= 5:
+                historico.append({**item, "status": "falha_publicar"})
+                falhas += 1
             else:
                 remanescentes.append(item)
 
     _salvar(QUEUE_PATH, remanescentes)
     _salvar(HISTORICO_PATH, historico)
-    return publicados
+    return {"publicados": publicados, "editados": editados, "falhas": falhas}
 
 
 def _run_git(*args: str) -> tuple[int, str]:
@@ -160,7 +249,6 @@ def _run_git(*args: str) -> tuple[int, str]:
 
 
 def commit_fila(mensagem: str) -> None:
-    """Commita data/comentarios_pendentes.json e data/historico_comentarios.json."""
     _run_git("config", "user.email", "actions@github.com")
     _run_git("config", "user.name", "Laura Schmidt Bot")
     _run_git("add", "data/comentarios_pendentes.json", "data/historico_comentarios.json")
@@ -180,21 +268,34 @@ def main() -> int:
 
     agora = _agora_local()
     fila = _carregar(QUEUE_PATH, [])
-    pendentes = sum(
-        1 for i in fila
-        if datetime.fromisoformat(i.get("agendado_para", "1970-01-01T00:00+00:00"))
-        .astimezone(BOA_VISTA) <= agora
-    )
+    a_publicar = 0
+    a_editar = 0
+    for i in fila:
+        if i.get("comment_id"):
+            t = _parse_iso(i.get("editar_em", ""))
+            if t and t <= agora:
+                a_editar += 1
+        else:
+            t = _parse_iso(i.get("publicar_em", ""))
+            if t and t <= agora:
+                a_publicar += 1
+
     print(f"Agora (BV): {agora.strftime('%Y-%m-%d %H:%M')}")
-    print(f"Fila: {len(fila)} itens, {pendentes} prontos pra postar")
+    print(f"Fila: {len(fila)} itens | {a_publicar} a publicar | {a_editar} a editar")
 
-    publicados = processar_pendentes(page_token=page_token, agora=agora)
-    print(f"Publicados neste run: {len(publicados)}")
-    for p in publicados:
-        print(f"  - {p['receita_slug']}: {p['texto'][:60]}...")
+    resultado = processar_pendentes(page_token=page_token, agora=agora)
+    print(f"Publicados (fase 1): {resultado['publicados']}")
+    print(f"Editados  (fase 2): {resultado['editados']}")
+    if resultado["falhas"]:
+        print(f"Falhas definitivas: {resultado['falhas']}")
 
-    if publicados:
-        commit_fila(f"bot: {len(publicados)} comentários publicados na Fanpage")
+    if resultado["publicados"] or resultado["editados"]:
+        partes = []
+        if resultado["publicados"]:
+            partes.append(f"{resultado['publicados']} publicados")
+        if resultado["editados"]:
+            partes.append(f"{resultado['editados']} editados com link")
+        commit_fila(f"bot: comentários fanpage — {', '.join(partes)}")
     return 0
 
 

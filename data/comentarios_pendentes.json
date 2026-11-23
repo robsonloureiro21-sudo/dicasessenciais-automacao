@@ -2,11 +2,29 @@
   {
     "post_id": "100252632672159_1142365445176076",
     "page_id": "100252632672159",
-    "texto": "Manda AMO e pegue a receita aqui\nhttps://dicasessenciais.net/?s=overnight",
-    "agendado_para": "2026-11-22T22:52:55.709168-04:00",
     "receita_slug": "overnight-de-aveia",
+    "texto_sem_link": "Manda AMO e pegue a receita aqui",
+    "texto_com_link": "Manda AMO e pegue a receita aqui\nhttps://dicasessenciais.net/?s=overnight",
+    "publicar_em": "2026-11-23T10:46:13.735013-04:00",
+    "editar_em": "2026-11-23T15:46:13.735013-04:00",
+    "comment_id": null,
     "criado_em": "2026-11-22T19:59:55.709168-04:00",
-    "tentativas": 2,
-    "ultimo_erro": "Facebook rejeitou o comentário: {'message': \"Unsupported post request. Object with ID '100252632672159_1142365445176076' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\", 'type': 'GraphMethodException', 'code': 100, 'error_subcode': 33, 'fbtrace_id': 'A-E7zV7fUx4G8dzP5XKWZeS'}"
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null
+  },
+  {
+    "post_id": "100252632672159_1142433528502601",
+    "page_id": "100252632672159",
+    "receita_slug": "frango-crocante-com-alho",
+    "texto_sem_link": "Escreva ACEITO e confira a receita aqui 👇👇👇",
+    "texto_com_link": "Escreva ACEITO e confira a receita aqui 👇👇👇\nhttps://dicasessenciais.net/?s=frango",
+    "publicar_em": "2026-11-23T10:32:13.735013-04:00",
+    "editar_em": "2026-11-23T15:48:13.735013-04:00",
+    "comment_id": null,
+    "criado_em": "2026-11-22T21:45:35.091468-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null
   }
 ]

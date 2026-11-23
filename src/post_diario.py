@@ -21,7 +21,7 @@ from datetime import datetime, timedelta
 import facebook_page_poster
 import telegram_poster
 from comment_queue import agendar as agendar_comentario
-from facebook_page_poster import montar_comentario as montar_comentario_fb
+from facebook_page_poster import montar_comentario_pair as montar_comentario_pair_fb
 from mensagens_bom_dia import mensagem_do_dia
 from scheduler import (
     BOA_VISTA,
@@ -188,26 +188,31 @@ def processar_facebook_page(decisao, *, page_token: str, page_id: str) -> str | 
             hist[-1]["imagem"] = imagem_nome
             _salvar_historico(hist)
 
-    # Agenda o primeiro comentário com link pra 2-3h depois (anti-penalidade).
-    # Passa a posição do post no dia para que o _gerar_link mantenha a
-    # distribuição determinística 60% blog / 40% landing nos 8 posts do dia.
-    comentario = montar_comentario_fb(
+    # Agenda o ciclo de 2 fases (anti-penalidade do Facebook):
+    #   Fase 1: publica comentário SEM link logo após o post (10-30 min)
+    #   Fase 2: EDITA o comentário adicionando o link 5-6h depois
+    # Mantém a distribuição determinística 60% blog / 40% landing nos 8
+    # posts do dia (via _gerar_link).
+    texto_sem_link, texto_com_link = montar_comentario_pair_fb(
         receita,
         posicao_no_dia=decisao.posicao_no_dia,
         total_hoje=decisao.total_hoje,
         data_iso=decisao.agora_local.date().isoformat(),
     )
-    agendado_para = agendar_comentario(
+    publicar_em, editar_em = agendar_comentario(
         post_id=str(post_id),
         page_id=page_id,
-        texto=comentario,
+        texto_sem_link=texto_sem_link,
+        texto_com_link=texto_com_link,
         receita_slug=receita.slug,
     )
-    print(f"  comentário agendado para: {agendado_para.strftime('%Y-%m-%d %H:%M')}")
+    print(f"  publicar sem link em: {publicar_em.strftime('%H:%M')}")
+    print(f"  editar com link em:   {editar_em.strftime('%H:%M')}")
 
     if decisao.posicao_no_dia and decisao.total_hoje:
         return (f"bot: [facebook_page] receita {decisao.posicao_no_dia}/{decisao.total_hoje}"
-                f" — {receita.slug} (comentário em {agendado_para.strftime('%H:%M')})")
+                f" — {receita.slug} (comentário {publicar_em.strftime('%H:%M')}, "
+                f"link {editar_em.strftime('%H:%M')})")
     return f"bot: [facebook_page] receita forçada — {receita.slug}"
 
 

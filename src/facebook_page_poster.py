@@ -249,11 +249,11 @@ def montar_comentario(
     total_hoje: int | None = None,
     data_iso: str | None = None,
 ) -> str:
-    """Primeiro comentário com CTA + link, postado 2-3h depois do post.
+    """Comentário com CTA + link direto (legado — usado só em testes manuais).
 
-    Se posicao_no_dia + total_hoje + data_iso forem passados, a escolha
-    do link segue a distribuição determinística 60/40 do dia. Caso
-    contrário, cai no modo probabilístico (útil pra teste manual).
+    O fluxo em produção usa `montar_comentario_pair` que retorna duas
+    versões: uma SEM link (publicada logo após o post) e outra COM link
+    (edição 5-6h depois).
     """
     rng = random.Random(seed) if seed is not None else random
     cta = _gerar_cta_comentario(rng)
@@ -264,6 +264,34 @@ def montar_comentario(
         data_iso=data_iso,
     )
     return f"{cta}\n{link}"
+
+
+def montar_comentario_pair(
+    receita: Receita,
+    *,
+    seed: int | None = None,
+    posicao_no_dia: int | None = None,
+    total_hoje: int | None = None,
+    data_iso: str | None = None,
+) -> tuple[str, str]:
+    """Gera o par (texto_sem_link, texto_com_link) com o MESMO CTA.
+
+    - Fase 1 (publicar logo após o post): CTA puro, sem URL. Mantém o
+      post sendo visto pelo Facebook como "só imagem + engajamento" e
+      preserva o alcance orgânico inicial.
+    - Fase 2 (editar 5-6h depois): mesmo CTA + link. O comentário já é
+      top-of-page da própria Fanpage; edição injeta o link quando o
+      alcance base já foi computado.
+    """
+    rng = random.Random(seed) if seed is not None else random
+    cta = _gerar_cta_comentario(rng)
+    link = _gerar_link(
+        receita, rng,
+        posicao_no_dia=posicao_no_dia,
+        total_hoje=total_hoje,
+        data_iso=data_iso,
+    )
+    return cta, f"{cta}\n{link}"
 
 
 def _drive_habilitado() -> bool:
@@ -452,6 +480,30 @@ def postar_comentario(
     data = resp.json()
     if "error" in data:
         raise RuntimeError(f"Facebook rejeitou o comentário: {data['error']}")
+    return data
+
+
+def editar_comentario(
+    comment_id: str,
+    novo_texto: str,
+    *,
+    page_token: str,
+    sessao: requests.Session | None = None,
+) -> dict:
+    """Edita o texto de um comentário existente via POST /{comment-id}.
+
+    Usado pela estratégia de 2 fases: primeiro comentário sem link,
+    algumas horas depois edita injetando o link externo. Isso mantém o
+    alcance orgânico alto (post nasce "limpo" sem link) enquanto o CTA
+    inicial já reserva a posição de top comment da própria página.
+    """
+    s = sessao or _sessao()
+    url = FB_API.format(path=comment_id)
+    payload = {"message": novo_texto, "access_token": page_token}
+    resp = s.post(url, data=payload, timeout=HTTP_TIMEOUT)
+    data = resp.json()
+    if "error" in data:
+        raise RuntimeError(f"Facebook rejeitou a edição do comentário: {data['error']}")
     return data
 
 
