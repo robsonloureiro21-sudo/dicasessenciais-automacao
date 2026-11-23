@@ -114,18 +114,39 @@ def receitas_por_dia(hoje: date, canal: str = "telegram", config: dict | None = 
 
 
 def horarios_do_dia(n_receitas: int, canal: str = "telegram", config: dict | None = None) -> list[time]:
-    """Distribui n horários uniformemente entre início e fim do canal."""
+    """Devolve os horários do dia para N posts.
+
+    Dois modos (`modo_distribuicao` no config):
+      - "espalhado" (default): distribui N horários uniformemente entre
+        hora_inicio e hora_fim. Bom pra Telegram (tocar audiência o dia todo).
+      - "concentrado": começa em hora_inicio e soma intervalo fixo de
+        `intervalo_minutos` entre cada. Bom pra Fanpage que serve de
+        vitrine pros grupos (publicados em D+1 via iXbrowse/Plubee).
+    """
     if n_receitas <= 0:
         return []
     canal_cfg = _config_do_canal(canal, config)
     inicio = _parse_hora(canal_cfg["hora_inicio_receitas"])
+
+    modo = canal_cfg.get("modo_distribuicao", "espalhado")
+    if modo == "concentrado":
+        intervalo = int(canal_cfg.get("intervalo_minutos", 27))
+        inicio_min = inicio.hour * 60 + inicio.minute
+        horarios: list[time] = []
+        for i in range(n_receitas):
+            minutos_total = inicio_min + i * intervalo
+            minutos_total = min(minutos_total, 23 * 60 + 59)
+            horarios.append(time(minutos_total // 60, minutos_total % 60))
+        return horarios
+
+    # modo "espalhado": distribui uniformemente entre início e fim
     fim = _parse_hora(canal_cfg["hora_fim_receitas"])
     if n_receitas == 1:
         return [inicio]
     inicio_min = inicio.hour * 60 + inicio.minute
     fim_min = fim.hour * 60 + fim.minute
     passo = (fim_min - inicio_min) / (n_receitas - 1)
-    horarios: list[time] = []
+    horarios = []
     for i in range(n_receitas):
         minutos_total = int(round(inicio_min + i * passo))
         horarios.append(time(minutos_total // 60, minutos_total % 60))
