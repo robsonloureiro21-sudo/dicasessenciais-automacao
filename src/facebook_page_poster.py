@@ -34,6 +34,12 @@ from fb_pools import (
 from image_utils import preparar_para_fanpage
 from sitemap_reader import Receita, _enrich, get_receitas
 
+try:
+    from drive_images import baixar_imagem as _drive_baixar, escolher_imagem as _drive_escolher
+    _DRIVE_DISPONIVEL = True
+except ImportError:
+    _DRIVE_DISPONIVEL = False
+
 FB_API = "https://graph.facebook.com/v21.0/{path}"
 HTTP_TIMEOUT = 60
 
@@ -251,6 +257,32 @@ def montar_comentario(
     return f"{cta}\n{link}"
 
 
+def _obter_imagem_para_post(receita: Receita) -> tuple[bytes, str, str]:
+    """Decide de onde vem a imagem do post FB Page.
+
+    Prioridade:
+    1. Banco de virais no Drive (1080x1350 já pronto) — se disponível
+    2. og:image do blog + resize cor_dominante (fallback)
+
+    Retorna (bytes, mime, nome_arquivo).
+    """
+    if _DRIVE_DISPONIVEL and os.environ.get("GOOGLE_DRIVE_CREDENTIALS_JSON", "").strip():
+        try:
+            img_meta = _drive_escolher()
+            bytes_img = _drive_baixar(img_meta.file_id)
+            print(f"  imagem (Drive): {img_meta.nome}")
+            return bytes_img, img_meta.mime, img_meta.nome
+        except Exception as exc:  # noqa: BLE001
+            print(f"  aviso: falha ao buscar imagem do Drive ({exc}) — usando og:image")
+
+    # Fallback: og:image do blog com resize cor_dominante.
+    if not receita.imagem:
+        raise ValueError(f"Receita sem og:image e Drive indisponível: {receita.url}")
+    imagem = preparar_para_fanpage(receita.imagem, tipo_fundo="cor_dominante")
+    print(f"  imagem (og:image resized): {receita.slug}")
+    return imagem.bytes, imagem.mime, imagem.nome
+
+
 def postar_imagem(
     receita: Receita,
     *,
@@ -258,21 +290,16 @@ def postar_imagem(
     page_token: str,
     sessao: requests.Session | None = None,
 ) -> dict:
-    """Publica a foto da receita na Fanpage em formato 1080x1350 (4:5)
-    com fundo blur cinematográfico. Retorna {id, post_id}.
+    """Publica a foto na Fanpage. Usa banco de virais do Drive se disponível,
+    senão cai no og:image com resize 1080x1350. Retorna {id, post_id}.
     """
-    if not receita.imagem:
-        raise ValueError(f"Receita sem og:image: {receita.url}")
     caption = montar_caption(receita)
-
-    # Baixa, redimensiona pra 1080x1350 e faz upload da imagem final.
-    # Padrão "cor_dominante" reproduz o estilo que o Robson já usava manualmente.
-    imagem = preparar_para_fanpage(receita.imagem, tipo_fundo="cor_dominante")
+    bytes_img, mime_img, nome_img = _obter_imagem_para_post(receita)
 
     s = sessao or _sessao()
     url = FB_API.format(path=f"{page_id}/photos")
     payload = {"caption": caption, "access_token": page_token}
-    arquivos = {"source": (imagem.nome, imagem.bytes, imagem.mime)}
+    arquivos = {"source": (nome_img, bytes_img, mime_img)}
     resp = s.post(url, data=payload, files=arquivos, timeout=HTTP_TIMEOUT)
     data = resp.json()
     if "error" in data:
