@@ -198,10 +198,47 @@ def _score_match(slug_img: str, slug_receita: str) -> int:
 
 
 if __name__ == "__main__":
+    import sys
     print(f"Listando imagens em folder_id={DRIVE_FOLDER_ID}...")
     imagens = listar_imagens()
-    print(f"Total: {len(imagens)}")
-    for img in imagens[:10]:
-        print(f"  {img.file_id}  {img.nome}  ({img.mime})")
-    if len(imagens) > 10:
-        print(f"  ... e mais {len(imagens) - 10}")
+    print(f"Total: {len(imagens)}\n")
+
+    verbose = "--diagnostico" in sys.argv
+
+    # Lista completa com slug derivado
+    for img in imagens:
+        slug = slug_from_filename(img.nome)
+        print(f"  {img.nome:50s}  ->  slug={slug}")
+
+    if not verbose:
+        print("\n(Rode com --diagnostico pra ver match com receitas do blog)")
+        sys.exit(0)
+
+    # Diagnóstico: cruza com sitemap do blog
+    print("\n=== Match com receitas do blog ===\n")
+    from sitemap_reader import get_receitas
+    receitas = get_receitas()
+    receitas_slugs = [r.slug for r in receitas]
+    com_match: list[tuple[str, str]] = []
+    sem_match: list[str] = []
+    for img in imagens:
+        slug_img = slug_from_filename(img.nome)
+        if slug_img in receitas_slugs:
+            com_match.append((img.nome, slug_img))
+            continue
+        matches = sorted(
+            ((_score_match(slug_img, s), s) for s in receitas_slugs if slug_bate(slug_img, s)),
+            key=lambda t: -t[0],
+        )
+        if matches:
+            com_match.append((img.nome, matches[0][1]))
+        else:
+            sem_match.append(img.nome)
+
+    print(f"COM MATCH ({len(com_match)}):")
+    for nome, slug in com_match:
+        print(f"  ✓ {nome:50s}  ->  {slug}")
+
+    print(f"\nSEM MATCH ({len(sem_match)}):")
+    for nome in sem_match:
+        print(f"  ✗ {nome}")
