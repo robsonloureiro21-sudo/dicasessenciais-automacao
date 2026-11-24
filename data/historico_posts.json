@@ -145,5 +145,14 @@
     "posicao": 3,
     "imagem": "pave napolitano.png",
     "id_post_fb": "100252632672159_1143970381682249"
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "pepino-agridoce",
+    "quando": "2026-11-24T08:45:18.658735-04:00",
+    "posicao": 4,
+    "imagem": "Pepino Agridoce.png",
+    "id_post_fb": "100252632672159_1143995725013048"
   }
 ]
