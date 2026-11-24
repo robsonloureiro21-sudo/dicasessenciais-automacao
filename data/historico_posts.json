@@ -179,5 +179,12 @@
     "id": "feijoada-saborosa",
     "quando": "2026-11-24T12:15:18.596339-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "batida-de-maracuja",
+    "quando": "2026-11-24T17:00:24.977070-04:00",
+    "posicao": 3
   }
 ]
