@@ -172,5 +172,22 @@
     "publicado_em": "2026-11-24T09:00:28.272791-04:00",
     "editado_em": "2026-11-24T12:00:26.029476-04:00",
     "status": "editado_com_link"
+  },
+  {
+    "post_id": "100252632672159_1144023308343623",
+    "page_id": "100252632672159",
+    "receita_slug": "amarula-caseira",
+    "texto_sem_link": "Mande AMO e receba a receita aqui 👇👇👇",
+    "texto_com_link": "Mande AMO e receba a receita aqui 👇👇👇\nhttps://dicasessenciais.net/?s=amarula+caseira",
+    "publicar_em": "2026-11-24T09:17:29.077268-04:00",
+    "editar_em": "2026-11-24T13:00:29.077268-04:00",
+    "comment_id": "1144023308343623_1834333341209669",
+    "criado_em": "2026-11-24T09:15:29.077268-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null,
+    "publicado_em": "2026-11-24T09:30:21.394461-04:00",
+    "editado_em": "2026-11-24T13:15:20.044652-04:00",
+    "status": "editado_com_link"
   }
 ]
