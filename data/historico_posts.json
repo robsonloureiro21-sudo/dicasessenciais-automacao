@@ -163,5 +163,14 @@
     "posicao": 5,
     "imagem": "Amarula Caseira.jpeg",
     "id_post_fb": "100252632672159_1144023308343623"
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "torta-salgada-de-liquidificador",
+    "quando": "2026-11-24T09:45:18.155975-04:00",
+    "posicao": 6,
+    "imagem": "torta liquidificador.png",
+    "id_post_fb": "100252632672159_1144049755007645"
   }
 ]
