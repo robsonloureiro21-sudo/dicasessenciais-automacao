@@ -105,5 +105,11 @@
     "id": "pera-com-gorgonzola",
     "quando": "2026-11-23T21:45:18.998597-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "bom_dia",
+    "id": "☀️ Bom dia, pessoal! Hora de encher a casa de cheiro gostoso",
+    "quando": "2026-11-24T06:45:19.366954-04:00"
   }
 ]
