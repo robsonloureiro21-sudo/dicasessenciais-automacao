@@ -155,5 +155,22 @@
     "publicado_em": "2026-11-24T08:30:23.246121-04:00",
     "editado_em": "2026-11-24T11:30:19.838671-04:00",
     "status": "editado_com_link"
+  },
+  {
+    "post_id": "100252632672159_1143995725013048",
+    "page_id": "100252632672159",
+    "receita_slug": "pepino-agridoce",
+    "texto_sem_link": "Mande EU e confira a receita aqui 👇👇👇",
+    "texto_com_link": "Mande EU e confira a receita aqui 👇👇👇\nhttps://dicasessenciais.net/pepino-agridoce/",
+    "publicar_em": "2026-11-24T08:47:27.158735-04:00",
+    "editar_em": "2026-11-24T11:47:27.158735-04:00",
+    "comment_id": "1143995725013048_1124671413670872",
+    "criado_em": "2026-11-24T08:45:27.158735-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null,
+    "publicado_em": "2026-11-24T09:00:28.272791-04:00",
+    "editado_em": "2026-11-24T12:00:26.029476-04:00",
+    "status": "editado_com_link"
   }
 ]
