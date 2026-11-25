@@ -283,5 +283,12 @@
     "id": "sopa-de-legumes-com-carne",
     "quando": "2026-11-25T14:30:22.639159-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-chocolate-da-matilda",
+    "quando": "2026-11-25T18:15:18.258360-04:00",
+    "posicao": 4
   }
 ]
