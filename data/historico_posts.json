@@ -269,5 +269,12 @@
     "posicao": 7,
     "imagem": "bolo de limao.png",
     "id_post_fb": "100252632672159_1145186721560615"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "estrogonofe-de-carne",
+    "quando": "2026-11-25T11:00:28.351477-04:00",
+    "posicao": 2
   }
 ]
