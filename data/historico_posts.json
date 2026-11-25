@@ -224,5 +224,14 @@
     "posicao": 2,
     "imagem": "cuca royal.png",
     "id_post_fb": "100252632672159_1145067878239166"
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "bolo-de-queijadinha",
+    "quando": "2026-11-25T08:30:21.835697-04:00",
+    "posicao": 3,
+    "imagem": "bolo queijadinha.png",
+    "id_post_fb": "100252632672159_1145093218236632"
   }
 ]
