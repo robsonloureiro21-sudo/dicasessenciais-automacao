@@ -186,5 +186,12 @@
     "id": "batida-de-maracuja",
     "quando": "2026-11-24T17:00:24.977070-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "camaroada-nordestina",
+    "quando": "2026-11-24T21:45:18.675638-04:00",
+    "posicao": 4
   }
 ]
