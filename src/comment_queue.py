@@ -47,10 +47,19 @@ from datetime import datetime, time, timedelta
 from pathlib import Path
 
 from facebook_page_poster import editar_comentario, postar_comentario
-from scheduler import BOA_VISTA
+from scheduler import BOA_VISTA, _carregar_config
 
 QUEUE_PATH = Path(__file__).parent.parent / "data" / "comentarios_pendentes.json"
 HISTORICO_PATH = Path(__file__).parent.parent / "data" / "historico_comentarios.json"
+
+
+def _edicao_com_link_ativa() -> bool:
+    """Lê do config se a fase 2 (editar comentário com link) está ativa."""
+    try:
+        cfg = _carregar_config()
+        return bool(cfg["canais"]["facebook_page"].get("editar_comentario_com_link", True))
+    except (KeyError, Exception):
+        return True  # default: ativa (comportamento histórico)
 
 # Fase 1: publicar comentário SEM link (2-5 min após o post, natural)
 DELAY_PUBLICAR_MIN = 2      # min após o post
@@ -174,6 +183,8 @@ def processar_pendentes(*, page_token: str, agora: datetime | None = None) -> di
     publicados = 0
     editados = 0
     falhas = 0
+    pulados_por_pausa = 0
+    editar_ativo = _edicao_com_link_ativa()
 
     for item in fila:
         comment_id = item.get("comment_id")
@@ -183,6 +194,17 @@ def processar_pendentes(*, page_token: str, agora: datetime | None = None) -> di
             editar_em = _parse_iso(item.get("editar_em", ""))
             if not editar_em or editar_em > agora:
                 remanescentes.append(item)
+                continue
+
+            # Se a edição com link está pausada no config, encerra o ciclo
+            # sem editar — o comentário SEM link já foi publicado na fase 1.
+            if not editar_ativo:
+                historico.append({
+                    **item,
+                    "status": "pausado_sem_edicao",
+                    "quando_pausado": agora.isoformat(),
+                })
+                pulados_por_pausa += 1
                 continue
 
             try:
@@ -237,7 +259,12 @@ def processar_pendentes(*, page_token: str, agora: datetime | None = None) -> di
 
     _salvar(QUEUE_PATH, remanescentes)
     _salvar(HISTORICO_PATH, historico)
-    return {"publicados": publicados, "editados": editados, "falhas": falhas}
+    return {
+        "publicados": publicados,
+        "editados": editados,
+        "falhas": falhas,
+        "pulados_por_pausa": pulados_por_pausa,
+    }
 
 
 def _run_git(*args: str) -> tuple[int, str]:
@@ -283,18 +310,27 @@ def main() -> int:
     print(f"Agora (BV): {agora.strftime('%Y-%m-%d %H:%M')}")
     print(f"Fila: {len(fila)} itens | {a_publicar} a publicar | {a_editar} a editar")
 
+    if not _edicao_com_link_ativa():
+        print("⚠️ Edição com link PAUSADA no config (fase 2 desativada)")
+
     resultado = processar_pendentes(page_token=page_token, agora=agora)
     print(f"Publicados (fase 1): {resultado['publicados']}")
     print(f"Editados  (fase 2): {resultado['editados']}")
+    if resultado.get("pulados_por_pausa"):
+        print(f"Pulados por pausa:  {resultado['pulados_por_pausa']}")
     if resultado["falhas"]:
         print(f"Falhas definitivas: {resultado['falhas']}")
 
-    if resultado["publicados"] or resultado["editados"]:
+    tem_mudanca = (resultado["publicados"] or resultado["editados"]
+                   or resultado.get("pulados_por_pausa"))
+    if tem_mudanca:
         partes = []
         if resultado["publicados"]:
             partes.append(f"{resultado['publicados']} publicados")
         if resultado["editados"]:
             partes.append(f"{resultado['editados']} editados com link")
+        if resultado.get("pulados_por_pausa"):
+            partes.append(f"{resultado['pulados_por_pausa']} finalizados (edição pausada)")
         commit_fila(f"bot: comentários fanpage — {', '.join(partes)}")
     return 0
 
