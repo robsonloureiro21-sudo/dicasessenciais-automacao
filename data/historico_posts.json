@@ -215,5 +215,14 @@
     "posicao": 1,
     "imagem": "Selinho de Marido.jpeg",
     "id_post_fb": "100252632672159_1145028888243065"
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "cuca-royal",
+    "quando": "2026-11-25T08:00:28.673817-04:00",
+    "posicao": 2,
+    "imagem": "cuca royal.png",
+    "id_post_fb": "100252632672159_1145067878239166"
   }
 ]
