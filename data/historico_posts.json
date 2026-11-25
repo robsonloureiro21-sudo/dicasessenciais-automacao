@@ -276,5 +276,12 @@
     "id": "estrogonofe-de-carne",
     "quando": "2026-11-25T11:00:28.351477-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "sopa-de-legumes-com-carne",
+    "quando": "2026-11-25T14:30:22.639159-04:00",
+    "posicao": 3
   }
 ]
