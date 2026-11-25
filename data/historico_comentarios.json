@@ -206,5 +206,22 @@
     "publicado_em": "2026-11-24T10:00:28.567662-04:00",
     "editado_em": "2026-11-24T13:30:22.003228-04:00",
     "status": "editado_com_link"
+  },
+  {
+    "post_id": "100252632672159_1145028888243065",
+    "page_id": "100252632672159",
+    "receita_slug": "selinho-de-marido",
+    "texto_sem_link": "Fala OI e receba a receita aqui 👇👇👇",
+    "texto_com_link": "Fala OI e receba a receita aqui 👇👇👇\nhttps://dicasessenciais.net/?s=selinho+de+marido",
+    "publicar_em": "2026-11-25T07:18:34.916893-04:00",
+    "editar_em": "2026-11-25T10:23:34.916893-04:00",
+    "comment_id": "1145028888243065_1569122268581889",
+    "criado_em": "2026-11-25T07:15:34.916893-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null,
+    "publicado_em": "2026-11-25T07:30:19.472766-04:00",
+    "status": "pausado_sem_edicao",
+    "quando_pausado": "2026-11-25T10:30:20.891945-04:00"
   }
 ]

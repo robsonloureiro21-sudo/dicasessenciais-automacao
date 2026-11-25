@@ -1,20 +1,5 @@
 [
   {
-    "post_id": "100252632672159_1145028888243065",
-    "page_id": "100252632672159",
-    "receita_slug": "selinho-de-marido",
-    "texto_sem_link": "Fala OI e receba a receita aqui 👇👇👇",
-    "texto_com_link": "Fala OI e receba a receita aqui 👇👇👇\nhttps://dicasessenciais.net/?s=selinho+de+marido",
-    "publicar_em": "2026-11-25T07:18:34.916893-04:00",
-    "editar_em": "2026-11-25T10:23:34.916893-04:00",
-    "comment_id": "1145028888243065_1569122268581889",
-    "criado_em": "2026-11-25T07:15:34.916893-04:00",
-    "tentativas_publicar": 0,
-    "tentativas_editar": 0,
-    "ultimo_erro": null,
-    "publicado_em": "2026-11-25T07:30:19.472766-04:00"
-  },
-  {
     "post_id": "100252632672159_1145067878239166",
     "page_id": "100252632672159",
     "receita_slug": "cuca-royal",
@@ -82,11 +67,12 @@
     "texto_com_link": "Escreva EU e receba a receita aqui\nhttps://dicasessenciais.net/?s=bolo",
     "publicar_em": "2026-11-25T10:02:38.716769-04:00",
     "editar_em": "2026-11-25T13:23:38.716769-04:00",
-    "comment_id": null,
+    "comment_id": "1145172421562045_1151375991092223",
     "criado_em": "2026-11-25T10:00:38.716769-04:00",
     "tentativas_publicar": 0,
     "tentativas_editar": 0,
-    "ultimo_erro": null
+    "ultimo_erro": null,
+    "publicado_em": "2026-11-25T10:30:20.891945-04:00"
   },
   {
     "post_id": "100252632672159_1145186721560615",
@@ -96,10 +82,11 @@
     "texto_com_link": "Manda EU e confira a receita aqui 👇👇👇\nhttps://dicasessenciais.net/dicas-receitasvip/",
     "publicar_em": "2026-11-25T10:20:32.861367-04:00",
     "editar_em": "2026-11-25T13:37:32.861367-04:00",
-    "comment_id": null,
+    "comment_id": "1145186721560615_1506777561517286",
     "criado_em": "2026-11-25T10:15:32.861367-04:00",
     "tentativas_publicar": 0,
     "tentativas_editar": 0,
-    "ultimo_erro": null
+    "ultimo_erro": null,
+    "publicado_em": "2026-11-25T10:30:20.891945-04:00"
   }
 ]
