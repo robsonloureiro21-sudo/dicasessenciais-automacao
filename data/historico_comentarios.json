@@ -223,5 +223,39 @@
     "publicado_em": "2026-11-25T07:30:19.472766-04:00",
     "status": "pausado_sem_edicao",
     "quando_pausado": "2026-11-25T10:30:20.891945-04:00"
+  },
+  {
+    "post_id": "100252632672159_1145067878239166",
+    "page_id": "100252632672159",
+    "receita_slug": "cuca-royal",
+    "texto_sem_link": "Manda ADORO e receba a receita aqui 👇👇👇",
+    "texto_com_link": "Manda ADORO e receba a receita aqui 👇👇👇\nhttps://dicasessenciais.net/?s=cuca",
+    "publicar_em": "2026-11-25T08:05:39.510180-04:00",
+    "editar_em": "2026-11-25T11:37:39.510180-04:00",
+    "comment_id": "1145067878239166_1153419767215957",
+    "criado_em": "2026-11-25T08:00:39.510180-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null,
+    "publicado_em": "2026-11-25T08:15:19.945191-04:00",
+    "status": "pausado_sem_edicao",
+    "quando_pausado": "2026-11-25T11:45:38.267167-04:00"
+  },
+  {
+    "post_id": "100252632672159_1145093218236632",
+    "page_id": "100252632672159",
+    "receita_slug": "bolo-de-queijadinha",
+    "texto_sem_link": "Fala QUERO e garanta a receita aqui 👇👇👇",
+    "texto_com_link": "Fala QUERO e garanta a receita aqui 👇👇👇\nhttps://dicasessenciais.net/dicas-receitasvip/",
+    "publicar_em": "2026-11-25T08:33:30.422402-04:00",
+    "editar_em": "2026-11-25T11:45:30.422402-04:00",
+    "comment_id": "1145093218236632_1716209523182121",
+    "criado_em": "2026-11-25T08:30:30.422402-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null,
+    "publicado_em": "2026-11-25T08:45:19.088034-04:00",
+    "status": "pausado_sem_edicao",
+    "quando_pausado": "2026-11-25T11:45:38.267167-04:00"
   }
 ]
