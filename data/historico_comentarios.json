@@ -257,5 +257,22 @@
     "publicado_em": "2026-11-25T08:45:19.088034-04:00",
     "status": "pausado_sem_edicao",
     "quando_pausado": "2026-11-25T11:45:38.267167-04:00"
+  },
+  {
+    "post_id": "100252632672159_1145119824900638",
+    "page_id": "100252632672159",
+    "receita_slug": "creme-de-alho-com-torradas",
+    "texto_sem_link": "Comente EU e veja a receita aqui 👇👇👇",
+    "texto_com_link": "Comente EU e veja a receita aqui 👇👇👇\nhttps://dicasessenciais.net/dicas-receitasvip/",
+    "publicar_em": "2026-11-25T09:03:35.263874-04:00",
+    "editar_em": "2026-11-25T12:03:35.263874-04:00",
+    "comment_id": "1145119824900638_1515002343867293",
+    "criado_em": "2026-11-25T09:00:35.263874-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null,
+    "publicado_em": "2026-11-25T09:15:21.143220-04:00",
+    "status": "pausado_sem_edicao",
+    "quando_pausado": "2026-11-25T12:30:23.306679-04:00"
   }
 ]
