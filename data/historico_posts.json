@@ -400,5 +400,12 @@
     "id": "escondidinho-de-costela",
     "quando": "2026-11-26T16:00:22.535748-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "camarao-cremoso-ao-alho",
+    "quando": "2026-11-26T19:00:25.099656-04:00",
+    "posicao": 5
   }
 ]
