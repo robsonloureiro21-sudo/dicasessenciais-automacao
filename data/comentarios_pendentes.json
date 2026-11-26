@@ -43,5 +43,19 @@
     "tentativas_editar": 0,
     "ultimo_erro": null,
     "publicado_em": "2026-11-26T08:30:24.696710-04:00"
+  },
+  {
+    "post_id": "100252632672159_1146227278123226",
+    "page_id": "100252632672159",
+    "receita_slug": "leite-de-passaro",
+    "texto_sem_link": "Digite ACEITO e confira a receita aqui",
+    "texto_com_link": "Digite ACEITO e confira a receita aqui\nhttps://dicasessenciais.net/dicas-receitasvip/",
+    "publicar_em": "2026-11-26T08:50:30.000046-04:00",
+    "editar_em": "2026-11-26T11:46:30.000046-04:00",
+    "comment_id": null,
+    "criado_em": "2026-11-26T08:45:30.000046-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null
   }
 ]
