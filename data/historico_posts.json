@@ -393,5 +393,12 @@
     "id": "cafe-da-manha",
     "quando": "2026-11-26T13:30:23.481186-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "escondidinho-de-costela",
+    "quando": "2026-11-26T16:00:22.535748-04:00",
+    "posicao": 4
   }
 ]
