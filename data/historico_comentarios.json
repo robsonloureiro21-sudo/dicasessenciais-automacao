@@ -444,5 +444,22 @@
     "publicado_em": "2026-11-26T10:30:22.830097-04:00",
     "status": "pausado_sem_edicao",
     "quando_pausado": "2026-11-26T13:45:21.993722-04:00"
+  },
+  {
+    "post_id": "100252632672159_1146341894778431",
+    "page_id": "100252632672159",
+    "receita_slug": "arroz-carreteiro",
+    "texto_sem_link": "Digite SIM e veja a receita aqui 👇👇👇",
+    "texto_com_link": "Digite SIM e veja a receita aqui 👇👇👇\nhttps://dicasessenciais.net/?s=arroz",
+    "publicar_em": "2026-11-26T10:50:29.694293-04:00",
+    "editar_em": "2026-11-26T14:04:29.694293-04:00",
+    "comment_id": "1146341894778431_3711213212387224",
+    "criado_em": "2026-11-26T10:45:29.694293-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null,
+    "publicado_em": "2026-11-26T11:00:26.591045-04:00",
+    "status": "pausado_sem_edicao",
+    "quando_pausado": "2026-11-26T14:15:19.090140-04:00"
   }
 ]
