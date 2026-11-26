@@ -297,5 +297,11 @@
     "id": "bolo-de-cenoura-com-milho",
     "quando": "2026-11-25T21:45:20.997830-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "bom_dia",
+    "id": "🌅 Bom dia! Hoje vou mandar sugestões pra café, almoço, lanch",
+    "quando": "2026-11-26T06:45:21.337184-04:00"
   }
 ]
