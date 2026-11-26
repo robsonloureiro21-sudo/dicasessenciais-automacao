@@ -359,5 +359,39 @@
     "publicado_em": "2026-11-26T08:00:24.724924-04:00",
     "status": "pausado_sem_edicao",
     "quando_pausado": "2026-11-26T11:15:21.136146-04:00"
+  },
+  {
+    "post_id": "100252632672159_1146200944792526",
+    "page_id": "100252632672159",
+    "receita_slug": "batata-gratinada",
+    "texto_sem_link": "Fala EU e pegue a receita aqui",
+    "texto_com_link": "Fala EU e pegue a receita aqui\nhttps://dicasessenciais.net/?s=batata",
+    "publicar_em": "2026-11-26T08:19:37.621392-04:00",
+    "editar_em": "2026-11-26T11:53:37.621392-04:00",
+    "comment_id": "1146200944792526_1445295183946484",
+    "criado_em": "2026-11-26T08:15:37.621392-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null,
+    "publicado_em": "2026-11-26T08:30:24.696710-04:00",
+    "status": "pausado_sem_edicao",
+    "quando_pausado": "2026-11-26T12:00:31.712726-04:00"
+  },
+  {
+    "post_id": "100252632672159_1146227278123226",
+    "page_id": "100252632672159",
+    "receita_slug": "leite-de-passaro",
+    "texto_sem_link": "Digite ACEITO e confira a receita aqui",
+    "texto_com_link": "Digite ACEITO e confira a receita aqui\nhttps://dicasessenciais.net/dicas-receitasvip/",
+    "publicar_em": "2026-11-26T08:50:30.000046-04:00",
+    "editar_em": "2026-11-26T11:46:30.000046-04:00",
+    "comment_id": "1146227278123226_941163782280253",
+    "criado_em": "2026-11-26T08:45:30.000046-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null,
+    "publicado_em": "2026-11-26T09:00:25.568301-04:00",
+    "status": "pausado_sem_edicao",
+    "quando_pausado": "2026-11-26T12:00:31.712726-04:00"
   }
 ]
