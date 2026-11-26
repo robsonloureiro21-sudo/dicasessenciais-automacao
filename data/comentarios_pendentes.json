@@ -28,5 +28,19 @@
     "tentativas_editar": 0,
     "ultimo_erro": null,
     "publicado_em": "2026-11-26T08:00:24.724924-04:00"
+  },
+  {
+    "post_id": "100252632672159_1146200944792526",
+    "page_id": "100252632672159",
+    "receita_slug": "batata-gratinada",
+    "texto_sem_link": "Fala EU e pegue a receita aqui",
+    "texto_com_link": "Fala EU e pegue a receita aqui\nhttps://dicasessenciais.net/?s=batata",
+    "publicar_em": "2026-11-26T08:19:37.621392-04:00",
+    "editar_em": "2026-11-26T11:53:37.621392-04:00",
+    "comment_id": null,
+    "criado_em": "2026-11-26T08:15:37.621392-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null
   }
 ]
