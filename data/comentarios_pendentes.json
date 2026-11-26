@@ -73,5 +73,19 @@
     "tentativas_editar": 0,
     "ultimo_erro": null,
     "publicado_em": "2026-11-26T09:30:23.178072-04:00"
+  },
+  {
+    "post_id": "100252632672159_1146283744784246",
+    "page_id": "100252632672159",
+    "receita_slug": "pao-caseiro-fofinho",
+    "texto_sem_link": "Escreva ACEITO e receba a receita aqui 👇👇👇",
+    "texto_com_link": "Escreva ACEITO e receba a receita aqui 👇👇👇\nhttps://dicasessenciais.net/pao-caseiro-fofinho/",
+    "publicar_em": "2026-11-26T09:48:26.781336-04:00",
+    "editar_em": "2026-11-26T13:00:26.781336-04:00",
+    "comment_id": null,
+    "criado_em": "2026-11-26T09:45:26.781336-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null
   }
 ]
