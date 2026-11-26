@@ -427,5 +427,22 @@
     "publicado_em": "2026-11-26T10:00:25.391915-04:00",
     "status": "pausado_sem_edicao",
     "quando_pausado": "2026-11-26T13:15:19.292739-04:00"
+  },
+  {
+    "post_id": "100252632672159_1146312988114655",
+    "page_id": "100252632672159",
+    "receita_slug": "bolinho-de-leite",
+    "texto_sem_link": "Mande OI e pegue a receita aqui 👇👇👇",
+    "texto_com_link": "Mande OI e pegue a receita aqui 👇👇👇\nhttps://dicasessenciais.net/bolinho-de-leite/",
+    "publicar_em": "2026-11-26T10:18:33.519755-04:00",
+    "editar_em": "2026-11-26T13:43:33.519755-04:00",
+    "comment_id": "1146312988114655_1782641789475548",
+    "criado_em": "2026-11-26T10:15:33.519755-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null,
+    "publicado_em": "2026-11-26T10:30:22.830097-04:00",
+    "status": "pausado_sem_edicao",
+    "quando_pausado": "2026-11-26T13:45:21.993722-04:00"
   }
 ]
