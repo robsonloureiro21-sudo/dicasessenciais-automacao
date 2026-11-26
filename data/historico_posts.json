@@ -319,5 +319,14 @@
     "posicao": 1,
     "imagem": "biscoito caseiro.png",
     "id_post_fb": "100252632672159_1146151724797448"
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "curau-de-corte",
+    "quando": "2026-11-26T07:45:19.861136-04:00",
+    "posicao": 2,
+    "imagem": "curau de corte.png",
+    "id_post_fb": "100252632672159_1146176341461653"
   }
 ]
