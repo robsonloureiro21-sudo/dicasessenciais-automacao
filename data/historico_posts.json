@@ -414,5 +414,11 @@
     "id": "bolo-de-queijadinha",
     "quando": "2026-11-26T21:45:21.756713-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "bom_dia",
+    "id": "💛 Bom dia, meus amores! Que esse dia traga tudo de bom — e m",
+    "quando": "2026-11-27T06:45:27.718531-04:00"
   }
 ]
