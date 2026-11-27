@@ -512,5 +512,12 @@
     "id": "arroz-chines",
     "quando": "2026-11-27T14:45:19.476492-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "abobora-com-carne-de-panela",
+    "quando": "2026-11-27T17:00:23.319315-04:00",
+    "posicao": 5
   }
 ]
