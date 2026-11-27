@@ -467,5 +467,20 @@
     "quando": "2026-11-27T09:15:18.121166-04:00",
     "posicao": 5,
     "id_post_fb": "100252632672159_1147353361343951"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "chips-de-banana",
+    "quando": "2026-11-27T09:45:18.715481-04:00",
+    "posicao": 2
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "bolo-de-kefir",
+    "quando": "2026-11-27T09:45:24.196110-04:00",
+    "posicao": 6,
+    "id_post_fb": "100252632672159_1147381131341174"
   }
 ]

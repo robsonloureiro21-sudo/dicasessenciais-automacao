@@ -73,5 +73,19 @@
     "tentativas_editar": 0,
     "ultimo_erro": null,
     "publicado_em": "2026-11-27T09:30:19.165948-04:00"
+  },
+  {
+    "post_id": "100252632672159_1147381131341174",
+    "page_id": "100252632672159",
+    "receita_slug": "bolo-de-kefir",
+    "texto_sem_link": "Comente EU e pegue a receita aqui",
+    "texto_com_link": "Comente EU e pegue a receita aqui\nhttps://dicasessenciais.net/?s=bolo",
+    "publicar_em": "2026-11-27T09:49:33.345667-04:00",
+    "editar_em": "2026-11-27T13:18:33.345667-04:00",
+    "comment_id": null,
+    "criado_em": "2026-11-27T09:45:33.345667-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null
   }
 ]
