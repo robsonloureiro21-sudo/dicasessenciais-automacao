@@ -519,5 +519,12 @@
     "id": "abobora-com-carne-de-panela",
     "quando": "2026-11-27T17:00:23.319315-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "creme-de-milho-caseiro",
+    "quando": "2026-11-27T19:30:20.464039-04:00",
+    "posicao": 6
   }
 ]
