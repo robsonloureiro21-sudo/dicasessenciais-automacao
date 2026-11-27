@@ -505,5 +505,12 @@
     "id": "bolo-de-frutas",
     "quando": "2026-11-27T12:30:21.229051-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "arroz-chines",
+    "quando": "2026-11-27T14:45:19.476492-04:00",
+    "posicao": 4
   }
 ]
