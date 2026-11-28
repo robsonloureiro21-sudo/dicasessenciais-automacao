@@ -624,5 +624,12 @@
     "id": "frango-boca-de-forno",
     "quando": "2026-11-28T11:30:23.672508-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-iogurte",
+    "quando": "2026-11-28T14:12:28.236411-04:00",
+    "posicao": 4
   }
 ]
