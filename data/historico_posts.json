@@ -526,5 +526,12 @@
     "id": "creme-de-milho-caseiro",
     "quando": "2026-11-27T19:30:20.464039-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "salada-de-maionese",
+    "quando": "2026-11-27T21:45:18.575725-04:00",
+    "posicao": 7
   }
 ]
