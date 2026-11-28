@@ -631,5 +631,12 @@
     "id": "bolo-de-iogurte",
     "quando": "2026-11-28T14:12:28.236411-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "baiao-de-dois-saboroso",
+    "quando": "2026-11-28T15:45:20.430745-04:00",
+    "posicao": 5
   }
 ]
