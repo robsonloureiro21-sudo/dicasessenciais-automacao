@@ -533,6 +533,7 @@ def obter_permalink(
     *,
     page_token: str,
     sessao: requests.Session | None = None,
+    verbose: bool = False,
 ) -> str | None:
     """Retorna a URL canônica (com pfbid) do post via Graph API.
 
@@ -540,18 +541,46 @@ def obter_permalink(
     traz o username da Fanpage visível (ex: /inspiresaborvida/posts/pfbid...)
     o que é importante na hora de distribuir nos grupos via Plubee —
     link com username real tem mais cara de "humano" e menos de "bot".
+
+    Tenta 2 formatos:
+    1. ID combinado (page_id_post_id) — formato padrão do histórico
+    2. Só o post_id interno (parte depois do "_") — alguns tokens só
+       aceitam esse
     """
     s = sessao or _sessao()
-    url = FB_API.format(path=post_id)
-    resp = s.get(
-        url,
-        params={"access_token": page_token, "fields": "permalink_url"},
-        timeout=HTTP_TIMEOUT,
-    )
-    data = resp.json()
-    if "error" in data:
-        return None
-    return data.get("permalink_url")
+
+    def _tentar(pid: str) -> tuple[str | None, str | None]:
+        url = FB_API.format(path=pid)
+        resp = s.get(
+            url,
+            params={"access_token": page_token, "fields": "permalink_url"},
+            timeout=HTTP_TIMEOUT,
+        )
+        try:
+            data = resp.json()
+        except Exception:  # noqa: BLE001
+            return None, f"resposta não-JSON HTTP {resp.status_code}"
+        if "error" in data:
+            err = data["error"]
+            return None, f"{err.get('code')}/{err.get('type', '?')}: {err.get('message', '')[:120]}"
+        return data.get("permalink_url"), None
+
+    # 1) Formato combinado
+    permalink, erro = _tentar(post_id)
+    if permalink:
+        return permalink
+    if verbose and erro:
+        print(f"    [obter_permalink] {post_id} erro combinado: {erro}")
+
+    # 2) Só a parte depois do "_"
+    if "_" in post_id:
+        pid_curto = post_id.rsplit("_", 1)[1]
+        permalink, erro = _tentar(pid_curto)
+        if permalink:
+            return permalink
+        if verbose and erro:
+            print(f"    [obter_permalink] {pid_curto} erro curto: {erro}")
+    return None
 
 
 def validar_token(page_token: str) -> dict:

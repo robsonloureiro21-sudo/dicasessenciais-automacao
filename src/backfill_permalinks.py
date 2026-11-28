@@ -43,7 +43,7 @@ def main() -> int:
     for p in sem_permalink:
         pid = p["id_post_fb"]
         slug = p.get("id", "?")
-        permalink = obter_permalink(pid, page_token=page_token)
+        permalink = obter_permalink(pid, page_token=page_token, verbose=True)
         if permalink:
             p["permalink_fb"] = permalink
             sucesso += 1
