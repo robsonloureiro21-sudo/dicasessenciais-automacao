@@ -1,20 +1,5 @@
 [
   {
-    "post_id": "100252632672159_1148309777914976",
-    "page_id": "100252632672159",
-    "receita_slug": "pimentao-recheado",
-    "texto_sem_link": "Escreva OI e garanta a receita aqui",
-    "texto_com_link": "Escreva OI e garanta a receita aqui\nhttps://dicasessenciais.net/?s=pimentao",
-    "publicar_em": "2026-11-28T07:19:39.155105-04:00",
-    "editar_em": "2026-11-28T10:23:39.155105-04:00",
-    "comment_id": "1148309777914976_1150420034518190",
-    "criado_em": "2026-11-28T07:15:39.155105-04:00",
-    "tentativas_publicar": 0,
-    "tentativas_editar": 0,
-    "ultimo_erro": null,
-    "publicado_em": "2026-11-28T07:30:23.648208-04:00"
-  },
-  {
     "post_id": "100252632672159_1148334314579189",
     "page_id": "100252632672159",
     "receita_slug": "sobremesa-de-churrasco",
@@ -97,10 +82,11 @@
     "texto_com_link": "Mande ACEITO e veja a receita aqui\nhttps://dicasessenciais.net/dicas-receitasvip/",
     "publicar_em": "2026-11-28T10:20:31.766290-04:00",
     "editar_em": "2026-11-28T13:38:31.766290-04:00",
-    "comment_id": null,
+    "comment_id": "1148469734565647_4086955104940865",
     "criado_em": "2026-11-28T10:15:31.766290-04:00",
     "tentativas_publicar": 0,
     "tentativas_editar": 0,
-    "ultimo_erro": null
+    "ultimo_erro": null,
+    "publicado_em": "2026-11-28T10:30:22.374239-04:00"
   }
 ]
