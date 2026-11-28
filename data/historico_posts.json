@@ -638,5 +638,12 @@
     "id": "baiao-de-dois-saboroso",
     "quando": "2026-11-28T15:45:20.430745-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pao-doce-caseiro",
+    "quando": "2026-11-28T17:45:17.794452-04:00",
+    "posicao": 6
   }
 ]
