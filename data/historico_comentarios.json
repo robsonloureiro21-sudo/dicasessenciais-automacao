@@ -614,5 +614,22 @@
     "publicado_em": "2026-11-28T07:30:23.648208-04:00",
     "status": "pausado_sem_edicao",
     "quando_pausado": "2026-11-28T10:30:22.374239-04:00"
+  },
+  {
+    "post_id": "100252632672159_1148334314579189",
+    "page_id": "100252632672159",
+    "receita_slug": "sobremesa-de-churrasco",
+    "texto_sem_link": "Digite ACEITO e pegue a receita aqui 👇👇👇",
+    "texto_com_link": "Digite ACEITO e pegue a receita aqui 👇👇👇\nhttps://dicasessenciais.net/?s=sobremesa",
+    "publicar_em": "2026-11-28T07:50:33.321499-04:00",
+    "editar_em": "2026-11-28T11:02:33.321499-04:00",
+    "comment_id": "1148334314579189_2260583701511002",
+    "criado_em": "2026-11-28T07:45:33.321499-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null,
+    "publicado_em": "2026-11-28T08:00:25.632198-04:00",
+    "status": "pausado_sem_edicao",
+    "quando_pausado": "2026-11-28T11:15:24.959077-04:00"
   }
 ]
