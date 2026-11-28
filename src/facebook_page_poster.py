@@ -528,6 +528,32 @@ def curtir_post(
     return data
 
 
+def obter_permalink(
+    post_id: str,
+    *,
+    page_token: str,
+    sessao: requests.Session | None = None,
+) -> str | None:
+    """Retorna a URL canônica (com pfbid) do post via Graph API.
+
+    Essa URL é mais apresentável que o shortcut facebook.com/{post_id}:
+    traz o username da Fanpage visível (ex: /inspiresaborvida/posts/pfbid...)
+    o que é importante na hora de distribuir nos grupos via Plubee —
+    link com username real tem mais cara de "humano" e menos de "bot".
+    """
+    s = sessao or _sessao()
+    url = FB_API.format(path=post_id)
+    resp = s.get(
+        url,
+        params={"access_token": page_token, "fields": "permalink_url"},
+        timeout=HTTP_TIMEOUT,
+    )
+    data = resp.json()
+    if "error" in data:
+        return None
+    return data.get("permalink_url")
+
+
 def validar_token(page_token: str) -> dict:
     """Confere que o token funciona e retorna infos da página."""
     s = _sessao()

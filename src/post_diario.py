@@ -180,16 +180,31 @@ def processar_facebook_page(decisao, *, page_token: str, page_id: str) -> str | 
     post_id = resultado.get("post_id") or resultado.get("id")
     print(f"  post_id: {post_id}")
 
+    # Busca a URL canônica (/username/posts/pfbid...) pra usar nos links
+    # da Plubee. Fica mais apresentável do que o shortcut facebook.com/{id}.
+    permalink_url = None
+    if post_id:
+        try:
+            permalink_url = facebook_page_poster.obter_permalink(
+                str(post_id), page_token=page_token,
+            )
+            if permalink_url:
+                print(f"  permalink: {permalink_url}")
+        except Exception as exc:  # noqa: BLE001
+            print(f"  aviso: não consegui buscar permalink ({exc})")
+
     registrar_post("facebook_page", "receita", receita.slug, decisao.agora_local)
     _patch_posicao_no_historico(decisao.posicao_no_dia)
-    # Enriquece o último item com imagem usada + post_id do FB (pra depois
-    # gerar o documento de links do dia pra Plubee).
+    # Enriquece o último item com imagem + post_id + permalink_url do FB
+    # pra depois gerar o documento de links do dia pra Plubee.
     hist = _carregar_historico()
     if hist:
         if imagem_nome:
             hist[-1]["imagem"] = imagem_nome
         if post_id:
             hist[-1]["id_post_fb"] = str(post_id)
+        if permalink_url:
+            hist[-1]["permalink_fb"] = permalink_url
         _salvar_historico(hist)
 
     # Agenda o ciclo de 2 fases (anti-penalidade do Facebook):

@@ -62,15 +62,26 @@ def _posts_fb_do_dia(alvo: date) -> list[dict]:
     return out
 
 
-def _montar_url(post_id: str) -> str:
-    """facebook.com/{post_id} é atalho oficial que redireciona pra URL canônica."""
-    return f"https://facebook.com/{post_id}"
+def _montar_url(post: dict) -> str:
+    """Devolve a melhor URL disponível pro post.
+
+    Preferência:
+    1. permalink_fb (canônica, com /username/posts/pfbid...) — melhor pra
+       distribuir nos grupos via Plubee; parece link humano.
+    2. Shortcut facebook.com/{page_id}_{post_id} como fallback — também
+       funciona, mas visualmente mais "robótico".
+    """
+    permalink = post.get("permalink_fb", "").strip()
+    if permalink:
+        return permalink
+    pid = post.get("id_post_fb") or post.get("post_id") or ""
+    return f"https://facebook.com/{pid}" if pid else ""
 
 
 def gerar_txt(posts: list[dict]) -> str:
     """Formato mais simples pra colar na Plubee: 1 link por linha."""
-    return "\n".join(_montar_url(p["id_post_fb"] or p.get("post_id") or p["id"])
-                     for p in posts if p.get("id_post_fb") or p.get("post_id"))
+    urls = [_montar_url(p) for p in posts]
+    return "\n".join(u for u in urls if u)
 
 
 def gerar_md(posts: list[dict], alvo: date) -> str:
@@ -85,8 +96,7 @@ def gerar_md(posts: list[dict], alvo: date) -> str:
     for i, p in enumerate(posts, 1):
         quando = datetime.fromisoformat(p["quando"]).astimezone(BV).strftime("%H:%M")
         receita = _slug_pra_titulo(p["id"])
-        post_id = p.get("id_post_fb") or p.get("post_id") or ""
-        url = _montar_url(post_id) if post_id else "—"
+        url = _montar_url(p) or "—"
         lines.append(f"| {i} | {quando} | {receita} | {url} |")
     return "\n".join(lines) + "\n"
 
@@ -96,8 +106,7 @@ def _gerar_pagina_html(posts: list[dict], alvo: date) -> str:
     for i, p in enumerate(posts, 1):
         quando = datetime.fromisoformat(p["quando"]).astimezone(BV).strftime("%H:%M")
         receita = _slug_pra_titulo(p["id"])
-        post_id = p.get("id_post_fb") or p.get("post_id") or ""
-        url = _montar_url(post_id) if post_id else ""
+        url = _montar_url(p)
         rows.append(f"""
         <tr>
           <td>{i}</td>
@@ -106,7 +115,7 @@ def _gerar_pagina_html(posts: list[dict], alvo: date) -> str:
           <td class="u"><input readonly value="{url}" onclick="this.select()"></td>
           <td><button class="cp" data-url="{url}">Copiar</button></td>
         </tr>""")
-    todos = "\n".join(_montar_url(p.get("id_post_fb") or p.get("post_id") or "") for p in posts if p.get("id_post_fb") or p.get("post_id"))
+    todos = "\n".join(u for u in (_montar_url(p) for p in posts) if u)
     data_br = alvo.strftime("%d/%m/%Y")
     return f"""<!doctype html>
 <html lang="pt-BR"><head>
