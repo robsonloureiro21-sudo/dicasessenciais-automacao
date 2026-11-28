@@ -73,5 +73,19 @@
     "tentativas_editar": 0,
     "ultimo_erro": null,
     "publicado_em": "2026-11-28T09:30:20.729852-04:00"
+  },
+  {
+    "post_id": "100252632672159_1148442391235048",
+    "page_id": "100252632672159",
+    "receita_slug": "torta-de-ricota",
+    "texto_sem_link": "Diga ADORO e veja a receita aqui 👇👇👇",
+    "texto_com_link": "Diga ADORO e veja a receita aqui 👇👇👇\nhttps://dicasessenciais.net/?s=torta",
+    "publicar_em": "2026-11-28T09:50:34.445235-04:00",
+    "editar_em": "2026-11-28T13:17:34.445235-04:00",
+    "comment_id": null,
+    "criado_em": "2026-11-28T09:45:34.445235-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null
   }
 ]
