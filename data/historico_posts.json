@@ -539,5 +539,20 @@
     "tipo": "bom_dia",
     "id": "🌻 Bom dia! Cozinhar é terapia, e eu preparei umas receitas p",
     "quando": "2026-11-28T06:45:20.343782-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-cenoura",
+    "quando": "2026-11-28T07:15:20.610195-04:00",
+    "posicao": 1
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "pimentao-recheado",
+    "quando": "2026-11-28T07:15:25.629093-04:00",
+    "posicao": 1,
+    "id_post_fb": "100252632672159_1148309777914976"
   }
 ]
