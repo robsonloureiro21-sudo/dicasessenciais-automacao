@@ -533,5 +533,11 @@
     "id": "salada-de-maionese",
     "quando": "2026-11-27T21:45:18.575725-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "bom_dia",
+    "id": "🌻 Bom dia! Cozinhar é terapia, e eu preparei umas receitas p",
+    "quando": "2026-11-28T06:45:20.343782-04:00"
   }
 ]
