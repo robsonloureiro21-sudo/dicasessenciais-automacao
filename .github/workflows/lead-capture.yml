@@ -1,12 +1,10 @@
 name: Lead Capture (Messenger)
 
-# PAUSADO desde 2026-11-29 — token FB inválido. Migração para nova Fanpage
-# Receitas da Laura em andamento. Reativar descomentando os crons abaixo
-# quando novo Page Token estiver no Secret.
 on:
-  # schedule:
-  #   - cron: "11,26,41,56 10-23 * * *"
-  #   - cron: "11,26,41,56 0-2 * * *"
+  schedule:
+    # A cada 15 min, minutos fora de pico. Cobre 06h-23h BV.
+    - cron: "11,26,41,56 10-23 * * *"
+    - cron: "11,26,41,56 0-2 * * *"
   workflow_dispatch: {}
 
 permissions:

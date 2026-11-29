@@ -1,12 +1,10 @@
 name: Processar comentários FB (cron)
 
-# PAUSADO desde 2026-11-29 — token FB inválido após mudança de senha/Proteção
-# Avançada. Migração para nova Fanpage Receitas da Laura em andamento. Reativar
-# descomentando os crons abaixo quando novo Page Token estiver no Secret.
 on:
-  # schedule:
-  #   - cron: "4,19,34,49 10-23 * * *"
-  #   - cron: "4,19,34,49 0-2 * * *"
+  schedule:
+    # Minutos fora de pico, a cada 15 min, cobrindo 06h-23h BV.
+    - cron: "4,19,34,49 10-23 * * *"
+    - cron: "4,19,34,49 0-2 * * *"
   workflow_dispatch: {}
 
 permissions:
