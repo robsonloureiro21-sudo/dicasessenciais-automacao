@@ -652,5 +652,12 @@
     "id": "manchas-e-rugas",
     "quando": "2026-11-28T19:45:19.776854-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-morango-com-chiffon",
+    "quando": "2026-11-28T21:45:25.104935-04:00",
+    "posicao": 8
   }
 ]
