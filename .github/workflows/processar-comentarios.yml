@@ -1,12 +1,12 @@
 name: Processar comentários FB (cron)
 
+# PAUSADO desde 2026-11-29 — token FB inválido após mudança de senha/Proteção
+# Avançada. Migração para nova Fanpage Receitas da Laura em andamento. Reativar
+# descomentando os crons abaixo quando novo Page Token estiver no Secret.
 on:
-  schedule:
-    # Mesma estratégia de minutos fora de pico, a cada 15 min, cobrindo toda
-    # a janela de 06h a 23h em Boa Vista. O comment_queue.py em Python decide
-    # se algum comentário na fila ja passou do horario agendado.
-    - cron: "4,19,34,49 10-23 * * *"
-    - cron: "4,19,34,49 0-2 * * *"
+  # schedule:
+  #   - cron: "4,19,34,49 10-23 * * *"
+  #   - cron: "4,19,34,49 0-2 * * *"
   workflow_dispatch: {}
 
 permissions:

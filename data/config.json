@@ -11,7 +11,8 @@
       "hora_fim_receitas": "22:00"
     },
     "facebook_page": {
-      "ativo": true,
+      "ativo": false,
+      "ativo_motivo_pausa": "PAUSADO desde 2026-11-29 — token FB inválido após mudança de senha/Proteção Avançada da Maira. Em migração para nova Fanpage 'Receitas da Laura' (ID 104318458909683) + novo app 'Receitas da Laurinha' no BM 'Edson Loureiro's Business'. Falta conectar app à página nos Ativos Conectados e gerar novo Page Token. Reativar quando token novo estiver no Secret.",
       "rampup_inicio": "2026-11-21",
       "rampup_inicial": 3,
       "rampup_passo_por_dia": 1,
