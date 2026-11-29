@@ -733,5 +733,22 @@
     "publicado_em": "2026-11-28T11:00:23.454210-04:00",
     "status": "pausado_sem_edicao",
     "quando_pausado": "2026-11-28T14:00:24.200625-04:00"
+  },
+  {
+    "post_id": "104318458909683_1148529794490659",
+    "page_id": "104318458909683",
+    "receita_slug": "bolo-de-semola",
+    "texto_sem_link": "Digite ACEITO e veja a receita aqui 👇👇👇",
+    "texto_com_link": "Digite ACEITO e veja a receita aqui 👇👇👇\nhttps://dicasessenciais.net/?s=bolo",
+    "publicar_em": "2026-11-29T10:43:50.126144-04:00",
+    "editar_em": "2026-11-29T13:58:50.126144-04:00",
+    "comment_id": "1148529794490659_2335958737185339",
+    "criado_em": "2026-11-29T10:39:50.126144-04:00",
+    "tentativas_publicar": 0,
+    "tentativas_editar": 0,
+    "ultimo_erro": null,
+    "publicado_em": "2026-11-29T10:45:23.656677-04:00",
+    "status": "pausado_sem_edicao",
+    "quando_pausado": "2026-11-29T14:00:22.139755-04:00"
   }
 ]
