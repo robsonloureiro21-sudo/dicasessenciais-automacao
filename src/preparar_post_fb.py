@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import io
 import os
+import random
 import subprocess
 import sys
 from datetime import datetime, timedelta
@@ -28,6 +29,7 @@ from datetime import datetime, timedelta
 import facebook_page_poster
 import telegram_poster
 from drive_images import baixar_imagem as _drive_baixar
+from image_utils import preparar_para_fanpage
 from scheduler import (
     BOA_VISTA,
     _carregar_historico,
@@ -37,6 +39,21 @@ from scheduler import (
 from sitemap_reader import _enrich, get_receitas
 
 DIAS_SEM_REPETIR = 30
+
+
+def _slugs_postadas_recentemente(canal: str = "facebook_page") -> set[str]:
+    corte = datetime.now(BOA_VISTA) - timedelta(days=DIAS_SEM_REPETIR)
+    out: set[str] = set()
+    for h in _carregar_historico():
+        if h.get("canal") != canal or h.get("tipo") != "receita":
+            continue
+        try:
+            quando = datetime.fromisoformat(h["quando"]).astimezone(BOA_VISTA)
+        except (ValueError, KeyError):
+            continue
+        if quando >= corte:
+            out.add(h.get("id", ""))
+    return out
 
 
 def _nomes_imagens_recentes(canal: str = "facebook_page") -> set[str]:
@@ -155,14 +172,40 @@ def main() -> int:
     par = facebook_page_poster.escolher_par_imagem_receita(
         todas_receitas, slugs_recentes=recentes_img,
     )
-    if par is None:
-        print("ERRO: nenhum par imagem↔receita disponível no Drive.", file=sys.stderr)
-        return 4
 
-    img_meta, receita = par
-    receita = _enrich(receita)
-    print(f"Par escolhido: {img_meta.nome} ↔ {receita.slug}")
-    print(f"  título: {receita.titulo}")
+    usando_fallback = False
+    imagem_nome_registro: str  # nome pra gravar no histórico
+
+    if par is not None:
+        img_meta, receita = par
+        receita = _enrich(receita)
+        print(f"Par escolhido: {img_meta.nome} ↔ {receita.slug}")
+        print(f"  título: {receita.titulo}")
+        print(f"Baixando imagem do Drive: {img_meta.file_id}")
+        bytes_img = _drive_baixar(img_meta.file_id)
+        mime_img = img_meta.mime
+        nome_img = img_meta.nome
+        imagem_nome_registro = img_meta.nome
+    else:
+        # Fallback: sem par no Drive. Sorteia receita (evita slugs recentes)
+        # e usa og:image do blog redimensionado pra 1080x1080.
+        usando_fallback = True
+        recentes_slug = _slugs_postadas_recentemente("facebook_page")
+        candidatas = [
+            r for r in todas_receitas if r.slug not in recentes_slug
+        ] or todas_receitas
+        receita = _enrich(random.choice(candidatas))
+        print(f"⚠️ Fallback (sem par no Drive): {receita.slug}")
+        print(f"  título: {receita.titulo}")
+        if not receita.imagem:
+            print(f"ERRO: receita sem og:image: {receita.url}", file=sys.stderr)
+            return 4
+        print(f"Baixando og:image e redimensionando...")
+        imagem = preparar_para_fanpage(receita.imagem, tipo_fundo="cor_dominante")
+        bytes_img = imagem.bytes
+        mime_img = imagem.mime
+        nome_img = imagem.nome
+        imagem_nome_registro = imagem.nome
 
     # Gera caption e comentário usando as mesmas funções do bot original.
     # Como o Robson publica 1 por dia (posição 1 de 1), usa esses defaults.
@@ -182,11 +225,7 @@ def main() -> int:
     print(f"\n--- CAPTION ---\n{caption_fb}\n")
     print(f"--- COMENTÁRIO (sem link, pra postar logo após publicar) ---\n{comentario_sem_link}\n")
     print(f"--- LINK (pra editar 3h depois) ---\n{link_edicao}\n")
-
-    # Baixa a imagem do Drive
-    print(f"Baixando imagem do Drive: {img_meta.file_id}")
-    bytes_img = _drive_baixar(img_meta.file_id)
-    print(f"  {len(bytes_img):,} bytes, {img_meta.mime}")
+    print(f"Imagem: {len(bytes_img):,} bytes, {mime_img} ({nome_img})")
 
     if dry:
         print("\n[DRY_RUN] — não envia Telegram, não commita.")
@@ -196,8 +235,8 @@ def main() -> int:
     print(f"\nEnviando foto pro chat pessoal...")
     _enviar_foto_privada(
         bytes_img,
-        img_meta.nome,
-        img_meta.mime,
+        nome_img,
+        mime_img,
         caption_curto=f"📸 *{receita.titulo}*",
         bot_token=bot_token,
         chat_id=chat_pessoal,
@@ -207,7 +246,7 @@ def main() -> int:
     # 2) Envia mensagem de texto com instruções
     print("Enviando instruções passo-a-passo...")
     instrucoes = _montar_instrucoes(
-        receita, img_meta.nome, caption_fb, comentario_sem_link, link_edicao,
+        receita, nome_img, caption_fb, comentario_sem_link, link_edicao,
     )
     telegram_poster.enviar_mensagem(
         instrucoes, bot_token=bot_token, channel_id=chat_pessoal,
@@ -220,8 +259,10 @@ def main() -> int:
     )
     hist = _carregar_historico()
     if hist:
-        hist[-1]["imagem"] = img_meta.nome
+        hist[-1]["imagem"] = imagem_nome_registro
         hist[-1]["modo"] = "assistente"  # distingue de "bot" (API)
+        if usando_fallback:
+            hist[-1]["fallback"] = "og_image"
         _salvar_historico(hist)
 
     commit_dados(f"bot: [facebook_page assistente] preparou {receita.slug} pra post manual")
