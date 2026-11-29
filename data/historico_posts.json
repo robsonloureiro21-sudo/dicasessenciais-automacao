@@ -679,5 +679,13 @@
     "id": "mousse-de-abacaxi",
     "quando": "2026-11-29T09:15:21.754772-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "bolo-de-semola",
+    "quando": "2026-11-29T10:39:38.127304-04:00",
+    "id_post_fb": "104318458909683_1148529794490659",
+    "permalink_fb": "https://www.facebook.com/1148529874490651/posts/1148529794490659"
   }
 ]
