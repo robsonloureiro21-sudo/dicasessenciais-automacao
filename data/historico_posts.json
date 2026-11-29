@@ -702,5 +702,13 @@
     "id": "biscoito-de-maizena",
     "quando": "2026-11-29T11:15:19.632040-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "rabanada-de-forno",
+    "quando": "2026-11-29T11:43:16.577897-04:00",
+    "imagem": "rabanada.png",
+    "modo": "assistente"
   }
 ]
