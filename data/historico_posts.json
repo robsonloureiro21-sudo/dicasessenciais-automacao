@@ -710,5 +710,12 @@
     "quando": "2026-11-29T11:43:16.577897-04:00",
     "imagem": "rabanada.png",
     "modo": "assistente"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "costelao-na-cebola",
+    "quando": "2026-11-29T12:45:25.289949-04:00",
+    "posicao": 4
   }
 ]
