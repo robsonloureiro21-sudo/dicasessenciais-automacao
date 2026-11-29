@@ -223,21 +223,30 @@ def _listar_comentarios_recentes(page_id: str, *, page_token: str, s: requests.S
     data = resp.json()
     if "error" in data:
         raise RuntimeError(f"feed falhou: {data['error']}")
+    posts = data.get("data", [])
+    print(f"  posts no feed (últimas {JANELA_COMENTARIOS_HORAS}h): {len(posts)}")
     out: list[dict] = []
-    for post in data.get("data", []):
+    for post in posts:
         comentarios = ((post.get("comments") or {}).get("data")) or []
+        print(f"    post {post['id']}: {len(comentarios)} comentários")
         for c in comentarios:
             autor = c.get("from") or {}
-            if not autor.get("id"):
+            autor_nome = autor.get("name", "?")
+            autor_id = autor.get("id", "")
+            msg_curta = (c.get("message", "") or "")[:40]
+            if not autor_id:
+                print(f"      SKIP (sem autor): {msg_curta!r}")
                 continue
             # pula comentários da própria Page
-            if autor.get("id") == page_id:
+            if autor_id == page_id:
+                print(f"      SKIP (é a Page): {autor_nome} — {msg_curta!r}")
                 continue
+            print(f"      OK: {autor_nome} ({autor_id[:10]}...) — {msg_curta!r}")
             out.append(
                 {
                     "comment_id": c["id"],
                     "post_id": post["id"],
-                    "user_id": autor["id"],
+                    "user_id": autor_id,
                     "message": c.get("message", ""),
                     "created_time": c.get("created_time"),
                 }
