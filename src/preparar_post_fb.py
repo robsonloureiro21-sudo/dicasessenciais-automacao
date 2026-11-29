@@ -150,6 +150,7 @@ def commit_dados(mensagem: str) -> None:
 
 def main() -> int:
     dry = os.environ.get("DRY_RUN", "").strip() in {"1", "true", "yes"}
+    ignorar_recentes = os.environ.get("IGNORAR_RECENTES", "").strip() in {"1", "true", "yes"}
     bot_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_pessoal = os.environ.get("TELEGRAM_CHAT_ID_PESSOAL", "").strip()
 
@@ -166,8 +167,12 @@ def main() -> int:
         print("ERRO: sitemap sem receitas", file=sys.stderr)
         return 3
 
-    recentes_img = _nomes_imagens_recentes("facebook_page")
-    print(f"Imagens recentes a evitar: {len(recentes_img)}")
+    if ignorar_recentes:
+        recentes_img: set[str] = set()
+        print("⚠️ IGNORAR_RECENTES=1 — aceita reusar imagem do banco")
+    else:
+        recentes_img = _nomes_imagens_recentes("facebook_page")
+        print(f"Imagens recentes a evitar: {len(recentes_img)}")
 
     par = facebook_page_poster.escolher_par_imagem_receita(
         todas_receitas, slugs_recentes=recentes_img,

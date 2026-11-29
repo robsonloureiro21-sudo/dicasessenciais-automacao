@@ -10,7 +10,12 @@ on:
   schedule:
     # 09:00 Boa Vista (UTC-4) = 13:00 UTC, segunda a domingo.
     - cron: "0 13 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      ignorar_recentes:
+        description: "Reusar imagem do Drive mesmo já postada (só pra teste)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -35,6 +40,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID_PESSOAL: ${{ secrets.TELEGRAM_CHAT_ID_PESSOAL }}
           GOOGLE_DRIVE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_DRIVE_CREDENTIALS_JSON }}
+          IGNORAR_RECENTES: ${{ inputs.ignorar_recentes && '1' || '' }}
         run: |
           cd src
           python preparar_post_fb.py
