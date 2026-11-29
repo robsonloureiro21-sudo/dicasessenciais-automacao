@@ -672,5 +672,12 @@
     "id": "moela-de-frango",
     "quando": "2026-11-29T07:15:19.767924-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "mousse-de-abacaxi",
+    "quando": "2026-11-29T09:15:21.754772-04:00",
+    "posicao": 2
   }
 ]
