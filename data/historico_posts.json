@@ -695,5 +695,12 @@
     "quando": "2026-11-29T11:06:23.991536-04:00",
     "id_post_fb": "104318458909683_1148554247821547",
     "permalink_fb": "https://www.facebook.com/1148529874490651/posts/1148554247821547"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "biscoito-de-maizena",
+    "quando": "2026-11-29T11:15:19.632040-04:00",
+    "posicao": 3
   }
 ]
