@@ -11,7 +11,8 @@
       "hora_fim_receitas": "22:00"
     },
     "facebook_page": {
-      "ativo": true,
+      "ativo": false,
+      "ativo_motivo": "29/11/2026: publicação automática DESATIVADA após descoberta de que posts via API com comentário automático sofrem shadow hide permanente. Modo assistente ativo: bot prepara o post (imagem+caption+link) e envia pro Telegram pessoal do Robson, que publica manual. Ver canal facebook_page_assistente.",
       "rampup_inicio": "2026-11-29",
       "rampup_inicial": 1,
       "rampup_passo_por_dia": 0,

@@ -1,0 +1,40 @@
+name: Preparar post Fanpage (modo assistente)
+
+# Modo assistente: o bot NÃO publica no Facebook. Ele escolhe imagem+receita,
+# gera caption/comentário e manda tudo pronto pro Telegram pessoal do Robson,
+# que publica manual na Fanpage (evita shadow hide em posts via API).
+#
+# Telegram público e lead_capture no FB continuam automáticos como antes.
+
+on:
+  schedule:
+    # 09:00 Boa Vista (UTC-4) = 13:00 UTC, segunda a domingo.
+    - cron: "0 13 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Preparar post e enviar pro Telegram pessoal
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID_PESSOAL: ${{ secrets.TELEGRAM_CHAT_ID_PESSOAL }}
+          GOOGLE_DRIVE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_DRIVE_CREDENTIALS_JSON }}
+        run: |
+          cd src
+          python preparar_post_fb.py
