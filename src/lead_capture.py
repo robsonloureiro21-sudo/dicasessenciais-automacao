@@ -231,22 +231,26 @@ def _listar_comentarios_recentes(page_id: str, *, page_token: str, s: requests.S
         print(f"    post {post['id']}: {len(comentarios)} comentários")
         for c in comentarios:
             autor = c.get("from") or {}
-            autor_nome = autor.get("name", "?")
+            autor_nome = autor.get("name", "")
             autor_id = autor.get("id", "")
             msg_curta = (c.get("message", "") or "")[:40]
-            if not autor_id:
-                print(f"      SKIP (sem autor): {msg_curta!r}")
-                continue
-            # pula comentários da própria Page
-            if autor_id == page_id:
+            # Pula comentários da própria Page (com from preenchido == page_id)
+            if autor_id and autor_id == page_id:
                 print(f"      SKIP (é a Page): {autor_nome} — {msg_curta!r}")
                 continue
-            print(f"      OK: {autor_nome} ({autor_id[:10]}...) — {msg_curta!r}")
+            # Comentários de usuários reais em apps em modo "Desenvolvimento"
+            # vêm sem `from` (política do FB pós-Cambridge Analytica).
+            # Private Reply API aceita só o comment_id, então processamos
+            # mesmo sem autor — usamos comment_id como chave de cooldown.
+            if not autor_id:
+                print(f"      OK (anônimo): — {msg_curta!r}")
+            else:
+                print(f"      OK: {autor_nome} ({autor_id[:10]}...) — {msg_curta!r}")
             out.append(
                 {
                     "comment_id": c["id"],
                     "post_id": post["id"],
-                    "user_id": autor_id,
+                    "user_id": autor_id,  # pode ser "" quando o FB não revela
                     "message": c.get("message", ""),
                     "created_time": c.get("created_time"),
                 }
@@ -262,9 +266,15 @@ def processar_comentarios(page_id: str, page_token: str) -> list[Lead]:
     for c in _listar_comentarios_recentes(page_id, page_token=page_token, s=s):
         if _origem_ja_processada(historico, c["comment_id"]):
             continue
-        if _usuario_em_cooldown(historico, c["user_id"]):
+        # Cooldown por user_id só se o FB revelou o autor.
+        # Comentários anônimos (app em modo Desenvolvimento) são
+        # desduplicados por comment_id via _origem_ja_processada acima.
+        if c["user_id"] and _usuario_em_cooldown(historico, c["user_id"]):
             continue
-        nome = _buscar_nome(c["user_id"], page_token=page_token, s=s)
+        if c["user_id"]:
+            nome = _buscar_nome(c["user_id"], page_token=page_token, s=s)
+        else:
+            nome = FALLBACK_NOME
         texto = random.choice(COMMENT_REPLY_MENSAGENS).format(nome=nome)
         try:
             _enviar_private_reply_a_comentario(c["comment_id"], texto, page_token=page_token, s=s)
