@@ -665,5 +665,12 @@
     "tipo": "bom_dia",
     "id": "☀️ Bom dia! Levanta, estica, bebe uma água e vem comigo pra ",
     "quando": "2026-11-29T06:45:25.392199-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "moela-de-frango",
+    "quando": "2026-11-29T07:15:19.767924-04:00",
+    "posicao": 1
   }
 ]
