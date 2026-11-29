@@ -731,5 +731,12 @@
     "id": "tirinhas-de-carne",
     "quando": "2026-11-29T16:30:21.177523-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "selinho-de-marido-2",
+    "quando": "2026-11-29T18:15:20.102810-04:00",
+    "posicao": 7
   }
 ]
