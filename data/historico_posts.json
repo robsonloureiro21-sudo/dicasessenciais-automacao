@@ -724,5 +724,12 @@
     "id": "lombo-de-porco-assado",
     "quando": "2026-11-29T14:30:22.139748-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "tirinhas-de-carne",
+    "quando": "2026-11-29T16:30:21.177523-04:00",
+    "posicao": 6
   }
 ]
