@@ -12,17 +12,17 @@
     },
     "facebook_page": {
       "ativo": true,
-      "rampup_inicio": "2026-11-21",
-      "rampup_inicial": 3,
+      "rampup_inicio": "2026-11-29",
+      "rampup_inicial": 1,
       "rampup_passo_por_dia": 1,
-      "max_receitas_dia": 8,
+      "max_receitas_dia": 6,
       "hora_bom_dia": null,
-      "hora_inicio_receitas": "07:30",
-      "hora_fim_receitas": "22:00",
+      "hora_inicio_receitas": "09:00",
+      "hora_fim_receitas": "20:00",
       "modo_distribuicao": "concentrado",
-      "intervalo_minutos": 27,
+      "intervalo_minutos": 45,
       "editar_comentario_com_link": false,
-      "editar_comentario_motivo": "PAUSADO desde 2026-11-25 — Fanpage em soft quarantine FB (0 views nos posts recentes). Lead capture via DM Auto-Reply assume. Reativar quando as views normalizarem."
+      "editar_comentario_motivo": "Página nova 'Receitas da Laura'. Começa cauteloso: 1 post dia 1, sobe 1 por dia até 6 posts (dia 6). Edição de comentário com link pausada por segurança nas 2 primeiras semanas pra não triggerar filtros do FB em conta recém-criada."
     }
   },
   "comentario": "cada canal tem sua curva de ramp-up. telegram: comeca com 1 receita no dia 1 e sobe ate 12 no dia 12 (modo espalhado). facebook_page: comeca com 3 receitas no dia 1 e sobe ate 8 no dia 6, com intervalo concentrado de 27min entre cada post — vitrine pros grupos distribuidos em D+1 via iXbrowse/Plubee."
