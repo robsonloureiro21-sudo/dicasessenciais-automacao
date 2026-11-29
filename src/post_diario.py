@@ -25,6 +25,7 @@ from facebook_page_poster import montar_comentario_pair as montar_comentario_pai
 from mensagens_bom_dia import mensagem_do_dia
 from scheduler import (
     BOA_VISTA,
+    _carregar_config,
     _carregar_historico,
     _salvar_historico,
     decidir,
@@ -208,30 +209,35 @@ def processar_facebook_page(decisao, *, page_token: str, page_id: str) -> str | 
         _salvar_historico(hist)
 
     # Agenda o ciclo de 2 fases (anti-penalidade do Facebook):
-    #   Fase 1: publica comentário SEM link logo após o post (10-30 min)
-    #   Fase 2: EDITA o comentário adicionando o link 5-6h depois
-    # Mantém a distribuição determinística 60% blog / 40% landing nos 8
-    # posts do dia (via _gerar_link).
-    texto_sem_link, texto_com_link = montar_comentario_pair_fb(
-        receita,
-        posicao_no_dia=decisao.posicao_no_dia,
-        total_hoje=decisao.total_hoje,
-        data_iso=decisao.agora_local.date().isoformat(),
-    )
-    publicar_em, editar_em = agendar_comentario(
-        post_id=str(post_id),
-        page_id=page_id,
-        texto_sem_link=texto_sem_link,
-        texto_com_link=texto_com_link,
-        receita_slug=receita.slug,
-    )
-    print(f"  publicar sem link em: {publicar_em.strftime('%H:%M')}")
-    print(f"  editar com link em:   {editar_em.strftime('%H:%M')}")
+    #   Fase 1: publica comentário SEM link logo após o post (2-5 min)
+    #   Fase 2: EDITA o comentário adicionando o link 3h+ depois
+    #
+    # Pode ser desativado por canal via config.canais.facebook_page.agendar_primeiro_comentario = false
+    # Em páginas onde o FB detecta comentário via API como bot (shadow hiding
+    # mesmo sem link), desativar o agendamento força o operador humano a comentar.
+    canal_cfg = _carregar_config().get("canais", {}).get("facebook_page", {})
+    if canal_cfg.get("agendar_primeiro_comentario", True):
+        texto_sem_link, texto_com_link = montar_comentario_pair_fb(
+            receita,
+            posicao_no_dia=decisao.posicao_no_dia,
+            total_hoje=decisao.total_hoje,
+            data_iso=decisao.agora_local.date().isoformat(),
+        )
+        publicar_em, editar_em = agendar_comentario(
+            post_id=str(post_id),
+            page_id=page_id,
+            texto_sem_link=texto_sem_link,
+            texto_com_link=texto_com_link,
+            receita_slug=receita.slug,
+        )
+        print(f"  publicar sem link em: {publicar_em.strftime('%H:%M')}")
+        print(f"  editar com link em:   {editar_em.strftime('%H:%M')}")
+    else:
+        print(f"  primeiro comentário PAUSADO no config (agendar_primeiro_comentario=false)")
 
     if decisao.posicao_no_dia and decisao.total_hoje:
         return (f"bot: [facebook_page] receita {decisao.posicao_no_dia}/{decisao.total_hoje}"
-                f" — {receita.slug} (comentário {publicar_em.strftime('%H:%M')}, "
-                f"link {editar_em.strftime('%H:%M')})")
+                f" — {receita.slug}")
     return f"bot: [facebook_page] receita forçada — {receita.slug}"
 
 
