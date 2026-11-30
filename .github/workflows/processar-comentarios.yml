@@ -1,12 +1,13 @@
 name: Processar comentários FB (cron)
 
 on:
-  # Reativado em 30/11/2026: operando de volta na Inspire Sabor & Vida com token
-  # válido. Minutos fora de pico, a cada 15 min, cobrindo 06h-23h BV.
-  schedule:
-    - cron: "4,19,34,49 10-23 * * *"
-    - cron: "4,19,34,49 0-2 * * *"
+  # PAUSADO em 30/11/2026 (noite): ManyChat reativado — ele cuida dos
+  # comentários agora. Nosso processamento aqui não é mais necessário.
+  # Pra reativar: devolver os blocos `schedule`.
   workflow_dispatch: {}
+  # schedule:
+  #   - cron: "4,19,34,49 10-23 * * *"
+  #   - cron: "4,19,34,49 0-2 * * *"
 
 permissions:
   contents: write

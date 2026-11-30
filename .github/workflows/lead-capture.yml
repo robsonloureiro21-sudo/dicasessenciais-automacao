@@ -1,13 +1,14 @@
 name: Lead Capture (Messenger)
 
 on:
-  # Reativado em 30/11/2026: recuperamos Page Token da Inspire Sabor & Vida
-  # (app Dicas Essenciais Bot — Live com App Review aprovado). A cada 15 min,
-  # fora de pico. Cobre 06h-23h BV.
-  schedule:
-    - cron: "11,26,41,56 10-23 * * *"
-    - cron: "11,26,41,56 0-2 * * *"
+  # PAUSADO em 30/11/2026 (noite): Robson reativou ManyChat na Inspire Sabor
+  # & Vida. ManyChat tem App Review aprovado e já cobre Comment → DM Privada
+  # e DM Auto-Reply. Manter nosso Pipeline B rodando em paralelo geraria
+  # resposta dupla pro usuário. Pra reativar: devolver os blocos `schedule`.
   workflow_dispatch: {}
+  # schedule:
+  #   - cron: "11,26,41,56 10-23 * * *"
+  #   - cron: "11,26,41,56 0-2 * * *"
 
 permissions:
   contents: write
