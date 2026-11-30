@@ -801,5 +801,12 @@
     "id": "mousse-de-maracuja-low-carb",
     "quando": "2026-11-30T13:45:30.906238-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "escondidinho-de-carne-moida",
+    "quando": "2026-11-30T15:30:28.384301-04:00",
+    "posicao": 6
   }
 ]
