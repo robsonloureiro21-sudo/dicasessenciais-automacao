@@ -264,62 +264,26 @@ def _listar_comentarios_recentes(page_id: str, *, page_token: str, s: requests.S
 
 
 def processar_comentarios(page_id: str, page_token: str) -> list[Lead]:
-    """Pipeline A: comentários novos → reply PÚBLICO direcionando pra DM.
+    """Pipeline A: SÓ observa comentários — nenhuma ação automática.
 
-    Estratégia (desde 30/11/2026): o Facebook endureceu Private Reply API
-    (retorna erro 100/33 mesmo com app Live e todas as permissões). Em vez
-    de mandar DM direto, o bot responde publicamente no comentário pedindo
-    pra pessoa mandar OI no privado. Aí o Pipeline B (DM Auto-Reply) pega
-    a DM voluntária e responde com Button Template.
+    Histórico:
+    - Até 30/11/2026 cedo: tentava Private Reply (API bloqueou com 100/33)
+    - 30/11 tarde: tentou comment público direcionando pra DM (FB escondeu
+      os comentários automáticos — reduziu alcance e não converteu)
+    - 30/11 noite em diante: SEM ação automática. Deixa o post correr
+      orgânico e o Pipeline B (DM Auto-Reply) captura quem for pro Messenger
+      por conta própria.
 
-    Vantagem: converte mais (quem foi pro Messenger é mais quente que
-    quem só recebeu DM passiva) e dá social proof pra thread do comentário.
+    A função continua rodando pra registrar no log quais comentários novos
+    apareceram (visibilidade/debug), mas NÃO grava histórico nem dispara
+    chamada à API. Retorna sempre lista vazia.
     """
     s = _sessao()
-    historico = _carregar_historico()
-    leads: list[Lead] = []
+    novos = 0
     for c in _listar_comentarios_recentes(page_id, page_token=page_token, s=s):
-        if _origem_ja_processada(historico, c["comment_id"]):
-            continue
-        # Cooldown por user_id só se o FB revelou o autor. Quando `from`
-        # vem vazio (novo padrão do FB), desduplica por comment_id via
-        # _origem_ja_processada acima.
-        if c["user_id"] and _usuario_em_cooldown(historico, c["user_id"]):
-            continue
-        if c["user_id"]:
-            nome = _buscar_nome(c["user_id"], page_token=page_token, s=s)
-        else:
-            nome = FALLBACK_NOME
-
-        # Ação principal: comentar publicamente direcionando pra DM.
-        texto = random.choice(COMMENT_PUBLIC_DIRECIONAMENTO_DM).format(nome=nome)
-        try:
-            _responder_publicamente_no_comentario(
-                c["comment_id"], texto, page_token=page_token, s=s,
-            )
-        except Exception as exc:  # noqa: BLE001
-            print(f"  erro em comment {c['comment_id']}: {exc}")
-            continue
-
-        # Pós: curtir o comentário. Falha aqui NÃO desfaz o lead.
-        try:
-            _curtir_comentario(c["comment_id"], page_token=page_token, s=s)
-        except Exception as exc:  # noqa: BLE001
-            print(f"  aviso: like em comentario falhou em {c['comment_id']}: {exc}")
-
-        lead = Lead(
-            tipo="comment",
-            user_id=c["user_id"],
-            nome=nome,
-            origem_id=c["comment_id"],
-            mensagem_enviada=texto,
-            quando=datetime.now(timezone.utc).isoformat(),
-        )
-        historico.append(asdict(lead))
-        leads.append(lead)
-    if leads:
-        _salvar_historico(historico)
-    return leads
+        novos += 1
+    print(f"  (pipeline A sem ação — {novos} comentários observados)")
+    return []
 
 
 # =============================================================================
