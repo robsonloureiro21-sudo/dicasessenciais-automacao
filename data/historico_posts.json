@@ -794,5 +794,12 @@
     "id": "costela-suina",
     "quando": "2026-11-30T12:15:18.706804-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "mousse-de-maracuja-low-carb",
+    "quando": "2026-11-30T13:45:30.906238-04:00",
+    "posicao": 5
   }
 ]
