@@ -773,5 +773,12 @@
     "id": "brigadeiro-de-maracuja",
     "quando": "2026-11-30T07:15:21.328661-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-kefir",
+    "quando": "2026-11-30T09:00:24.269174-04:00",
+    "posicao": 2
   }
 ]
