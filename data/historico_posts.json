@@ -738,5 +738,12 @@
     "id": "selinho-de-marido-2",
     "quando": "2026-11-29T18:15:20.102810-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-cha-de-canela",
+    "quando": "2026-11-29T20:00:20.537839-04:00",
+    "posicao": 8
   }
 ]
