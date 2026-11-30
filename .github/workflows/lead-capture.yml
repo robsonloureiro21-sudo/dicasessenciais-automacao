@@ -1,11 +1,13 @@
 name: Lead Capture (Messenger)
 
 on:
-  schedule:
-    # A cada 15 min, minutos fora de pico. Cobre 06h-23h BV.
-    - cron: "11,26,41,56 10-23 * * *"
-    - cron: "11,26,41,56 0-2 * * *"
+  # PAUSADO em 30/11/2026: operação voltou pra Inspire Sabor & Vida (Fanpage antiga)
+  # em modo manual. A Receitas da Laura ficou sem uso ativo, então lead capture
+  # dela foi desligado. Pra reativar: devolver os blocos `schedule` abaixo.
   workflow_dispatch: {}
+  # schedule:
+  #   - cron: "11,26,41,56 10-23 * * *"
+  #   - cron: "11,26,41,56 0-2 * * *"
 
 permissions:
   contents: write

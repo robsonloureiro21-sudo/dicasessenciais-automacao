@@ -1,11 +1,13 @@
 name: Processar comentários FB (cron)
 
 on:
-  schedule:
-    # Minutos fora de pico, a cada 15 min, cobrindo 06h-23h BV.
-    - cron: "4,19,34,49 10-23 * * *"
-    - cron: "4,19,34,49 0-2 * * *"
+  # PAUSADO em 30/11/2026: operação voltou pra Inspire Sabor & Vida (Fanpage antiga)
+  # em modo manual. Comentários automáticos agendados não existem mais — tudo é feito
+  # manualmente pelo Robson. Pra reativar: devolver os blocos `schedule` abaixo.
   workflow_dispatch: {}
+  # schedule:
+  #   - cron: "4,19,34,49 10-23 * * *"
+  #   - cron: "4,19,34,49 0-2 * * *"
 
 permissions:
   contents: write

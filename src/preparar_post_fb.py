@@ -112,7 +112,7 @@ def _montar_instrucoes(
         f"🖼️ Imagem: `{imagem_nome}`\n\n"
         f"━━━━━━━━━━━━━━━\n"
         f"1️⃣ *Baixa a foto acima* (clique longo → Salvar)\n\n"
-        f"2️⃣ *Publica na Fanpage* (Receitas da Laura) com essa legenda:\n"
+        f"2️⃣ *Publica na Fanpage* (Inspire Sabor & Vida) com essa legenda:\n"
         f"```\n{caption_fb}\n```\n\n"
         f"3️⃣ *Curte o próprio post* (👍)\n\n"
         f"4️⃣ *Comenta no post* (sem link ainda):\n"
