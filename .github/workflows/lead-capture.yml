@@ -1,13 +1,13 @@
 name: Lead Capture (Messenger)
 
 on:
-  # PAUSADO em 30/11/2026: operação voltou pra Inspire Sabor & Vida (Fanpage antiga)
-  # em modo manual. A Receitas da Laura ficou sem uso ativo, então lead capture
-  # dela foi desligado. Pra reativar: devolver os blocos `schedule` abaixo.
+  # Reativado em 30/11/2026: recuperamos Page Token da Inspire Sabor & Vida
+  # (app Dicas Essenciais Bot — Live com App Review aprovado). A cada 15 min,
+  # fora de pico. Cobre 06h-23h BV.
+  schedule:
+    - cron: "11,26,41,56 10-23 * * *"
+    - cron: "11,26,41,56 0-2 * * *"
   workflow_dispatch: {}
-  # schedule:
-  #   - cron: "11,26,41,56 10-23 * * *"
-  #   - cron: "11,26,41,56 0-2 * * *"
 
 permissions:
   contents: write
