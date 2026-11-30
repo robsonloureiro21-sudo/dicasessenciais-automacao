@@ -745,5 +745,12 @@
     "id": "bolo-cha-de-canela",
     "quando": "2026-11-29T20:00:20.537839-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-milho-cremoso",
+    "quando": "2026-11-29T21:45:15.904016-04:00",
+    "posicao": 9
   }
 ]
