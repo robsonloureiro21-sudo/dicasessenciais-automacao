@@ -752,5 +752,13 @@
     "id": "bolo-de-milho-cremoso",
     "quando": "2026-11-29T21:45:15.904016-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "leite-de-passaro",
+    "quando": "2026-11-29T21:55:55.137487-04:00",
+    "imagem": "leite passaro.png",
+    "modo": "assistente"
   }
 ]
