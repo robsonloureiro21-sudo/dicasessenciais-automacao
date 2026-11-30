@@ -766,5 +766,12 @@
     "tipo": "bom_dia",
     "id": "☀️ Bom dia, meus queridos! Que esse dia seja cheio de coisa ",
     "quando": "2026-11-30T06:45:17.179952-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "brigadeiro-de-maracuja",
+    "quando": "2026-11-30T07:15:21.328661-04:00",
+    "posicao": 1
   }
 ]
