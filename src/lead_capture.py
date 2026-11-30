@@ -35,13 +35,18 @@ from urllib3.util.retry import Retry
 
 from lead_pools import (
     BOTAO_TEXTOS,
-    COMMENT_PUBLIC_REPLIES,
-    COMMENT_REPLY_MENSAGENS,
+    COMMENT_PUBLIC_DIRECIONAMENTO_DM,
+    COMMENT_PUBLIC_REPLIES,  # legado, não usado desde 30/11/2026
+    COMMENT_REPLY_MENSAGENS,  # legado, não usado desde 30/11/2026
     DM_REPLY_MENSAGENS,
     FALLBACK_NOME,
     KEYWORDS_DM,
     URL_LANDING,
 )
+
+# Pools acima marcados como legado continuam importados pra não quebrar
+# ferramentas externas que leiam esse módulo — removem num cleanup futuro.
+_ = (COMMENT_PUBLIC_REPLIES, COMMENT_REPLY_MENSAGENS)
 
 FB_API = "https://graph.facebook.com/v21.0/{path}"
 HTTP_TIMEOUT = 30
@@ -259,38 +264,44 @@ def _listar_comentarios_recentes(page_id: str, *, page_token: str, s: requests.S
 
 
 def processar_comentarios(page_id: str, page_token: str) -> list[Lead]:
-    """Pipeline A: comentários novos → Private Reply."""
+    """Pipeline A: comentários novos → reply PÚBLICO direcionando pra DM.
+
+    Estratégia (desde 30/11/2026): o Facebook endureceu Private Reply API
+    (retorna erro 100/33 mesmo com app Live e todas as permissões). Em vez
+    de mandar DM direto, o bot responde publicamente no comentário pedindo
+    pra pessoa mandar OI no privado. Aí o Pipeline B (DM Auto-Reply) pega
+    a DM voluntária e responde com Button Template.
+
+    Vantagem: converte mais (quem foi pro Messenger é mais quente que
+    quem só recebeu DM passiva) e dá social proof pra thread do comentário.
+    """
     s = _sessao()
     historico = _carregar_historico()
     leads: list[Lead] = []
     for c in _listar_comentarios_recentes(page_id, page_token=page_token, s=s):
         if _origem_ja_processada(historico, c["comment_id"]):
             continue
-        # Cooldown por user_id só se o FB revelou o autor.
-        # Comentários anônimos (app em modo Desenvolvimento) são
-        # desduplicados por comment_id via _origem_ja_processada acima.
+        # Cooldown por user_id só se o FB revelou o autor. Quando `from`
+        # vem vazio (novo padrão do FB), desduplica por comment_id via
+        # _origem_ja_processada acima.
         if c["user_id"] and _usuario_em_cooldown(historico, c["user_id"]):
             continue
         if c["user_id"]:
             nome = _buscar_nome(c["user_id"], page_token=page_token, s=s)
         else:
             nome = FALLBACK_NOME
-        texto = random.choice(COMMENT_REPLY_MENSAGENS).format(nome=nome)
+
+        # Ação principal: comentar publicamente direcionando pra DM.
+        texto = random.choice(COMMENT_PUBLIC_DIRECIONAMENTO_DM).format(nome=nome)
         try:
-            _enviar_private_reply_a_comentario(c["comment_id"], texto, page_token=page_token, s=s)
+            _responder_publicamente_no_comentario(
+                c["comment_id"], texto, page_token=page_token, s=s,
+            )
         except Exception as exc:  # noqa: BLE001
             print(f"  erro em comment {c['comment_id']}: {exc}")
             continue
 
-        # Pós-DM: ação pública no comentário (igual ManyChat antigo).
-        # Falha aqui NÃO desfaz o lead — DM já foi, o importante aconteceu.
-        reply_publico = random.choice(COMMENT_PUBLIC_REPLIES).format(nome=nome)
-        try:
-            _responder_publicamente_no_comentario(
-                c["comment_id"], reply_publico, page_token=page_token, s=s,
-            )
-        except Exception as exc:  # noqa: BLE001
-            print(f"  aviso: reply publico falhou em {c['comment_id']}: {exc}")
+        # Pós: curtir o comentário. Falha aqui NÃO desfaz o lead.
         try:
             _curtir_comentario(c["comment_id"], page_token=page_token, s=s)
         except Exception as exc:  # noqa: BLE001

@@ -88,10 +88,31 @@ BOTAO_TEXTOS: tuple[str, ...] = (
 # o destino final sem mexer no código.
 URL_LANDING = "https://dicasessenciais.net/dicas-receitasvip/"
 
-# Respostas PÚBLICAS no comentário avisando que a DM foi enviada.
-# Serve 3 propósitos: (1) a pessoa checar a DM, (2) social proof pra quem
-# lê a thread, (3) sinal de engajamento pro algoritmo do Facebook.
-# Baseado nas 20 variações reais do ManyChat antigo do Robson.
+# Respostas PÚBLICAS no comentário DIRECIONANDO a pessoa pra mandar DM.
+# Usado desde 30/11/2026, após o Facebook restringir Private Reply API —
+# em vez do bot mandar DM direto, a pessoa é convidada a mandar DM voluntária
+# e o Pipeline B (DM Auto-Reply) responde com Button Template.
+COMMENT_PUBLIC_DIRECIONAMENTO_DM: tuple[str, ...] = (
+    "Oi {nome}! 💕 Me manda um OI no privado que eu te envio a receita completa 👇",
+    "Oiê {nome}! 🥰 Vai no privado e me manda uma mensagem — já te envio a receita!",
+    "Olá {nome}! Me chama no privado com um OI que te mando a receita agora mesmo 😍",
+    "Oi {nome}! 😘 Entra no privado e manda qualquer coisa que te envio a receita rapidinho!",
+    "Oiê {nome}! Me chama no direct com um OI que eu respondo com a receita 💌",
+    "{nome}, me manda um OI no privado que eu te envio a receita completinha! 🤗",
+    "Oi {nome}! 💖 Dá uma passada no privado e manda OI — te mando a receita direto!",
+    "Oiê {nome}! Me manda uma mensagem no privado que eu te envio a receita 🥳",
+    "Olá, {nome}! Manda OI no privado que eu já te mando a receita completa 💛",
+    "Oi {nome}! 😊 Vem no privado e me manda qualquer mensagem — respondo com a receita!",
+    "Oi {nome}! Chama a gente no privado com um OI que te mandamos a receita na hora 🌟",
+    "Olá {nome}! 💐 Me escreve no privado e eu te envio a receita rapidinho!",
+    "Oiê {nome}! Manda OI pra gente no privado que te enviamos a receita 💕",
+    "Oi {nome}! 🥰 Me chama no inbox que te mando a receita agora!",
+    "Olá, {nome}! Entra no privado e manda uma mensagem — te enviamos a receita 💌",
+)
+
+# (Legado) Respostas PÚBLICAS no comentário avisando que a DM foi enviada.
+# Era usado quando Private Reply funcionava: bot mandava DM primeiro e
+# depois respondia publicamente avisando. Mantido pra referência histórica.
 COMMENT_PUBLIC_REPLIES: tuple[str, ...] = (
     "Obrigada, {nome}! Acabei de te chamar no privado. 🤗",
     "Obrigada, {nome}! Mandei mensagem no seu privado. 💖",
