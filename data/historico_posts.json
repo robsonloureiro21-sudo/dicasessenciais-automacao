@@ -815,5 +815,12 @@
     "id": "massa-podre",
     "quando": "2026-11-30T17:00:38.429339-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-puba",
+    "quando": "2026-11-30T18:45:34.512341-04:00",
+    "posicao": 8
   }
 ]
