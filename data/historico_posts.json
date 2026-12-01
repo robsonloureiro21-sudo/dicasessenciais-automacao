@@ -858,5 +858,12 @@
     "id": "pepino-agridoce",
     "quando": "2026-12-01T07:15:21.989660-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "canja-de-galinha",
+    "quando": "2026-12-01T08:45:36.430457-04:00",
+    "posicao": 2
   }
 ]
