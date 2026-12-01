@@ -886,5 +886,12 @@
     "id": "bolo-de-arroz",
     "quando": "2026-12-01T13:15:29.767265-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "cocada-cremosa",
+    "quando": "2026-12-01T14:30:35.313963-04:00",
+    "posicao": 6
   }
 ]
