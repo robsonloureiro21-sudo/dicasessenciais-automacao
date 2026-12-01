@@ -879,5 +879,12 @@
     "id": "tilapia-com-batatas",
     "quando": "2026-12-01T11:45:34.388524-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-arroz",
+    "quando": "2026-12-01T13:15:29.767265-04:00",
+    "posicao": 5
   }
 ]
