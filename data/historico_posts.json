@@ -907,5 +907,12 @@
     "id": "cha-de-folhas",
     "quando": "2026-12-01T17:30:35.736356-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "enroladinho-de-salsicha",
+    "quando": "2026-12-01T19:00:33.856692-04:00",
+    "posicao": 9
   }
 ]
