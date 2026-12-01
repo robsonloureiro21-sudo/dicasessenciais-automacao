@@ -48,14 +48,24 @@ VERBOS_ACAO: tuple[str, ...] = (
     "Fala",
 )
 
+# Termos que o bot pede pros seguidores comentarem.
+# IMPORTANTE: precisa casar EXATAMENTE com as palavras-chave do Comment
+# Auto-Reply configurado no Meta Business Suite da Inspire Sabor & Vida.
+# Quando o seguidor comenta uma dessas palavras, a automação nativa do
+# Meta dispara DM privada automática → Meta Business Agent assume
+# conversa → entrega blog + Telegram seguindo a estratégia 60/40.
+# Última sincronia: 01/12/2026
 TERMOS_INTERACAO: tuple[str, ...] = (
-    "EU",
-    "OI",
-    "SIM",
-    "QUERO",
     "ACEITO",
-    "ADORO",
-    "AMO",
+    "QUERO",
+    "RECEITA",
+    "SIM",
+    "OI",
+    "EU",
+    "AMEI",
+    "DELICIA",
+    "OK",
+    "UP",
 )
 
 VERBOS_RESULTADO: tuple[str, ...] = (
