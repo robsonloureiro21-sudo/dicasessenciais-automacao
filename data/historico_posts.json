@@ -893,5 +893,12 @@
     "id": "cocada-cremosa",
     "quando": "2026-12-01T14:30:35.313963-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "escondidinho-de-mandioca",
+    "quando": "2026-12-01T16:00:31.630066-04:00",
+    "posicao": 7
   }
 ]
