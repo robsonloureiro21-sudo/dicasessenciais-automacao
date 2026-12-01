@@ -865,5 +865,12 @@
     "id": "canja-de-galinha",
     "quando": "2026-12-01T08:45:36.430457-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "escondidinhos-de-camarao",
+    "quando": "2026-12-01T10:15:22.573933-04:00",
+    "posicao": 3
   }
 ]
