@@ -930,5 +930,12 @@
     "id": "pave-natalino-cremoso",
     "quando": "2026-12-01T20:30:32.692400-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "almondegas-de-frango",
+    "quando": "2026-12-01T21:45:26.490216-04:00",
+    "posicao": 11
   }
 ]
