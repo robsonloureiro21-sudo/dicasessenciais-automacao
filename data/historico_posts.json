@@ -1018,5 +1018,11 @@
     "id": "batata-gratinada",
     "quando": "2026-12-02T18:00:32.247390-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pave-de-baunilha",
+    "quando": "2026-12-02T18:44:40.953641-04:00"
   }
 ]
