@@ -914,5 +914,14 @@
     "id": "enroladinho-de-salsicha",
     "quando": "2026-12-01T19:00:33.856692-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "macarrao-com-linguicas",
+    "quando": "2026-12-01T20:22:14.172514-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
