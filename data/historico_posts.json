@@ -1030,5 +1030,12 @@
     "tipo": "receita",
     "id": "pave-de-coco-com-brigadeiro",
     "quando": "2026-12-02T18:50:39.089891-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "shake-de-manga",
+    "quando": "2026-12-02T19:15:30.801364-04:00",
+    "posicao": 10
   }
 ]
