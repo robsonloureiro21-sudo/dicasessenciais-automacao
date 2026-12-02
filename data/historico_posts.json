@@ -957,5 +957,12 @@
     "id": "cuca-royal",
     "quando": "2026-12-02T08:45:31.966509-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "biscoitinhos-de-leite-condensado",
+    "quando": "2026-12-02T10:00:31.811017-04:00",
+    "posicao": 3
   }
 ]
