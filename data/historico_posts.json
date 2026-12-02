@@ -978,5 +978,12 @@
     "id": "caldinho-de-charque",
     "quando": "2026-12-02T12:45:27.544044-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pudim-de-padaria",
+    "quando": "2026-12-02T14:00:31.520632-04:00",
+    "posicao": 6
   }
 ]
