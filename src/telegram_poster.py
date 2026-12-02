@@ -69,34 +69,32 @@ def montar_caption(r: Receita) -> str:
 
 
 def montar_mensagem_link(r: Receita) -> str:
-    """Monta o texto da mensagem com URL no final pra gerar o link preview.
+    """Monta o corpo da mensagem (SEM título nem URL — que vão no preview card).
 
-    Estrutura:
-      🍰 *Título*
+    Estrutura final no Telegram:
+      [CARD DE LINK PREVIEW]
+        └─ "Dicas Essenciais"  (site name do og)
+        └─ Título do post      (og:title, puxado automaticamente)
+        └─ og:description      (puxado automaticamente)
+        └─ Imagem grande       (og:image)
 
-      Descrição curta (opcional)
-
-      <URL>
+      Descrição curta (nosso texto, complementa o do og:description)
 
       #hashtags
 
-    O Telegram exibe o card de preview da URL acima (show_above_text=true),
-    com imagem grande (prefer_large_media=true). O botão inline fica abaixo
-    da mensagem como atalho visual.
+      [BOTÃO "VER RECEITA COMPLETA →"]
 
-    Limite informal: ~1500 chars pra não ficar denso demais no card. Como
-    o conteúdo do post vai estar no blog, não precisa ser detalhista aqui.
+    A URL é passada separadamente via link_preview_options.url em
+    postar_receita, então NÃO precisa aparecer no texto. Título também é
+    exibido pelo card, então evitamos duplicar.
     """
-    partes = [f"🍰 *{_escape(r.titulo)}*"]
+    partes: list[str] = []
     if r.descricao:
         desc = r.descricao.strip()
         if desc:
             desc = desc[0].upper() + desc[1:]
-        partes.append("")
         partes.append(_escape(desc))
-    partes.append("")
-    partes.append(r.url)
-    partes.append("")
+        partes.append("")
     partes.append("#LauraSchmidt #Receitas #DicasEssenciais")
     texto = "\n".join(partes)
     # Telegram sendMessage aceita até 4096 chars. Deixa folga.
