@@ -964,5 +964,12 @@
     "id": "biscoitinhos-de-leite-condensado",
     "quando": "2026-12-02T10:00:31.811017-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "creme-gelado-de-coco",
+    "quando": "2026-12-02T11:15:30.188498-04:00",
+    "posicao": 4
   }
 ]
