@@ -1005,5 +1005,11 @@
     "tipo": "receita",
     "id": "flan-de-baunilha",
     "quando": "2026-12-02T17:27:57.996832-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "torta-basca",
+    "quando": "2026-12-02T17:41:54.555819-04:00"
   }
 ]
