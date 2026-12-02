@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import random
 import sys
 import time
 
@@ -68,33 +69,97 @@ def montar_caption(r: Receita) -> str:
     return caption
 
 
+# Palavras do slug que são "ligação" (de, da, com, etc) e não servem
+# pra identificar a categoria da receita. Mesmo conjunto usado pelo
+# facebook_page_poster — mantém sincronia com o pool de CTAs.
+_PALAVRAS_CONEXAO = frozenset({
+    "de", "da", "do", "das", "dos",
+    "com", "sem", "na", "no", "nas", "nos",
+    "ao", "a", "o", "e",
+    "para", "pra",
+    "em", "ou",
+})
+
+
+def _categoria_da_receita(slug: str) -> str:
+    """Extrai a primeira palavra significativa do slug como categoria.
+
+    Ex: "bolo-de-cenoura" → "bolo"
+        "pudim-de-leite-condensado" → "pudim"
+        "lasanha-de-berinjela" → "lasanha"
+    """
+    partes = (slug or "").replace("_", "-").split("-")
+    for p in partes:
+        if p and p.lower() not in _PALAVRAS_CONEXAO:
+            return p.lower()
+    return (slug or "receitas").split("-", 1)[0]
+
+
+# Variações do CTA "clique na imagem" — rotaciona pra não ficar repetitivo
+# nos 12 posts/dia. Público feminino, tom carinhoso com emojis.
+_CTA_IMAGEM = (
+    "💕 Clique na imagem acima pra ver a receita completa 👆",
+    "👆 Toque na imagem acima pra abrir a receita completinha ✨",
+    "💖 Cliquinha na imagem aí em cima pra ver a receita completa 🥰",
+    "✨ Toca na imagem acima e abre a receita completinha 💕",
+    "🥰 Clica na imagem aí em cima pra ver tudo direitinho 👆",
+    "💝 Aperta na imagem aí em cima e vê a receita completinha ✨",
+)
+
+# Variações do BÔNUS — chamada pra pesquisa por categoria no blog.
+# O `{cat}` vira a categoria (bolo, pudim, etc) e `{url}` é o link.
+_BONUS_MSG = (
+    "✨ *BÔNUS*: [Veja mais receitas de {cat} que estão bombando no blog]({url}) 👇",
+    "🌸 *DICA EXTRA*: [Olha quantas receitas de {cat} pra você escolher]({url}) 💕",
+    "🍰 *BÔNUS*: [Mais receitas de {cat} pra você se apaixonar]({url}) 😍",
+    "💖 *EXTRA*: [Vem ver essas receitas de {cat} pra se inspirar]({url}) 🌸",
+    "✨ *VEJA TAMBÉM*: [Receitas de {cat} que estão fazendo sucesso aqui]({url}) 💕",
+    "🥰 *BÔNUS*: [Receitas de {cat} pra você babar]({url}) 😋",
+)
+
+
 def montar_mensagem_link(r: Receita) -> str:
-    """Monta o corpo da mensagem (SEM título nem URL — que vão no preview card).
+    """Monta o corpo da mensagem (SEM título nem URL do post — que vão no card).
 
     Estrutura final no Telegram:
-      [CARD DE LINK PREVIEW]
-        └─ "Dicas Essenciais"  (site name do og)
-        └─ Título do post      (og:title, puxado automaticamente)
-        └─ og:description      (puxado automaticamente)
-        └─ Imagem grande       (og:image)
+      [CARD DE LINK PREVIEW com og:image, og:title, og:description]
 
       Descrição curta (nosso texto, complementa o do og:description)
+
+      💕 Clique na imagem acima pra ver a receita completa 👆
+
+      ✨ BÔNUS: [link pra pesquisa da categoria]
 
       #hashtags
 
       [BOTÃO "VER RECEITA COMPLETA →"]
 
-    A URL é passada separadamente via link_preview_options.url em
-    postar_receita, então NÃO precisa aparecer no texto. Título também é
-    exibido pelo card, então evitamos duplicar.
+    A URL do post é passada separadamente via link_preview_options.url em
+    postar_receita; já o link do BÔNUS é um markdown link (clicável mas sem
+    gerar outro preview) pra manter o visual limpo.
     """
+    rng = random.Random()
     partes: list[str] = []
+
     if r.descricao:
         desc = r.descricao.strip()
         if desc:
             desc = desc[0].upper() + desc[1:]
         partes.append(_escape(desc))
         partes.append("")
+
+    # CTA — clique na imagem pra receita completa (sorteia variação)
+    partes.append(rng.choice(_CTA_IMAGEM))
+    partes.append("")
+
+    # BÔNUS — link pra pesquisa da categoria da receita
+    categoria = _categoria_da_receita(r.slug)
+    url_pesquisa = f"https://dicasessenciais.net/?s={categoria}"
+    partes.append(
+        rng.choice(_BONUS_MSG).format(cat=categoria, url=url_pesquisa)
+    )
+    partes.append("")
+
     partes.append("#LauraSchmidt #Receitas #DicasEssenciais")
     texto = "\n".join(partes)
     # Telegram sendMessage aceita até 4096 chars. Deixa folga.
