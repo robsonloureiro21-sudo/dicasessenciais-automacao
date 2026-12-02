@@ -68,6 +68,52 @@ def montar_caption(r: Receita) -> str:
     return caption
 
 
+def montar_mensagem_link(r: Receita) -> str:
+    """Monta o texto da mensagem com URL no final pra gerar o link preview.
+
+    Estrutura:
+      🍰 *Título*
+
+      Descrição curta (opcional)
+
+      <URL>
+
+      #hashtags
+
+    O Telegram exibe o card de preview da URL acima (show_above_text=true),
+    com imagem grande (prefer_large_media=true). O botão inline fica abaixo
+    da mensagem como atalho visual.
+
+    Limite informal: ~1500 chars pra não ficar denso demais no card. Como
+    o conteúdo do post vai estar no blog, não precisa ser detalhista aqui.
+    """
+    partes = [f"🍰 *{_escape(r.titulo)}*"]
+    if r.descricao:
+        desc = r.descricao.strip()
+        if desc:
+            desc = desc[0].upper() + desc[1:]
+        partes.append("")
+        partes.append(_escape(desc))
+    partes.append("")
+    partes.append(r.url)
+    partes.append("")
+    partes.append("#LauraSchmidt #Receitas #DicasEssenciais")
+    texto = "\n".join(partes)
+    # Telegram sendMessage aceita até 4096 chars. Deixa folga.
+    if len(texto) > 3800:
+        descricao_recortada = (
+            r.descricao[: max(0, 3800 - len(texto) + len(r.descricao) - 10)]
+            .rsplit(" ", 1)[0]
+            + "…"
+        )
+        r_cortada = Receita(
+            url=r.url, titulo=r.titulo,
+            descricao=descricao_recortada, imagem=r.imagem,
+        )
+        return montar_mensagem_link(r_cortada)
+    return texto
+
+
 def _reply_markup_receita(url_receita: str) -> str:
     """Botão inline 'VER RECEITA COMPLETA' que leva ao post do blog."""
     markup = {
@@ -84,19 +130,37 @@ def _escape(texto: str) -> str:
 
 
 def postar_receita(r: Receita, *, bot_token: str, channel_id: str, sessao: requests.Session | None = None) -> dict:
-    """Posta a receita no canal como foto + caption. Retorna o JSON do Telegram."""
-    if not r.imagem:
-        raise ValueError(f"Receita sem imagem (og:image): {r.url}")
+    """Posta a receita no canal no formato link preview (visa AdSense).
 
+    Fluxo (desde 02/12/2026 — pré-sendPhoto):
+    1. Envia sendMessage com texto curto + URL no fim do bloco visual.
+    2. Telegram gera automaticamente um link preview card (img + título +
+       descrição) a partir das meta tags OG do post no blog.
+    3. Clicar no card leva DIRETO pro blog → pageview + AdSense.
+    4. Também mostra botão inline "VER RECEITA COMPLETA →" no final, dupla
+       oportunidade de redirecionamento.
+
+    link_preview_options.prefer_large_media garante preview de imagem grande
+    (Bot API 7.0+, Dezembro/2023) — se a OG do post tiver imagem de alta
+    resolução, o card fica tão visual quanto o antigo sendPhoto, mas com
+    a VANTAGEM do clique levar pro blog.
+
+    Retorna o JSON do Telegram.
+    """
     s = sessao or _sessao()
-    caption = montar_caption(r)
-    url = TG_API.format(token=bot_token, method="sendPhoto")
+    texto = montar_mensagem_link(r)
+    url = TG_API.format(token=bot_token, method="sendMessage")
+    link_preview = {
+        "url": r.url,
+        "prefer_large_media": True,
+        "show_above_text": True,
+    }
     payload = {
         "chat_id": channel_id,
-        "photo": r.imagem,
-        "caption": caption,
+        "text": texto,
         "parse_mode": "Markdown",
         "disable_notification": False,
+        "link_preview_options": json.dumps(link_preview, ensure_ascii=False),
         "reply_markup": _reply_markup_receita(r.url),
     }
     resp = s.post(url, data=payload, timeout=HTTP_TIMEOUT)
