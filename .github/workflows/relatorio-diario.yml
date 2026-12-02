@@ -7,7 +7,10 @@ name: Relatório diário (virais + analytics)
 
 on:
   schedule:
-    - cron: "0 10 * * *"
+    # 11:17 UTC = 07:17 BV. Minuto quebrado + hora fora do pico pra reduzir
+    # risco do GitHub Actions pular o schedule em horários "redondos" (10:00,
+    # 12:00) que disputam slot com milhões de workflows.
+    - cron: "17 11 * * *"
   workflow_dispatch: {}
 
 permissions:

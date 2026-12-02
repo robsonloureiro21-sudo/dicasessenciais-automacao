@@ -8,8 +8,10 @@ name: Preparar post Fanpage (modo assistente)
 
 on:
   schedule:
-    # 09:00 Boa Vista (UTC-4) = 13:00 UTC, segunda a domingo.
-    - cron: "0 13 * * *"
+    # 13:23 UTC = 09:23 BV. Minuto quebrado + hora fora do pico pra reduzir
+    # risco do GitHub Actions pular schedule em horários "redondos" (13:00)
+    # que disputam slot com milhões de workflows.
+    - cron: "23 13 * * *"
   workflow_dispatch:
     inputs:
       ignorar_recentes:
