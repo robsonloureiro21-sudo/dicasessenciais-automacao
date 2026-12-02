@@ -1024,5 +1024,11 @@
     "tipo": "receita",
     "id": "pave-de-baunilha",
     "quando": "2026-12-02T18:44:40.953641-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pave-de-coco-com-brigadeiro",
+    "quando": "2026-12-02T18:50:39.089891-04:00"
   }
 ]
