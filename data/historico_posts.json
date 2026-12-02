@@ -950,5 +950,12 @@
     "id": "pao-de-lo",
     "quando": "2026-12-02T07:15:27.033266-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "cuca-royal",
+    "quando": "2026-12-02T08:45:31.966509-04:00",
+    "posicao": 2
   }
 ]
