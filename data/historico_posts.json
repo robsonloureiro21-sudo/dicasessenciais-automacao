@@ -971,5 +971,12 @@
     "id": "creme-gelado-de-coco",
     "quando": "2026-12-02T11:15:30.188498-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "caldinho-de-charque",
+    "quando": "2026-12-02T12:45:27.544044-04:00",
+    "posicao": 5
   }
 ]
