@@ -992,5 +992,12 @@
     "id": "bolo-de-mandioca",
     "quando": "2026-12-02T15:15:31.761784-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "panqueca-de-mil",
+    "quando": "2026-12-02T16:30:30.381338-04:00",
+    "posicao": 8
   }
 ]
