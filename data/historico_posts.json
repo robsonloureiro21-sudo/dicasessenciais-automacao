@@ -937,5 +937,11 @@
     "id": "almondegas-de-frango",
     "quando": "2026-12-01T21:45:26.490216-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "bom_dia",
+    "id": "🌻 Bom dia, gente linda! Hoje é dia de cozinhar com carinho. ",
+    "quando": "2026-12-02T06:45:26.737925-04:00"
   }
 ]
