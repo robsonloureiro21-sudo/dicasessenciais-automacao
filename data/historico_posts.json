@@ -923,5 +923,12 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pave-natalino-cremoso",
+    "quando": "2026-12-01T20:30:32.692400-04:00",
+    "posicao": 10
   }
 ]
