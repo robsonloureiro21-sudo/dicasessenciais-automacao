@@ -1011,5 +1011,12 @@
     "tipo": "receita",
     "id": "torta-basca",
     "quando": "2026-12-02T17:41:54.555819-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "batata-gratinada",
+    "quando": "2026-12-02T18:00:32.247390-04:00",
+    "posicao": 9
   }
 ]
