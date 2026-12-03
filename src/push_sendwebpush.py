@@ -51,7 +51,10 @@ def listar_dominios(token: str, *, sessao: requests.Session | None = None) -> li
     s = sessao or _sessao()
     r = s.get(
         f"{SWP_API_BASE}/domain",
-        headers={"Authorization": f"Bearer {token}"},
+        headers={
+            "Accept": "application/json",
+            "Authorization": f"Bearer {token}",
+        },
         timeout=HTTP_TIMEOUT,
     )
     data = r.json()
@@ -101,6 +104,7 @@ def criar_push(
     r = s.post(
         f"{SWP_API_BASE}/create-push",
         headers={
+            "Accept": "application/json",
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
         },
