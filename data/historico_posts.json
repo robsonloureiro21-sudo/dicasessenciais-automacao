@@ -1063,5 +1063,13 @@
     "tipo": "receita",
     "id": "batata-crocante-na-airfryer",
     "quando": "2026-12-02T23:14:07.325470-04:00"
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "bolinho-de-leite",
+    "quando": "2026-12-03T00:04:12.730364-04:00",
+    "id_push": 8151,
+    "title": "Bolinho de Leite em Pó"
   }
 ]
