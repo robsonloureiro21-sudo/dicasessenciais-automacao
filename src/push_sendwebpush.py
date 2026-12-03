@@ -50,7 +50,8 @@ def listar_dominios(token: str, *, sessao: requests.Session | None = None) -> li
     """Lista todos os domínios cadastrados na conta.
 
     A API retorna ou (a) a lista direta ou (b) um envelope {"data": [...]}
-    dependendo da versão. Trata os dois casos.
+    dependendo da versão. Trata os dois casos. Nome do campo pode ser
+    "domain", "name", "url" ou "host" dependendo da versão da API.
     """
     s = sessao or _sessao()
     r = s.get(
@@ -64,14 +65,31 @@ def listar_dominios(token: str, *, sessao: requests.Session | None = None) -> li
     if r.status_code != 200:
         raise RuntimeError(f"Erro ao listar domínios: HTTP {r.status_code} — {r.text[:200]}")
     data = r.json()
+    # Debug: imprime estrutura real da resposta
+    print(f"  [debug] resposta /domain: {str(data)[:500]}")
     # Aceita tanto envelope {"data": [...]} quanto lista direta [...]
     if isinstance(data, dict):
-        items = data.get("data", [])
+        items = data.get("data", data.get("domains", []))
     else:
         items = data
     if not isinstance(items, list):
         raise RuntimeError(f"Resposta inesperada de /domain: {data!r}")
-    return [Dominio(id=d["id"], domain=d["domain"]) for d in items]
+    # Nome do campo "domínio" pode variar
+    out: list[Dominio] = []
+    for d in items:
+        dom_id = d.get("id") or d.get("domain_id")
+        dom_name = (
+            d.get("domain")
+            or d.get("name")
+            or d.get("url")
+            or d.get("host")
+            or d.get("domain_name")
+        )
+        if not dom_id or not dom_name:
+            print(f"  [aviso] item sem id/nome reconhecido: {d}")
+            continue
+        out.append(Dominio(id=dom_id, domain=dom_name))
+    return out
 
 
 def encontrar_dominio_id(token: str, dominio: str) -> int:
