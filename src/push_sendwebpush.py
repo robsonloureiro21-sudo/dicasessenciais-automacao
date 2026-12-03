@@ -65,8 +65,6 @@ def listar_dominios(token: str, *, sessao: requests.Session | None = None) -> li
     if r.status_code != 200:
         raise RuntimeError(f"Erro ao listar domínios: HTTP {r.status_code} — {r.text[:200]}")
     data = r.json()
-    # Debug: imprime estrutura real da resposta
-    print(f"  [debug] resposta /domain: {str(data)[:500]}")
     # Aceita tanto envelope {"data": [...]} quanto lista direta [...]
     if isinstance(data, dict):
         items = data.get("data", data.get("domains", []))
