@@ -1122,5 +1122,12 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "kibe-de-forno-recheado",
+    "quando": "2026-12-03T12:45:35.591089-04:00",
+    "posicao": 5
   }
 ]
