@@ -1136,5 +1136,12 @@
     "id": "farofa-de-banana-da-terra",
     "quando": "2026-12-03T14:00:32.771952-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "canjica-com-calabresa",
+    "quando": "2026-12-03T15:15:32.040390-04:00",
+    "posicao": 7
   }
 ]
