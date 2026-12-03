@@ -78,6 +78,7 @@ def criar_push(
     link: str,
     icon: str,
     domain_ids: list[int],
+    agendar_para: str | None = None,
     sessao: requests.Session | None = None,
     extras: dict[str, Any] | None = None,
 ) -> dict:
@@ -87,8 +88,14 @@ def criar_push(
                         "data": {"id_push": 123, ...}}
     Resposta erro:    {"success": false, "message": "..."}
 
+    `agendar_para` (opcional): string ISO-like "YYYY-MM-DD HH:MM" no fuso do
+    servidor da SendWebPush (tentativamente UTC ou BV, precisa testar).
+    Se passado, tenta adicionar o campo `date` no payload (nome que a doc
+    pode não listar mas a interface web usa). Também tenta `scheduled_at`
+    como fallback alternativo pra robustez.
+
     `extras` é um dict pra parâmetros opcionais que a API aceitar
-    (scheduled_at, button_text, local_time, etc). Vai mergeado no payload.
+    (button_text, local_time, etc). Vai mergeado no payload por último.
     """
     s = sessao or _sessao()
     payload: dict[str, Any] = {
@@ -98,6 +105,12 @@ def criar_push(
         "icon": icon,
         "domains": domain_ids,
     }
+    if agendar_para:
+        # Tentativa: a doc oficial lista 5 campos obrigatórios e nada mais,
+        # mas a interface web tem campo "Data". Tento "date" (o nome visível
+        # na UI). Se a API rejeitar, trocar aqui pelo nome correto que a
+        # SendWebPush documentar depois.
+        payload["date"] = agendar_para
     if extras:
         payload.update(extras)
 

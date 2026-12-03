@@ -15,7 +15,7 @@ import os
 import random
 import subprocess
 import sys
-from datetime import datetime, timedelta
+from datetime import datetime, time, timedelta
 
 import push_sendwebpush
 from scheduler import (
@@ -28,6 +28,12 @@ from sitemap_reader import _enrich, get_receitas
 
 DOMINIO_ALVO = "dicasessenciais.net"
 DIAS_SEM_REPETIR = 30
+
+# Horário alvo pra entrega do push (hora local de BV). Se já passou hoje,
+# agenda pra amanhã. Robson edita manualmente entre criação e esse
+# horário pra ativar "horário local de cada inscrito" (feature indisponível
+# na API, mas existe na interface web).
+HORA_ALVO_BV = time(8, 0)  # 08:00 BV
 
 
 def _slugs_push_recentes(dias: int = DIAS_SEM_REPETIR) -> set[str]:
@@ -118,6 +124,18 @@ def main() -> int:
     print(f"  push icon: {receita.imagem}")
     print(f"  push link: {receita.url}")
 
+    # Calcula horário de agendamento: hoje 08:00 BV se ainda não passou,
+    # senão amanhã 08:00 BV. Dá margem pro Robson editar manualmente e
+    # ativar "horário local" antes do envio.
+    agora = datetime.now(BOA_VISTA)
+    hoje_alvo = agora.replace(hour=HORA_ALVO_BV.hour, minute=HORA_ALVO_BV.minute, second=0, microsecond=0)
+    if agora >= hoje_alvo:
+        alvo = hoje_alvo + timedelta(days=1)
+    else:
+        alvo = hoje_alvo
+    agendar_str = alvo.strftime("%Y-%m-%d %H:%M")
+    print(f"  push agendado para: {agendar_str} BV")
+
     print("\n=== 3) Criar push via API ===")
     try:
         r = push_sendwebpush.criar_push(
@@ -127,6 +145,7 @@ def main() -> int:
             link=receita.url,
             icon=receita.imagem,
             domain_ids=[dom_id],
+            agendar_para=agendar_str,
         )
         id_push = (r.get("data") or {}).get("id_push")
         print(f"  ✅ {r.get('message')} — id_push={id_push}")

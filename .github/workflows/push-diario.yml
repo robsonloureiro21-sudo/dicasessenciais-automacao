@@ -1,16 +1,17 @@
 name: Push Notification diário (SendWebPush)
 
-# Envia 1 push automático por dia pro domínio dicasessenciais.net
-# via API da SendWebPush. Horário escolhido pra maximizar CTR da audiência
-# BR + PT: 12:23 UTC = 08:23 BV = 12:23 Portugal = horário do café da manhã
-# num mercado, café depois do almoço no outro.
+# Cria 1 campanha push por dia AGENDADA pras 08:00 BV (hora de BV).
+# Rodando às 09:37 UTC = 05:37 BV, Robson tem ~2h 23min pra abrir o painel
+# da SendWebPush, editar a campanha agendada e ativar "horário local de
+# cada inscrito" (feature indisponível na API). Se não editar, dispara
+# mesmo no horário fixo BV.
 #
-# Minuto quebrado (23) + hora fora do pico pra reduzir risco do GitHub
+# Minuto quebrado (37) + hora fora do pico pra reduzir risco do GitHub
 # pular o schedule em horários "redondos".
 
 on:
   schedule:
-    - cron: "23 12 * * *"
+    - cron: "37 9 * * *"
   workflow_dispatch: {}
 
 permissions:
