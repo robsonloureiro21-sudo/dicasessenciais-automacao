@@ -119,12 +119,10 @@ _BONUS_MSG = (
 
 
 def montar_mensagem_link(r: Receita) -> str:
-    """Monta o corpo da mensagem (SEM título nem URL do post — que vão no card).
+    """Monta o corpo da mensagem (só CTA + BÔNUS + hashtags).
 
     Estrutura final no Telegram:
       [CARD DE LINK PREVIEW com og:image, og:title, og:description]
-
-      Descrição curta (nosso texto, complementa o do og:description)
 
       💕 Clique na imagem acima pra ver a receita completa 👆
 
@@ -134,19 +132,16 @@ def montar_mensagem_link(r: Receita) -> str:
 
       [BOTÃO "VER RECEITA COMPLETA →"]
 
-    A URL do post é passada separadamente via link_preview_options.url em
-    postar_receita; já o link do BÔNUS é um markdown link (clicável mas sem
-    gerar outro preview) pra manter o visual limpo.
+    A URL do post é passada via link_preview_options.url em postar_receita,
+    então não precisa aparecer no texto. O título e a descrição do post
+    aparecem no próprio card de preview — a gente NÃO duplica aqui embaixo
+    (desde 03/12/2026, pedido do Robson, pra não poluir visual).
+
+    O link do BÔNUS é markdown [texto](URL), clicável mas sem gerar outro
+    preview (o preview continua sendo apenas o do post principal).
     """
     rng = random.Random()
     partes: list[str] = []
-
-    if r.descricao:
-        desc = r.descricao.strip()
-        if desc:
-            desc = desc[0].upper() + desc[1:]
-        partes.append(_escape(desc))
-        partes.append("")
 
     # CTA — clique na imagem pra receita completa (sorteia variação)
     partes.append(rng.choice(_CTA_IMAGEM))
@@ -161,20 +156,7 @@ def montar_mensagem_link(r: Receita) -> str:
     partes.append("")
 
     partes.append("#LauraSchmidt #Receitas #DicasEssenciais")
-    texto = "\n".join(partes)
-    # Telegram sendMessage aceita até 4096 chars. Deixa folga.
-    if len(texto) > 3800:
-        descricao_recortada = (
-            r.descricao[: max(0, 3800 - len(texto) + len(r.descricao) - 10)]
-            .rsplit(" ", 1)[0]
-            + "…"
-        )
-        r_cortada = Receita(
-            url=r.url, titulo=r.titulo,
-            descricao=descricao_recortada, imagem=r.imagem,
-        )
-        return montar_mensagem_link(r_cortada)
-    return texto
+    return "\n".join(partes)
 
 
 def _reply_markup_receita(url_receita: str) -> str:
