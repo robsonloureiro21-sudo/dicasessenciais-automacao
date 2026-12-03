@@ -1051,5 +1051,11 @@
     "id": "pudim-de-leite-condensado",
     "quando": "2026-12-02T21:45:29.478232-04:00",
     "posicao": 12
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "risoto-de-file-mignon",
+    "quando": "2026-12-02T23:09:13.497143-04:00"
   }
 ]
