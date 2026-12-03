@@ -1143,5 +1143,12 @@
     "id": "canjica-com-calabresa",
     "quando": "2026-12-03T15:15:32.040390-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pave-de-ouro-branco",
+    "quando": "2026-12-03T16:30:32.626400-04:00",
+    "posicao": 8
   }
 ]
