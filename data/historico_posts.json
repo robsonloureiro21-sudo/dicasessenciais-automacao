@@ -1037,5 +1037,12 @@
     "id": "shake-de-manga",
     "quando": "2026-12-02T19:15:30.801364-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "massa-de-pastel",
+    "quando": "2026-12-02T20:30:28.578184-04:00",
+    "posicao": 11
   }
 ]
