@@ -1150,5 +1150,12 @@
     "id": "pave-de-ouro-branco",
     "quando": "2026-12-03T16:30:32.626400-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-baeta",
+    "quando": "2026-12-03T18:00:30.633527-04:00",
+    "posicao": 9
   }
 ]
