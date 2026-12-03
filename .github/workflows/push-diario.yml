@@ -1,17 +1,17 @@
 name: Push Notification diário (SendWebPush)
 
-# Cria 1 campanha push por dia AGENDADA pras 08:00 BV (hora de BV).
-# Rodando às 09:37 UTC = 05:37 BV, Robson tem ~2h 23min pra abrir o painel
-# da SendWebPush, editar a campanha agendada e ativar "horário local de
-# cada inscrito" (feature indisponível na API). Se não editar, dispara
-# mesmo no horário fixo BV.
+# Cria 1 campanha push por dia agendada pras 08:00 LOCAL de cada inscrito
+# (com local_time=True). Como a API aceita esse flag, não precisa mais de
+# edição manual — cada inscrito recebe 08:00 no fuso dele, igual à Receita
+# Leite de Pássaro (19.23% CTR).
 #
-# Minuto quebrado (37) + hora fora do pico pra reduzir risco do GitHub
-# pular o schedule em horários "redondos".
+# Rodando às 06:07 UTC = 02:07 BV (madrugada), fora do pico GitHub Actions.
+# Qualquer hora da madrugada BV serve porque o agendamento manda pra 08:00
+# local do próximo dia.
 
 on:
   schedule:
-    - cron: "37 9 * * *"
+    - cron: "7 6 * * *"
   workflow_dispatch: {}
 
 permissions:

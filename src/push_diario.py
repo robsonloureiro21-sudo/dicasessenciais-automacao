@@ -29,11 +29,11 @@ from sitemap_reader import _enrich, get_receitas
 DOMINIO_ALVO = "dicasessenciais.net"
 DIAS_SEM_REPETIR = 30
 
-# Horário alvo pra entrega do push (hora local de BV). Se já passou hoje,
-# agenda pra amanhã. Robson edita manualmente entre criação e esse
-# horário pra ativar "horário local de cada inscrito" (feature indisponível
-# na API, mas existe na interface web).
-HORA_ALVO_BV = time(8, 0)  # 08:00 BV
+# Horário alvo pra entrega do push. Como ativamos `local_time=True` na
+# API, cada inscrito recebe no fuso dele (BR: 08:00 BV, PT: 08:00 PT, etc).
+# Isso dá CTR muito mais alto (comparável aos 19.23% da Receita Leite de
+# Pássaro). Se já passou hoje, agenda pra amanhã.
+HORA_ALVO = time(8, 0)  # 08:00 no fuso local de cada inscrito
 
 
 def _slugs_push_recentes(dias: int = DIAS_SEM_REPETIR) -> set[str]:
@@ -124,17 +124,17 @@ def main() -> int:
     print(f"  push icon: {receita.imagem}")
     print(f"  push link: {receita.url}")
 
-    # Calcula horário de agendamento: hoje 08:00 BV se ainda não passou,
-    # senão amanhã 08:00 BV. Dá margem pro Robson editar manualmente e
-    # ativar "horário local" antes do envio.
+    # Calcula horário de agendamento: hoje 08:00 se ainda não passou,
+    # senão amanhã 08:00. Com local_time=True, esse horário é no fuso de
+    # CADA inscrito (BR recebe 08:00 BV, PT recebe 08:00 PT, etc).
     agora = datetime.now(BOA_VISTA)
-    hoje_alvo = agora.replace(hour=HORA_ALVO_BV.hour, minute=HORA_ALVO_BV.minute, second=0, microsecond=0)
+    hoje_alvo = agora.replace(hour=HORA_ALVO.hour, minute=HORA_ALVO.minute, second=0, microsecond=0)
     if agora >= hoje_alvo:
         alvo = hoje_alvo + timedelta(days=1)
     else:
         alvo = hoje_alvo
     agendar_str = alvo.strftime("%Y-%m-%d %H:%M")
-    print(f"  push agendado para: {agendar_str} BV")
+    print(f"  push agendado para: {agendar_str} (no fuso LOCAL de cada inscrito)")
 
     print("\n=== 3) Criar push via API ===")
     try:
@@ -146,6 +146,7 @@ def main() -> int:
             icon=receita.imagem,
             domain_ids=[dom_id],
             agendar_para=agendar_str,
+            horario_local=True,
         )
         id_push = (r.get("data") or {}).get("id_push")
         print(f"  ✅ {r.get('message')} — id_push={id_push}")
