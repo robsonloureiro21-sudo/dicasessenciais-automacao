@@ -1113,5 +1113,14 @@
     "id": "bolo-de-semola",
     "quando": "2026-12-03T11:15:30.251893-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "lasanha-de-berinjela-low-carb",
+    "quando": "2026-12-03T11:58:46.566633-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
