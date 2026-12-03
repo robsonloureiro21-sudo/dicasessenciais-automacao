@@ -1044,5 +1044,12 @@
     "id": "massa-de-pastel",
     "quando": "2026-12-02T20:30:28.578184-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pudim-de-leite-condensado",
+    "quando": "2026-12-02T21:45:29.478232-04:00",
+    "posicao": 12
   }
 ]
