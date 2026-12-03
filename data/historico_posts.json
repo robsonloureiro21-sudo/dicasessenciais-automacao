@@ -1092,5 +1092,12 @@
     "id": "lasanha-de-panela",
     "quando": "2026-12-03T07:15:26.044920-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "creme-de-alho-com-torradas",
+    "quando": "2026-12-03T08:45:26.397640-04:00",
+    "posicao": 2
   }
 ]
