@@ -1085,5 +1085,12 @@
     "tipo": "bom_dia",
     "id": "☀️ Bom dia! Se cozinhar é um ato de amor, quem vocês estão a",
     "quando": "2026-12-03T06:45:30.690174-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "lasanha-de-panela",
+    "quando": "2026-12-03T07:15:26.044920-04:00",
+    "posicao": 1
   }
 ]
