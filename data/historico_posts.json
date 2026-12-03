@@ -1057,5 +1057,11 @@
     "tipo": "receita",
     "id": "risoto-de-file-mignon",
     "quando": "2026-12-02T23:09:13.497143-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "batata-crocante-na-airfryer",
+    "quando": "2026-12-02T23:14:07.325470-04:00"
   }
 ]
