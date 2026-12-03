@@ -1,0 +1,39 @@
+name: Push Notification diário (SendWebPush)
+
+# Envia 1 push automático por dia pro domínio dicasessenciais.net
+# via API da SendWebPush. Horário escolhido pra maximizar CTR da audiência
+# BR + PT: 12:23 UTC = 08:23 BV = 12:23 Portugal = horário do café da manhã
+# num mercado, café depois do almoço no outro.
+#
+# Minuto quebrado (23) + hora fora do pico pra reduzir risco do GitHub
+# pular o schedule em horários "redondos".
+
+on:
+  schedule:
+    - cron: "23 12 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Enviar push notification diário
+        env:
+          SENDWEBPUSH_TOKEN: ${{ secrets.SENDWEBPUSH_TOKEN }}
+        run: |
+          cd src
+          python push_diario.py
