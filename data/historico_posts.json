@@ -1129,5 +1129,12 @@
     "id": "kibe-de-forno-recheado",
     "quando": "2026-12-03T12:45:35.591089-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "farofa-de-banana-da-terra",
+    "quando": "2026-12-03T14:00:32.771952-04:00",
+    "posicao": 6
   }
 ]
