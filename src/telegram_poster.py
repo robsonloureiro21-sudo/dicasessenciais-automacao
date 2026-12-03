@@ -117,6 +117,32 @@ _BONUS_MSG = (
     "🥰 *BÔNUS*: [Receitas de {cat} pra você babar]({url}) 😋",
 )
 
+# Categorias populares pra sortear no BÔNUS. A ideia é EXPOR o lead a
+# categorias diferentes da do post atual — descobre receitas novas,
+# gera mais pageview no blog (AdSense). Mantém só termos que realmente
+# retornam resultados consistentes na pesquisa (?s=X) do WordPress.
+# Sempre em minúsculas e sem acento (mesma convenção dos links ?s=).
+_CATEGORIAS_BONUS = (
+    "bolo", "torta", "pudim", "lasanha", "sobremesa",
+    "pao", "biscoito", "pave", "mousse", "salgado",
+    "doce", "massa", "carne", "frango", "sopa",
+    "salada", "almoco", "jantar", "pizza", "sorvete",
+    "brigadeiro", "cupcake", "coxinha", "risoto", "strogonoff",
+    "panqueca", "quiche", "escondidinho", "nhoque", "empadao",
+)
+
+
+def _categoria_bonus_aleatoria(categoria_do_post: str, rng: random.Random) -> str:
+    """Sorteia uma categoria popular DIFERENTE da do post atual.
+
+    Expõe o lead a conteúdo que ele não buscou — descoberta + mais
+    pageview no blog. Se por algum motivo não houver opções (lista curta
+    demais), retorna "bolo" como fallback universalmente popular.
+    """
+    atual = (categoria_do_post or "").lower()
+    opcoes = [c for c in _CATEGORIAS_BONUS if c != atual]
+    return rng.choice(opcoes) if opcoes else "bolo"
+
 
 def montar_mensagem_link(r: Receita) -> str:
     """Monta o corpo da mensagem (só CTA + BÔNUS + hashtags).
@@ -147,11 +173,14 @@ def montar_mensagem_link(r: Receita) -> str:
     partes.append(rng.choice(_CTA_IMAGEM))
     partes.append("")
 
-    # BÔNUS — link pra pesquisa da categoria da receita
-    categoria = _categoria_da_receita(r.slug)
-    url_pesquisa = f"https://dicasessenciais.net/?s={categoria}"
+    # BÔNUS — link pra pesquisa de uma CATEGORIA DIFERENTE da do post
+    # atual. Faz o lead descobrir conteúdo novo e aumenta pageviews
+    # porque ele vai pra uma lista de várias opções em vez do mesmo tema.
+    cat_do_post = _categoria_da_receita(r.slug)
+    cat_bonus = _categoria_bonus_aleatoria(cat_do_post, rng)
+    url_pesquisa = f"https://dicasessenciais.net/?s={cat_bonus}"
     partes.append(
-        rng.choice(_BONUS_MSG).format(cat=categoria, url=url_pesquisa)
+        rng.choice(_BONUS_MSG).format(cat=cat_bonus, url=url_pesquisa)
     )
     partes.append("")
 
