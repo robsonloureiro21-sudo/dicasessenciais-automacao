@@ -1157,5 +1157,12 @@
     "id": "bolo-baeta",
     "quando": "2026-12-03T18:00:30.633527-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "legumes-gratinados",
+    "quando": "2026-12-03T19:15:27.326387-04:00",
+    "posicao": 10
   }
 ]
