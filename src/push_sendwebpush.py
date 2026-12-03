@@ -47,7 +47,11 @@ class Dominio:
 
 
 def listar_dominios(token: str, *, sessao: requests.Session | None = None) -> list[Dominio]:
-    """Lista todos os domínios cadastrados na conta."""
+    """Lista todos os domínios cadastrados na conta.
+
+    A API retorna ou (a) a lista direta ou (b) um envelope {"data": [...]}
+    dependendo da versão. Trata os dois casos.
+    """
     s = sessao or _sessao()
     r = s.get(
         f"{SWP_API_BASE}/domain",
@@ -57,10 +61,17 @@ def listar_dominios(token: str, *, sessao: requests.Session | None = None) -> li
         },
         timeout=HTTP_TIMEOUT,
     )
+    if r.status_code != 200:
+        raise RuntimeError(f"Erro ao listar domínios: HTTP {r.status_code} — {r.text[:200]}")
     data = r.json()
-    if r.status_code != 200 or not data.get("data"):
-        raise RuntimeError(f"Erro ao listar domínios: HTTP {r.status_code} — {data}")
-    return [Dominio(id=d["id"], domain=d["domain"]) for d in data["data"]]
+    # Aceita tanto envelope {"data": [...]} quanto lista direta [...]
+    if isinstance(data, dict):
+        items = data.get("data", [])
+    else:
+        items = data
+    if not isinstance(items, list):
+        raise RuntimeError(f"Resposta inesperada de /domain: {data!r}")
+    return [Dominio(id=d["id"], domain=d["domain"]) for d in items]
 
 
 def encontrar_dominio_id(token: str, dominio: str) -> int:
