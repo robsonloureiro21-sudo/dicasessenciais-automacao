@@ -150,8 +150,43 @@ Se os crons do GitHub Actions voltarem a ser instáveis (como foi em
   → extende no Access Token Tool → long-lived de 60 dias.
 - A gente só precisa dele pra puxar Analytics da Fanpage no relatório diário.
 
+### Token SendWebPush
+- Não expira (permanente até ser regenerado manualmente).
+- Dashboard: https://sendwebpush.com/dashboard/api
+- Secret: SENDWEBPUSH_TOKEN
+- Usado pelo workflow push-diario.yml pra criar 1 campanha push/dia agendada.
+
 ### Tokens expostos no chat
 Toda vez que um token passou pelo chat em texto plano, considera comprometido:
 - Regenerar Page Token depois de implementar: Business Settings → Páginas
   → Inspire Sabor & Vida → Anular tokens de página → gerar novo.
 - O User Token invalida ao regenerar no Explorer.
+- Regenerar token SendWebPush em dashboard/api → "Gerar novo token".
+
+---
+
+## ✅ Implementado em 03/12/2026
+
+### Push Notification diário (SendWebPush)
+Workflow push-diario.yml roda 02:07 BV todo dia e cria campanha push
+agendada pras 08:00 LOCAL de cada inscrito (local_time=True via API).
+Com esse flag, lead no BR recebe 08:00 BV, lead em PT recebe 08:00 PT,
+etc. Expectativa de CTR ~15-20% (comparável à Receita Leite de Pássaro
+que fez 19.23%).
+
+Nomes dos campos descobertos inspecionando HTML da interface web com
+DevTools (doc oficial da SendWebPush lista só 5 obrigatórios):
+- date_schedule → agendamento
+- local_time → horário local de cada inscrito
+- button_text → texto do botão opcional
+- is_recurring → recorrente
+- ttl_seconds → TTL offline
+
+### Formato link preview no canal Telegram público
+Trocou sendPhoto por sendMessage com link_preview_options.url, gerando
+preview card clicável (clique na imagem = direto no blog = AdSense).
+Mantém botão inline "VER RECEITA COMPLETA". Corpo da mensagem tem só:
+- CTA "Clique na imagem acima pra ver a receita completa 👆" (6 variações)
+- BÔNUS "Veja mais receitas de [CATEGORIA SORTEADA] 👇" (6 variações x
+  30 categorias) → link de pesquisa ?s=X do WordPress (mais pageviews)
+- Hashtags
