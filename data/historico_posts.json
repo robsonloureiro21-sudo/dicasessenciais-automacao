@@ -1257,5 +1257,12 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "leite-de-passaro",
+    "quando": "2026-12-04T18:00:32.063331-04:00",
+    "posicao": 9
   }
 ]
