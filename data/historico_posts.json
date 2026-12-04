@@ -1192,5 +1192,12 @@
     "tipo": "bom_dia",
     "id": "🥐 Bom dia! Começar o dia com uma receita boa é meio caminho ",
     "quando": "2026-12-04T06:45:31.400828-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "overnight-de-aveia",
+    "quando": "2026-12-04T07:15:33.754040-04:00",
+    "posicao": 1
   }
 ]
