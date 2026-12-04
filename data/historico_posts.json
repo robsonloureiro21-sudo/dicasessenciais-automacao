@@ -1199,5 +1199,12 @@
     "id": "overnight-de-aveia",
     "quando": "2026-12-04T07:15:33.754040-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-cremoso-de-milho",
+    "quando": "2026-12-04T08:45:26.792205-04:00",
+    "posicao": 2
   }
 ]
