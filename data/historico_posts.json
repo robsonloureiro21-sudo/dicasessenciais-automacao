@@ -1220,5 +1220,12 @@
     "id": "cheesecake-keto",
     "quando": "2026-12-04T11:15:25.388675-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "torta-salgada-de-liquidificador",
+    "quando": "2026-12-04T12:45:32.980301-04:00",
+    "posicao": 5
   }
 ]
