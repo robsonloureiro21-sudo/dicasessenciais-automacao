@@ -1227,5 +1227,12 @@
     "id": "torta-salgada-de-liquidificador",
     "quando": "2026-12-04T12:45:32.980301-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "queijo-coalho",
+    "quando": "2026-12-04T14:00:35.590395-04:00",
+    "posicao": 6
   }
 ]
