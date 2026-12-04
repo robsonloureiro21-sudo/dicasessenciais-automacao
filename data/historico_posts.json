@@ -1241,5 +1241,12 @@
     "id": "pudim-de-maracuja",
     "quando": "2026-12-04T15:15:39.100255-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "fricasse-de-frango",
+    "quando": "2026-12-04T16:30:26.938797-04:00",
+    "posicao": 8
   }
 ]
