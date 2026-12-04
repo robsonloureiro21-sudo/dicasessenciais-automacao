@@ -1164,5 +1164,12 @@
     "id": "legumes-gratinados",
     "quando": "2026-12-03T19:15:27.326387-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "brownie-na-frigideira-facil",
+    "quando": "2026-12-03T20:30:48.204490-04:00",
+    "posicao": 11
   }
 ]
