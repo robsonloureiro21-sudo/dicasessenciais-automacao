@@ -1248,5 +1248,14 @@
     "id": "fricasse-de-frango",
     "quando": "2026-12-04T16:30:26.938797-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "escondidinhos-de-camarao",
+    "quando": "2026-12-04T17:32:29.949554-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
