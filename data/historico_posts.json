@@ -1264,5 +1264,12 @@
     "id": "leite-de-passaro",
     "quando": "2026-12-04T18:00:32.063331-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "croquete-de-carne-moida",
+    "quando": "2026-12-04T19:15:29.334917-04:00",
+    "posicao": 10
   }
 ]
