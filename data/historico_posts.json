@@ -1213,5 +1213,12 @@
     "id": "bolo-de-cenoura-simples",
     "quando": "2026-12-04T10:00:31.957330-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "cheesecake-keto",
+    "quando": "2026-12-04T11:15:25.388675-04:00",
+    "posicao": 4
   }
 ]
