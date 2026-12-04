@@ -1234,5 +1234,12 @@
     "id": "queijo-coalho",
     "quando": "2026-12-04T14:00:35.590395-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pudim-de-maracuja",
+    "quando": "2026-12-04T15:15:39.100255-04:00",
+    "posicao": 7
   }
 ]
