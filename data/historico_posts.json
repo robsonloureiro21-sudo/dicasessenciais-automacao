@@ -1171,5 +1171,12 @@
     "id": "brownie-na-frigideira-facil",
     "quando": "2026-12-03T20:30:48.204490-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pizza-zero-carboidrato",
+    "quando": "2026-12-03T21:45:29.783150-04:00",
+    "posicao": 12
   }
 ]
