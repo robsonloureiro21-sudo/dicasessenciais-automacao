@@ -1364,5 +1364,12 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "crepioca-banoffe",
+    "quando": "2026-12-05T18:00:29.545922-04:00",
+    "posicao": 9
   }
 ]
