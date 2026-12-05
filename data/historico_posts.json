@@ -1371,5 +1371,12 @@
     "id": "crepioca-banoffe",
     "quando": "2026-12-05T18:00:29.545922-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "torta-de-abobrinha",
+    "quando": "2026-12-05T19:15:26.399657-04:00",
+    "posicao": 10
   }
 ]
