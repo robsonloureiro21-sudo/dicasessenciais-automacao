@@ -1355,5 +1355,14 @@
     "id": "sopinha-para-bebes",
     "quando": "2026-12-05T16:30:37.685901-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "escondidinho-de-mandioca",
+    "quando": "2026-12-05T17:21:57.006344-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
