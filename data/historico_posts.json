@@ -1319,5 +1319,13 @@
     "id": "amarula-caseira",
     "quando": "2026-12-05T11:15:27.412449-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "manjar-de-coco",
+    "quando": "2026-12-05T11:30:35.504883-04:00",
+    "id_push": 8200,
+    "title": "Manjar de Coco com Calda de Ameixa"
   }
 ]
