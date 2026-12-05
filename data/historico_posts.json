@@ -1305,5 +1305,12 @@
     "id": "bolo-de-chocolate-com-brigadeiro",
     "quando": "2026-12-05T08:45:33.143044-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "macarrao-com-linguicas",
+    "quando": "2026-12-05T10:00:30.123543-04:00",
+    "posicao": 3
   }
 ]
