@@ -1341,5 +1341,12 @@
     "id": "arroz-a-grega",
     "quando": "2026-12-05T14:00:30.348537-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "salgado-bomba",
+    "quando": "2026-12-05T15:15:24.440483-04:00",
+    "posicao": 7
   }
 ]
