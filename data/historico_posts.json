@@ -1327,5 +1327,12 @@
     "quando": "2026-12-05T11:30:35.504883-04:00",
     "id_push": 8200,
     "title": "Manjar de Coco com Calda de Ameixa"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "massa-de-panqueca-sem-farinha",
+    "quando": "2026-12-05T12:45:29.121518-04:00",
+    "posicao": 5
   }
 ]
