@@ -1348,5 +1348,12 @@
     "id": "salgado-bomba",
     "quando": "2026-12-05T15:15:24.440483-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "sopinha-para-bebes",
+    "quando": "2026-12-05T16:30:37.685901-04:00",
+    "posicao": 8
   }
 ]
