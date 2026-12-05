@@ -1298,5 +1298,12 @@
     "id": "panqueca-de-frango",
     "quando": "2026-12-05T07:15:22.937117-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-chocolate-com-brigadeiro",
+    "quando": "2026-12-05T08:45:33.143044-04:00",
+    "posicao": 2
   }
 ]
