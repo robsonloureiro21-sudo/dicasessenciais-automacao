@@ -1291,5 +1291,12 @@
     "tipo": "bom_dia",
     "id": "☀️ Bom dia! Hoje a inspiração tá em alta — acordei com cheir",
     "quando": "2026-12-05T06:45:23.520966-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "panqueca-de-frango",
+    "quando": "2026-12-05T07:15:22.937117-04:00",
+    "posicao": 1
   }
 ]
