@@ -1312,5 +1312,12 @@
     "id": "macarrao-com-linguicas",
     "quando": "2026-12-05T10:00:30.123543-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "amarula-caseira",
+    "quando": "2026-12-05T11:15:27.412449-04:00",
+    "posicao": 4
   }
 ]
