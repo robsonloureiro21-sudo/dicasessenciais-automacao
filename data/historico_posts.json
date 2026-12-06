@@ -1419,5 +1419,12 @@
     "id": "bife-na-manteiga",
     "quando": "2026-12-06T10:00:31.983660-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-nuvem-de-limao",
+    "quando": "2026-12-06T11:15:36.703950-04:00",
+    "posicao": 4
   }
 ]
