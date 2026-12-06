@@ -1398,5 +1398,12 @@
     "tipo": "bom_dia",
     "id": "🌞 Bom dia! Um dia de cada vez, uma receita de cada vez. Qual",
     "quando": "2026-12-06T06:45:29.788141-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "arroz-ao-leite-cremoso",
+    "quando": "2026-12-06T07:15:26.059049-04:00",
+    "posicao": 1
   }
 ]
