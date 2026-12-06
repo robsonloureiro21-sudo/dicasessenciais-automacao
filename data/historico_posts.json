@@ -1405,5 +1405,12 @@
     "id": "arroz-ao-leite-cremoso",
     "quando": "2026-12-06T07:15:26.059049-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pe-de-moleque-do-amazonas",
+    "quando": "2026-12-06T08:45:25.687593-04:00",
+    "posicao": 2
   }
 ]
