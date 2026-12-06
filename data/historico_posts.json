@@ -1448,5 +1448,12 @@
     "id": "palitos-de-batata-crocantes",
     "quando": "2026-12-06T14:00:29.022240-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "peixe-a-delicia",
+    "quando": "2026-12-06T15:15:26.073436-04:00",
+    "posicao": 7
   }
 ]
