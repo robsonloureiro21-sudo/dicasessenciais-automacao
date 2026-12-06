@@ -1412,5 +1412,12 @@
     "id": "pe-de-moleque-do-amazonas",
     "quando": "2026-12-06T08:45:25.687593-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bife-na-manteiga",
+    "quando": "2026-12-06T10:00:31.983660-04:00",
+    "posicao": 3
   }
 ]
