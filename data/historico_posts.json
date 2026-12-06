@@ -1426,5 +1426,13 @@
     "id": "bolo-nuvem-de-limao",
     "quando": "2026-12-06T11:15:36.703950-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "pao-de-queijo-de-frigideira",
+    "quando": "2026-12-06T11:33:53.629610-04:00",
+    "id_push": 8240,
+    "title": "Pão de queijo de frigideira"
   }
 ]
