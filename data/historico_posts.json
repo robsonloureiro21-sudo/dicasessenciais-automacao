@@ -1434,5 +1434,12 @@
     "quando": "2026-12-06T11:33:53.629610-04:00",
     "id_push": 8240,
     "title": "Pão de queijo de frigideira"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "farofa-de-couve",
+    "quando": "2026-12-06T12:45:26.094943-04:00",
+    "posicao": 5
   }
 ]
