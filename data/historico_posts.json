@@ -1378,5 +1378,12 @@
     "id": "torta-de-abobrinha",
     "quando": "2026-12-05T19:15:26.399657-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "manjar-de-coco",
+    "quando": "2026-12-05T20:30:28.849682-04:00",
+    "posicao": 11
   }
 ]
