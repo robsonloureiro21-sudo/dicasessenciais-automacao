@@ -1462,5 +1462,14 @@
     "id": "espetinho-de-frango",
     "quando": "2026-12-06T16:30:26.183809-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "shake-de-manga",
+    "quando": "2026-12-06T17:23:27.403438-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
