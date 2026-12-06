@@ -1478,5 +1478,12 @@
     "id": "pudim-cremoso-de-chia",
     "quando": "2026-12-06T18:00:34.554107-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "nhoque-de-batata",
+    "quando": "2026-12-06T19:15:31.688345-04:00",
+    "posicao": 10
   }
 ]
