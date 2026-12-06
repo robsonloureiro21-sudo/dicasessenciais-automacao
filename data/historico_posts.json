@@ -1385,5 +1385,12 @@
     "id": "manjar-de-coco",
     "quando": "2026-12-05T20:30:28.849682-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "macarrao-com-creme-de-batata",
+    "quando": "2026-12-05T21:45:26.474189-04:00",
+    "posicao": 12
   }
 ]
