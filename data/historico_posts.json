@@ -1455,5 +1455,12 @@
     "id": "peixe-a-delicia",
     "quando": "2026-12-06T15:15:26.073436-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "espetinho-de-frango",
+    "quando": "2026-12-06T16:30:26.183809-04:00",
+    "posicao": 8
   }
 ]
