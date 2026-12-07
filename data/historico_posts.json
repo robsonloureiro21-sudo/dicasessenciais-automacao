@@ -1569,5 +1569,12 @@
     "id": "sopa-de-mocoto-facil",
     "quando": "2026-12-07T16:30:37.612414-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bife-a-parmegiana-crocante",
+    "quando": "2026-12-07T18:00:26.331649-04:00",
+    "posicao": 9
   }
 ]
