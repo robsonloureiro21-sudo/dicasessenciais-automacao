@@ -1576,5 +1576,12 @@
     "id": "bife-a-parmegiana-crocante",
     "quando": "2026-12-07T18:00:26.331649-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "torta-de-ricota",
+    "quando": "2026-12-07T19:15:33.402696-04:00",
+    "posicao": 10
   }
 ]
