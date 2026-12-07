@@ -7,6 +7,75 @@ bater um certo volume).
 
 ---
 
+## 🙏 MISSÃO: Blog de Orações em subdomínio (AdSense já aprovado)
+
+**Status:** planejada, aguardando definição de hospedagem e subdomínio
+**Registrada em:** 07/12/2026
+
+### Ideia
+Criar um blog de orações em um subdomínio de dicasessenciais.net (ex:
+`oracao.dicasessenciais.net`). O AdSense aprova o domínio raiz, então o
+subdomínio entra monetizado sem nova revisão, e o `ads.txt` da raiz vale
+também para ele. Usar o mesmo tema WordPress do blog de receitas.
+
+### Site de referência
+https://www.palavradedeus.info/ (WordPress). Estrutura analisada:
+- Menu: Início, Oração do Dia, Proteção, Cura, Família, Salmos e Devoções,
+  Todas as Orações, Quem Somos, Contato
+- URLs de categoria `/category/<slug>/`, posts direto na raiz
+- Post com ~900 palavras, ~6 imagens, posts relacionados, busca, comentários
+- Rodapé completo: Privacidade, Cookies, Termos de Uso, Aviso Legal, LGPD
+- Sem newsletter, WhatsApp, Telegram ou push (espaço pra se diferenciar)
+- NÃO copiar: a home do modelo tem posts de empréstimo e apoio financeiro
+  (arbitragem), arriscado pro AdSense
+
+### Categorias planejadas
+1. Oração do Dia
+2. Proteção
+3. Cura e Saúde
+4. Família e Filhos
+5. Gratidão
+6. Prosperidade e Trabalho
+7. Ansiedade e Paz
+8. Orações da Manhã e da Noite
+9. Santos e Padroeiros
+10. Salmos e Devoções
+11. Novenas e Terços
+12. Datas Especiais (Natal, Páscoa, Quaresma)
+13. **Testemunhos de Fé** (nome escolhido no lugar de "Milagres")
+
+### Testemunhos de Fé: regras
+- Preferir relatos reais enviados pelo público via formulário, revisados
+  antes de publicar
+- Aviso fixo na categoria: "Os relatos são experiências pessoais e não
+  substituem acompanhamento médico, jurídico ou profissional."
+- Tom de gratidão e superação, sem garantir resultado
+- Não afirmar cura de doença grave nem dispensar tratamento médico
+- Não prometer ganho financeiro
+- Se a história for inventada, deixar claro que é inspiradora (parábola)
+- Comentários moderados
+
+### Cuidados com o AdSense (conta única)
+- Violação no subdomínio pode limitar anúncios do domínio inteiro,
+  inclusive o blog de receitas
+- Evitar promessas de milagre, cura e "amarração"
+- Conteúdo original, não copiado; começar com algumas dezenas de textos
+  bem escritos antes de divulgar
+- Manter páginas legais completas (privacidade, cookies, termos, aviso)
+
+### Estratégia de tráfego (reaproveitar o que já funciona)
+- Telegram com link preview direto no blog + CTA + BÔNUS de pesquisa (?s=)
+- Push diário via SendWebPush (oração do dia às 08:00 local)
+- Convidar o público a enviar o testemunho em post semanal
+
+### Pendências pra começar
+- Hospedagem do blog de receitas (define como criar o subdomínio)
+- Nome do subdomínio
+- Canal Telegram novo ou o mesmo de receitas
+- Instalação WordPress separada com o mesmo tema e o mesmo código AdSense
+
+---
+
 ## 🎁 Growth viral via indicação (ebook de recompensa)
 
 **Status:** parked até o canal Telegram crescer o suficiente pra ter massa crítica
