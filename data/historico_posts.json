@@ -1540,5 +1540,12 @@
     "id": "bolo-olho-de-sogra",
     "quando": "2026-12-07T12:45:22.906085-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "kibe-frito-na-airfryer",
+    "quando": "2026-12-07T14:00:32.107029-04:00",
+    "posicao": 6
   }
 ]
