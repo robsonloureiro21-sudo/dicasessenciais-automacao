@@ -1512,5 +1512,12 @@
     "id": "pimentao-recheado",
     "quando": "2026-12-07T07:15:28.767435-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "couve-flor-assada",
+    "quando": "2026-12-07T08:45:34.698703-04:00",
+    "posicao": 2
   }
 ]
