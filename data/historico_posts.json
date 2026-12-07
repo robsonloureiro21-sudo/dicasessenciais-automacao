@@ -1492,5 +1492,12 @@
     "id": "feijao-com-maxixe",
     "quando": "2026-12-06T20:30:30.645779-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "selinho-de-marido",
+    "quando": "2026-12-06T21:45:25.465928-04:00",
+    "posicao": 12
   }
 ]
