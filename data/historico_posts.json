@@ -1555,5 +1555,12 @@
     "quando": "2026-12-07T15:04:30.108999-04:00",
     "id_push": 8262,
     "title": "Cigarrete de Queijo"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "creme-de-frango",
+    "quando": "2026-12-07T15:33:28.560177-04:00",
+    "posicao": 7
   }
 ]
