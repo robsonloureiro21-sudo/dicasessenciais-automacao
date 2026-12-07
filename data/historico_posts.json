@@ -1519,5 +1519,12 @@
     "id": "couve-flor-assada",
     "quando": "2026-12-07T08:45:34.698703-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-algodao",
+    "quando": "2026-12-07T10:00:35.193465-04:00",
+    "posicao": 3
   }
 ]
