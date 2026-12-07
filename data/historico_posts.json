@@ -1533,5 +1533,12 @@
     "id": "pizza-com-pao-de-forma",
     "quando": "2026-12-07T11:15:41.805156-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-olho-de-sogra",
+    "quando": "2026-12-07T12:45:22.906085-04:00",
+    "posicao": 5
   }
 ]
