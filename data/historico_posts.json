@@ -1526,5 +1526,12 @@
     "id": "bolo-de-algodao",
     "quando": "2026-12-07T10:00:35.193465-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pizza-com-pao-de-forma",
+    "quando": "2026-12-07T11:15:41.805156-04:00",
+    "posicao": 4
   }
 ]
