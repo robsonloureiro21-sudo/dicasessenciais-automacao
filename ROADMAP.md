@@ -9,12 +9,12 @@ bater um certo volume).
 
 ## 🙏 MISSÃO: Blog de Orações em subdomínio (AdSense já aprovado)
 
-**Status:** planejada, aguardando definição de hospedagem e subdomínio
+**Status:** planejada, subdomínio e hospedagem definidos, aguardando criação do site
 **Registrada em:** 07/12/2026
 
 ### Ideia
-Criar um blog de orações em um subdomínio de dicasessenciais.net (ex:
-`oracao.dicasessenciais.net`). O AdSense aprova o domínio raiz, então o
+Criar um blog de orações em um subdomínio de dicasessenciais.net (definido:
+`cafecomdeus.dicasessenciais.net`). O AdSense aprova o domínio raiz, então o
 subdomínio entra monetizado sem nova revisão, e o `ads.txt` da raiz vale
 também para ele. Usar o mesmo tema WordPress do blog de receitas.
 
@@ -68,11 +68,32 @@ https://www.palavradedeus.info/ (WordPress). Estrutura analisada:
 - Push diário via SendWebPush (oração do dia às 08:00 local)
 - Convidar o público a enviar o testemunho em post semanal
 
+### Decisões tomadas (07/12/2026)
+- Hospedagem: Hostinger (mesma do blog de receitas)
+- Subdomínio: `cafecomdeus.dicasessenciais.net` (escolhido pelo Robson)
+- Nome do blog sugerido: "Café com Deus: Oração do Dia" (colocar "oração" no
+  título do site e nas páginas, pois o nome não tem a palavra)
+- Alternativas descartadas: oracao, oracoes, palavradosenhor (parece o site
+  modelo), meninodeus (sentido ambíguo)
+- Antes de divulgar: pesquisar "Café com Deus" nas redes e no Google, é um
+  nome popular no meio cristão e pode já ter perfis fortes
+
+### Plano técnico (Hostinger)
+1. hPanel > Domínios > Subdomínios: criar `cafecomdeus` (SSL grátis sai em
+   alguns minutos)
+2. Instalar WordPress no subdomínio, admin novo com senha forte, links
+   permanentes `/%postname%/`
+3. Instalar o mesmo tema (e tema filho) do blog de receitas, sem clonar o site
+4. AdSense: mesmo código; `ads.txt` da raiz vale; conferir se o subdomínio
+   aparece em Sites no painel do AdSense
+5. Criar as 13 categorias e as páginas legais, aviso e formulário de
+   Testemunhos de Fé; publicar 30+ orações originais antes de divulgar
+6. Depois do site no ar: adaptar scripts (sitemap_reader, telegram_poster,
+   push) pro novo domínio e adicionar o subdomínio no SendWebPush
+
 ### Pendências pra começar
-- Hospedagem do blog de receitas (define como criar o subdomínio)
-- Nome do subdomínio
-- Canal Telegram novo ou o mesmo de receitas
-- Instalação WordPress separada com o mesmo tema e o mesmo código AdSense
+- Robson criar o subdomínio e instalar o WordPress (passos 1 a 3)
+- Decidir: canal Telegram novo ou o mesmo de receitas
 
 ---
 
