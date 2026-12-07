@@ -1505,5 +1505,12 @@
     "tipo": "bom_dia",
     "id": "☕ Bom dia! Acabei de passar o café e já venho correndo com a",
     "quando": "2026-12-07T06:45:24.793111-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pimentao-recheado",
+    "quando": "2026-12-07T07:15:28.767435-04:00",
+    "posicao": 1
   }
 ]
