@@ -7,93 +7,13 @@ bater um certo volume).
 
 ---
 
-## 🙏 MISSÃO: Blog de Orações em subdomínio (AdSense já aprovado)
+## 🙏 MISSÃO: Blog de Orações (projeto separado)
 
-**Status:** planejada, subdomínio e hospedagem definidos, aguardando criação do site
-**Registrada em:** 07/12/2026
-
-### Ideia
-Criar um blog de orações em um subdomínio de dicasessenciais.net (definido:
-`cafecomdeus.dicasessenciais.net`). O AdSense aprova o domínio raiz, então o
-subdomínio entra monetizado sem nova revisão, e o `ads.txt` da raiz vale
-também para ele. Usar o mesmo tema WordPress do blog de receitas.
-
-### Site de referência
-https://www.palavradedeus.info/ (WordPress). Estrutura analisada:
-- Menu: Início, Oração do Dia, Proteção, Cura, Família, Salmos e Devoções,
-  Todas as Orações, Quem Somos, Contato
-- URLs de categoria `/category/<slug>/`, posts direto na raiz
-- Post com ~900 palavras, ~6 imagens, posts relacionados, busca, comentários
-- Rodapé completo: Privacidade, Cookies, Termos de Uso, Aviso Legal, LGPD
-- Sem newsletter, WhatsApp, Telegram ou push (espaço pra se diferenciar)
-- NÃO copiar: a home do modelo tem posts de empréstimo e apoio financeiro
-  (arbitragem), arriscado pro AdSense
-
-### Categorias planejadas
-1. Oração do Dia
-2. Proteção
-3. Cura e Saúde
-4. Família e Filhos
-5. Gratidão
-6. Prosperidade e Trabalho
-7. Ansiedade e Paz
-8. Orações da Manhã e da Noite
-9. Santos e Padroeiros
-10. Salmos e Devoções
-11. Novenas e Terços
-12. Datas Especiais (Natal, Páscoa, Quaresma)
-13. **Testemunhos de Fé** (nome escolhido no lugar de "Milagres")
-
-### Testemunhos de Fé: regras
-- Preferir relatos reais enviados pelo público via formulário, revisados
-  antes de publicar
-- Aviso fixo na categoria: "Os relatos são experiências pessoais e não
-  substituem acompanhamento médico, jurídico ou profissional."
-- Tom de gratidão e superação, sem garantir resultado
-- Não afirmar cura de doença grave nem dispensar tratamento médico
-- Não prometer ganho financeiro
-- Se a história for inventada, deixar claro que é inspiradora (parábola)
-- Comentários moderados
-
-### Cuidados com o AdSense (conta única)
-- Violação no subdomínio pode limitar anúncios do domínio inteiro,
-  inclusive o blog de receitas
-- Evitar promessas de milagre, cura e "amarração"
-- Conteúdo original, não copiado; começar com algumas dezenas de textos
-  bem escritos antes de divulgar
-- Manter páginas legais completas (privacidade, cookies, termos, aviso)
-
-### Estratégia de tráfego (reaproveitar o que já funciona)
-- Telegram com link preview direto no blog + CTA + BÔNUS de pesquisa (?s=)
-- Push diário via SendWebPush (oração do dia às 08:00 local)
-- Convidar o público a enviar o testemunho em post semanal
-
-### Decisões tomadas (07/12/2026)
-- Hospedagem: Hostinger (mesma do blog de receitas)
-- Subdomínio: `cafecomdeus.dicasessenciais.net` (escolhido pelo Robson)
-- Nome do blog sugerido: "Café com Deus: Oração do Dia" (colocar "oração" no
-  título do site e nas páginas, pois o nome não tem a palavra)
-- Alternativas descartadas: oracao, oracoes, palavradosenhor (parece o site
-  modelo), meninodeus (sentido ambíguo)
-- Antes de divulgar: pesquisar "Café com Deus" nas redes e no Google, é um
-  nome popular no meio cristão e pode já ter perfis fortes
-
-### Plano técnico (Hostinger)
-1. hPanel > Domínios > Subdomínios: criar `cafecomdeus` (SSL grátis sai em
-   alguns minutos)
-2. Instalar WordPress no subdomínio, admin novo com senha forte, links
-   permanentes `/%postname%/`
-3. Instalar o mesmo tema (e tema filho) do blog de receitas, sem clonar o site
-4. AdSense: mesmo código; `ads.txt` da raiz vale; conferir se o subdomínio
-   aparece em Sites no painel do AdSense
-5. Criar as 13 categorias e as páginas legais, aviso e formulário de
-   Testemunhos de Fé; publicar 30+ orações originais antes de divulgar
-6. Depois do site no ar: adaptar scripts (sitemap_reader, telegram_poster,
-   push) pro novo domínio e adicionar o subdomínio no SendWebPush
-
-### Pendências pra começar
-- Robson criar o subdomínio e instalar o WordPress (passos 1 a 3)
-- Decidir: canal Telegram novo ou o mesmo de receitas
+Movida pra um projeto independente em 07/12/2026:
+https://github.com/robsonloureiro21-sudo/cafecomdeus-automacao
+Site: `cafecomdeus.dicasessenciais.net` (Hostinger, mesmo tema, AdSense da
+raiz). Plano, categorias e pendências estão no ROADMAP daquele repositório.
+Este projeto de receitas não recebe código nem secrets do blog de orações.
 
 ---
 
