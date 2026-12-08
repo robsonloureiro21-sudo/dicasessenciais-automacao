@@ -1664,5 +1664,12 @@
     "id": "rosca-de-padaria",
     "quando": "2026-12-08T12:45:32.620981-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pao-lingua-de-sogra",
+    "quando": "2026-12-08T14:00:33.123446-04:00",
+    "posicao": 6
   }
 ]
