@@ -1643,5 +1643,12 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-leite-condensado",
+    "quando": "2026-12-08T10:00:43.895013-04:00",
+    "posicao": 3
   }
 ]
