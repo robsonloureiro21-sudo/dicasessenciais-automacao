@@ -1583,5 +1583,12 @@
     "id": "torta-de-ricota",
     "quando": "2026-12-07T19:15:33.402696-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolotone-de-liquidificador",
+    "quando": "2026-12-07T20:30:27.558800-04:00",
+    "posicao": 11
   }
 ]
