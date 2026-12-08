@@ -1634,5 +1634,14 @@
     "id": "bolo-de-laranja-cremoso",
     "quando": "2026-12-08T08:45:24.026029-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "creme-de-milho-caseiro",
+    "quando": "2026-12-08T09:20:27.678260-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
