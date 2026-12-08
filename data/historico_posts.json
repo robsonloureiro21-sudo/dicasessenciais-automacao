@@ -1700,5 +1700,12 @@
     "id": "delicia-cremosa-de-coco",
     "quando": "2026-12-08T17:55:22.325300-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "frango-crocante-com-alho",
+    "quando": "2026-12-08T19:15:23.377217-04:00",
+    "posicao": 10
   }
 ]
