@@ -1679,5 +1679,12 @@
     "quando": "2026-12-08T14:08:03.315935-04:00",
     "id_push": 8551,
     "title": "Carne Assada de Panela"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "mochi-de-maracuja",
+    "quando": "2026-12-08T15:15:26.128942-04:00",
+    "posicao": 7
   }
 ]
