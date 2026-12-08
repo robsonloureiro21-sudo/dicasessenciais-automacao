@@ -1657,5 +1657,12 @@
     "id": "bolo-de-cenoura-com-cobertura-de-brigadeiro",
     "quando": "2026-12-08T11:15:30.660546-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "rosca-de-padaria",
+    "quando": "2026-12-08T12:45:32.620981-04:00",
+    "posicao": 5
   }
 ]
