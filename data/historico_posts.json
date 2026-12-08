@@ -1693,5 +1693,12 @@
     "id": "pao-de-queijo-de-frigideira",
     "quando": "2026-12-08T16:30:25.557465-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "delicia-cremosa-de-coco",
+    "quando": "2026-12-08T17:55:22.325300-04:00",
+    "posicao": 9
   }
 ]
