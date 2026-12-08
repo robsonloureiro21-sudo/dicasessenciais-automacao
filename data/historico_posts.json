@@ -1606,5 +1606,13 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "bolo-de-coco-gelado",
+    "quando": "2026-12-08T02:10:30.198793-04:00",
+    "id_push": 8542,
+    "title": "Bolo de Coco Gelado"
   }
 ]
