@@ -1650,5 +1650,12 @@
     "id": "bolo-de-leite-condensado",
     "quando": "2026-12-08T10:00:43.895013-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-cenoura-com-cobertura-de-brigadeiro",
+    "quando": "2026-12-08T11:15:30.660546-04:00",
+    "posicao": 4
   }
 ]
