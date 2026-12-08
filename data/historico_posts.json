@@ -1686,5 +1686,12 @@
     "id": "mochi-de-maracuja",
     "quando": "2026-12-08T15:15:26.128942-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pao-de-queijo-de-frigideira",
+    "quando": "2026-12-08T16:30:25.557465-04:00",
+    "posicao": 8
   }
 ]
