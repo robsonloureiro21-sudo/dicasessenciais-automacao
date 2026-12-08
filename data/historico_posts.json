@@ -1627,5 +1627,12 @@
     "id": "sagu-com-frutas",
     "quando": "2026-12-08T07:15:28.827346-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-laranja-cremoso",
+    "quando": "2026-12-08T08:45:24.026029-04:00",
+    "posicao": 2
   }
 ]
