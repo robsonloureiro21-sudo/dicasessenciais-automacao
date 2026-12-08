@@ -1671,5 +1671,13 @@
     "id": "pao-lingua-de-sogra",
     "quando": "2026-12-08T14:00:33.123446-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "carne-assada-de-panela",
+    "quando": "2026-12-08T14:08:03.315935-04:00",
+    "id_push": 8551,
+    "title": "Carne Assada de Panela"
   }
 ]
