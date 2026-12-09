@@ -1781,5 +1781,12 @@
     "id": "bolo-simples-de-abacaxi",
     "quando": "2026-12-09T11:15:27.977319-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "arroz-carreteiro",
+    "quando": "2026-12-09T12:45:31.408364-04:00",
+    "posicao": 5
   }
 ]
