@@ -1751,5 +1751,12 @@
     "id": "bolo-de-limao-cremoso",
     "quando": "2026-12-09T07:15:28.611932-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "torta-de-sorvete",
+    "quando": "2026-12-09T08:45:29.963722-04:00",
+    "posicao": 2
   }
 ]
