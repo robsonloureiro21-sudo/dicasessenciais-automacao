@@ -1788,5 +1788,12 @@
     "id": "arroz-carreteiro",
     "quando": "2026-12-09T12:45:31.408364-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pudim-de-laranja",
+    "quando": "2026-12-09T14:00:28.191372-04:00",
+    "posicao": 6
   }
 ]
