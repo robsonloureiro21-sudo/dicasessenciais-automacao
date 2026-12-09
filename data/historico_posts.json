@@ -1767,5 +1767,12 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "file-mignon-ao-molho-madeira",
+    "quando": "2026-12-09T10:00:36.145226-04:00",
+    "posicao": 3
   }
 ]
