@@ -1744,5 +1744,12 @@
     "tipo": "bom_dia",
     "id": "☀️ Bom dia, pessoal! Hora de encher a casa de cheiro gostoso",
     "quando": "2026-12-09T06:45:28.787324-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-limao-cremoso",
+    "quando": "2026-12-09T07:15:28.611932-04:00",
+    "posicao": 1
   }
 ]
