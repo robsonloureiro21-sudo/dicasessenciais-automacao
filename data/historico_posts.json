@@ -1824,5 +1824,12 @@
     "id": "cuscuz-de-frigideira",
     "quando": "2026-12-09T18:00:32.462705-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "torta-prestigio-dos-deuses",
+    "quando": "2026-12-09T19:15:29.119496-04:00",
+    "posicao": 10
   }
 ]
