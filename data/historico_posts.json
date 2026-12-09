@@ -1716,5 +1716,12 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "arroz-de-toscana",
+    "quando": "2026-12-08T20:30:27.910046-04:00",
+    "posicao": 11
   }
 ]
