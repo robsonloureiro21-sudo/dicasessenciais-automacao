@@ -1802,5 +1802,12 @@
     "id": "pao-caseiro-fofinho",
     "quando": "2026-12-09T15:15:28.431921-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "cigarrete-de-queijo",
+    "quando": "2026-12-09T16:30:32.718600-04:00",
+    "posicao": 8
   }
 ]
