@@ -1707,5 +1707,14 @@
     "id": "frango-crocante-com-alho",
     "quando": "2026-12-08T19:15:23.377217-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "pizza-com-pao-de-forma",
+    "quando": "2026-12-08T20:11:34.766886-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
