@@ -1738,5 +1738,11 @@
     "quando": "2026-12-09T02:10:29.270491-04:00",
     "id_push": 8568,
     "title": "Arroz com Ossobuco"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "bom_dia",
+    "id": "☀️ Bom dia, pessoal! Hora de encher a casa de cheiro gostoso",
+    "quando": "2026-12-09T06:45:28.787324-04:00"
   }
 ]
