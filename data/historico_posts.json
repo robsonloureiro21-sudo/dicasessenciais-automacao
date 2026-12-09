@@ -1817,5 +1817,12 @@
     "quando": "2026-12-09T16:40:48.085341-04:00",
     "id_push": 8570,
     "title": "Lasanha de Panela"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "cuscuz-de-frigideira",
+    "quando": "2026-12-09T18:00:32.462705-04:00",
+    "posicao": 9
   }
 ]
