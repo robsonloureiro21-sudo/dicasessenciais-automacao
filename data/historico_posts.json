@@ -1809,5 +1809,13 @@
     "id": "cigarrete-de-queijo",
     "quando": "2026-12-09T16:30:32.718600-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "lasanha-de-panela",
+    "quando": "2026-12-09T16:40:48.085341-04:00",
+    "id_push": 8570,
+    "title": "Lasanha de Panela"
   }
 ]
