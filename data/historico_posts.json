@@ -1723,5 +1723,12 @@
     "id": "arroz-de-toscana",
     "quando": "2026-12-08T20:30:27.910046-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolinho-de-leite",
+    "quando": "2026-12-08T21:45:30.948475-04:00",
+    "posicao": 12
   }
 ]
