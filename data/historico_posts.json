@@ -1730,5 +1730,13 @@
     "id": "bolinho-de-leite",
     "quando": "2026-12-08T21:45:30.948475-04:00",
     "posicao": 12
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "arroz-com-ossobuco",
+    "quando": "2026-12-09T02:10:29.270491-04:00",
+    "id_push": 8568,
+    "title": "Arroz com Ossobuco"
   }
 ]
