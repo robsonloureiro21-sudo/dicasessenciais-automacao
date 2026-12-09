@@ -1795,5 +1795,12 @@
     "id": "pudim-de-laranja",
     "quando": "2026-12-09T14:00:28.191372-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pao-caseiro-fofinho",
+    "quando": "2026-12-09T15:15:28.431921-04:00",
+    "posicao": 7
   }
 ]
