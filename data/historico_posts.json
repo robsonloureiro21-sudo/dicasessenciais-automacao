@@ -1758,5 +1758,14 @@
     "id": "torta-de-sorvete",
     "quando": "2026-12-09T08:45:29.963722-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "chips-de-banana",
+    "quando": "2026-12-09T09:20:37.926803-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
