@@ -1905,5 +1905,12 @@
     "id": "sobremesa-de-churrasco",
     "quando": "2026-12-10T11:15:27.668935-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "arroz-de-rabada",
+    "quando": "2026-12-10T12:45:24.158837-04:00",
+    "posicao": 5
   }
 ]
