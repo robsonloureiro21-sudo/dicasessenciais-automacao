@@ -1891,5 +1891,12 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "enroladinhos-de-carne-moida",
+    "quando": "2026-12-10T10:00:34.772271-04:00",
+    "posicao": 3
   }
 ]
