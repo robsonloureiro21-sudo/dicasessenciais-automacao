@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Links Fanpage 10/12/2026</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0f14;--surface:#121823;--border:#2a3448;--fg:#e6ebf3;--muted:#8b94a8;--accent:#22c55e}
+*{box-sizing:border-box}body{margin:0;padding:24px;font:14px/1.5 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg)}
+.wrap{max-width:900px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.4rem}.sub{color:var(--muted);margin-bottom:24px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
+th{background:#1a2331;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:none}
+td.t{font-family:'SF Mono',Menlo,monospace;color:var(--muted);font-weight:600}
+td.u input{width:100%;background:transparent;border:1px solid var(--border);color:var(--fg);padding:6px 8px;border-radius:6px;font:12px/1.4 monospace}
+button.cp{background:var(--accent);color:#000;border:none;padding:6px 12px;border-radius:6px;font-weight:600;cursor:pointer}
+button.cp:hover{opacity:.9}button.cp.ok{background:#3b82f6;color:#fff}
+.all-btn{margin:24px 0;padding:12px 20px;background:var(--surface);border:1px solid var(--accent);color:var(--accent);border-radius:8px;cursor:pointer;font-weight:600;font-size:.9rem;width:100%}
+.all-btn:hover{background:var(--accent);color:#000}
+.foot{margin-top:32px;color:var(--muted);font-size:.75rem;text-align:center}
+.foot a{color:var(--accent)}
+.back{display:inline-block;margin-bottom:16px;color:var(--muted);font-size:.85rem;text-decoration:none}
+.back:hover{color:var(--fg)}
+</style></head><body>
+<div class="wrap">
+<a href="./" class="back">← todos os dias</a>
+<h1>Links Fanpage · 10/12/2026</h1>
+<p class="sub">1 posts pra distribuir nos grupos via Plubee/iXbrowse</p>
+
+<button class="all-btn" onclick="copyAll()">📋 Copiar todos os 1 links de uma vez</button>
+
+<table><thead><tr><th>#</th><th>Hora</th><th>Receita</th><th>Link do post</th><th></th></tr></thead>
+<tbody>
+        <tr>
+          <td>1</td>
+          <td class="t">00:20</td>
+          <td>Frango Assado No Forno</td>
+          <td class="u"><input readonly value="" onclick="this.select()"></td>
+          <td><button class="cp" data-url="">Copiar</button></td>
+        </tr></tbody></table>
+
+<p class="foot">gerado em 10/12 01:36 BV · <a href="../">voltar ao dashboard</a></p>
+</div>
+
+<textarea id="all" style="position:fixed;left:-9999px"></textarea>
+<script>
+document.querySelectorAll("button.cp").forEach(b=>{
+  b.addEventListener("click",()=>{
+    navigator.clipboard.writeText(b.dataset.url).then(()=>{
+      b.textContent="Copiado ✓";b.classList.add("ok");
+      setTimeout(()=>{b.textContent="Copiar";b.classList.remove("ok");},1500);
+    });
+  });
+});
+function copyAll(){
+  const t=document.getElementById("all");
+  t.select();t.setSelectionRange(0,99999);
+  navigator.clipboard.writeText(t.value);
+  const b=document.querySelector(".all-btn");
+  const orig=b.textContent;
+  b.textContent="✓ Copiado todos os links";
+  setTimeout(()=>b.textContent=orig,2000);
+}
+</script>
+</body></html>
