@@ -1912,5 +1912,12 @@
     "id": "arroz-de-rabada",
     "quando": "2026-12-10T12:45:24.158837-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "rabanada-de-forno",
+    "quando": "2026-12-10T14:00:31.927552-04:00",
+    "posicao": 6
   }
 ]
