@@ -1854,5 +1854,13 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "moqueca-de-peixe",
+    "quando": "2026-12-10T02:10:34.838528-04:00",
+    "id_push": 8587,
+    "title": "Moqueca de Peixe Baiana"
   }
 ]
