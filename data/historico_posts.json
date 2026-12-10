@@ -1919,5 +1919,12 @@
     "id": "rabanada-de-forno",
     "quando": "2026-12-10T14:00:31.927552-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-fuba-com-queijo",
+    "quando": "2026-12-10T15:15:28.056048-04:00",
+    "posicao": 7
   }
 ]
