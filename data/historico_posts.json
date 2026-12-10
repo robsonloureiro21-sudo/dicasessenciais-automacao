@@ -1875,5 +1875,12 @@
     "id": "farofa-de-abacaxi",
     "quando": "2026-12-10T07:15:27.563077-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "lasanha-de-costela",
+    "quando": "2026-12-10T08:45:33.991219-04:00",
+    "posicao": 2
   }
 ]
