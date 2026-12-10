@@ -1926,5 +1926,12 @@
     "id": "bolo-de-fuba-com-queijo",
     "quando": "2026-12-10T15:15:28.056048-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-abacaxi-com-merengue",
+    "quando": "2026-12-10T16:30:26.502656-04:00",
+    "posicao": 8
   }
 ]
