@@ -1933,5 +1933,12 @@
     "id": "bolo-de-abacaxi-com-merengue",
     "quando": "2026-12-10T16:30:26.502656-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "arroz-de-forno-cremoso",
+    "quando": "2026-12-10T18:00:33.648860-04:00",
+    "posicao": 9
   }
 ]
