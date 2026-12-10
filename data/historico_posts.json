@@ -1831,5 +1831,12 @@
     "id": "torta-prestigio-dos-deuses",
     "quando": "2026-12-09T19:15:29.119496-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "sorvetao-de-leite",
+    "quando": "2026-12-09T20:30:28.995067-04:00",
+    "posicao": 11
   }
 ]
