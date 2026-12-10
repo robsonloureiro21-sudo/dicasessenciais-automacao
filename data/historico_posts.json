@@ -1898,5 +1898,12 @@
     "id": "enroladinhos-de-carne-moida",
     "quando": "2026-12-10T10:00:34.772271-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "sobremesa-de-churrasco",
+    "quando": "2026-12-10T11:15:27.668935-04:00",
+    "posicao": 4
   }
 ]
