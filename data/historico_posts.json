@@ -1838,5 +1838,12 @@
     "id": "sorvetao-de-leite",
     "quando": "2026-12-09T20:30:28.995067-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "torta-folhada-de-queijo",
+    "quando": "2026-12-09T21:45:39.439980-04:00",
+    "posicao": 12
   }
 ]
