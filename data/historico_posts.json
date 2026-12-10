@@ -1948,5 +1948,12 @@
     "quando": "2026-12-10T18:28:16.528205-04:00",
     "id_push": 8589,
     "title": "Polenta Cremosa com Fraldinha"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "moqueca-de-peixe",
+    "quando": "2026-12-10T19:15:26.846746-04:00",
+    "posicao": 10
   }
 ]
