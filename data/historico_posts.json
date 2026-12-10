@@ -1845,5 +1845,14 @@
     "id": "torta-folhada-de-queijo",
     "quando": "2026-12-09T21:45:39.439980-04:00",
     "posicao": 12
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "frango-assado-no-forno",
+    "quando": "2026-12-10T00:20:07.421573-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
