@@ -1882,5 +1882,14 @@
     "id": "lasanha-de-costela",
     "quando": "2026-12-10T08:45:33.991219-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "arroz-de-forno-cremoso",
+    "quando": "2026-12-10T09:20:33.586303-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
