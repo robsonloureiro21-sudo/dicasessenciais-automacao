@@ -2043,5 +2043,12 @@
     "id": "marinada-para-chester",
     "quando": "2026-12-11T14:00:28.341935-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "mousse-de-coco",
+    "quando": "2026-12-11T15:15:30.090293-04:00",
+    "posicao": 7
   }
 ]
