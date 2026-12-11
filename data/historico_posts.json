@@ -2064,5 +2064,12 @@
     "id": "berinjela-assada",
     "quando": "2026-12-11T18:00:33.700401-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pudim-de-morango",
+    "quando": "2026-12-11T19:15:21.810200-04:00",
+    "posicao": 10
   }
 ]
