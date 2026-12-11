@@ -1992,5 +1992,12 @@
     "tipo": "bom_dia",
     "id": "🌅 Bom dia! Hoje vou mandar sugestões pra café, almoço, lanch",
     "quando": "2026-12-11T06:45:29.798789-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "doce-donzela",
+    "quando": "2026-12-11T07:15:23.661485-04:00",
+    "posicao": 1
   }
 ]
