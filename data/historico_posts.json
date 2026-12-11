@@ -2036,5 +2036,12 @@
     "id": "mungunza-de-milho-amarelo",
     "quando": "2026-12-11T12:45:28.929618-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "marinada-para-chester",
+    "quando": "2026-12-11T14:00:28.341935-04:00",
+    "posicao": 6
   }
 ]
