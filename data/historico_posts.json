@@ -2057,5 +2057,12 @@
     "id": "pave-de-limao-cremoso",
     "quando": "2026-12-11T16:30:28.424713-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "berinjela-assada",
+    "quando": "2026-12-11T18:00:33.700401-04:00",
+    "posicao": 9
   }
 ]
