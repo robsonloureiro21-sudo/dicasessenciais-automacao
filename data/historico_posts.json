@@ -1986,5 +1986,11 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "bom_dia",
+    "id": "🌅 Bom dia! Hoje vou mandar sugestões pra café, almoço, lanch",
+    "quando": "2026-12-11T06:45:29.798789-04:00"
   }
 ]
