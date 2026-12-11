@@ -2029,5 +2029,12 @@
     "id": "polenta-cremosa",
     "quando": "2026-12-11T11:15:27.761837-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "mungunza-de-milho-amarelo",
+    "quando": "2026-12-11T12:45:28.929618-04:00",
+    "posicao": 5
   }
 ]
