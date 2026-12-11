@@ -2006,5 +2006,14 @@
     "id": "pave-natalino-de-frutas",
     "quando": "2026-12-11T08:45:23.712277-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "bife-a-parmegiana-crocante",
+    "quando": "2026-12-11T09:20:33.335015-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
