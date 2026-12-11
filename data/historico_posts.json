@@ -1962,5 +1962,12 @@
     "id": "biscoito-caseiro",
     "quando": "2026-12-10T20:30:30.123622-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "lasanha-de-berinjela-low-carb",
+    "quando": "2026-12-10T21:45:26.257059-04:00",
+    "posicao": 12
   }
 ]
