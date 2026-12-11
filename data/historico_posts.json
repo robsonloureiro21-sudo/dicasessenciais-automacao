@@ -1955,5 +1955,12 @@
     "id": "moqueca-de-peixe",
     "quando": "2026-12-10T19:15:26.846746-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "biscoito-caseiro",
+    "quando": "2026-12-10T20:30:30.123622-04:00",
+    "posicao": 11
   }
 ]
