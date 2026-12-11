@@ -1999,5 +1999,12 @@
     "id": "doce-donzela",
     "quando": "2026-12-11T07:15:23.661485-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pave-natalino-de-frutas",
+    "quando": "2026-12-11T08:45:23.712277-04:00",
+    "posicao": 2
   }
 ]
