@@ -2050,5 +2050,12 @@
     "id": "mousse-de-coco",
     "quando": "2026-12-11T15:15:30.090293-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pave-de-limao-cremoso",
+    "quando": "2026-12-11T16:30:28.424713-04:00",
+    "posicao": 8
   }
 ]
