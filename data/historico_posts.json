@@ -2071,5 +2071,13 @@
     "id": "pudim-de-morango",
     "quando": "2026-12-11T19:15:21.810200-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "bolo-de-frutas",
+    "quando": "2026-12-11T19:17:58.721127-04:00",
+    "id_push": 8641,
+    "title": "Bolo de Frutas"
   }
 ]
