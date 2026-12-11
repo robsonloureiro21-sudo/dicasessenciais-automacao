@@ -1969,5 +1969,13 @@
     "id": "lasanha-de-berinjela-low-carb",
     "quando": "2026-12-10T21:45:26.257059-04:00",
     "posicao": 12
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "bolo-de-queijadinha",
+    "quando": "2026-12-11T02:10:29.761431-04:00",
+    "id_push": 8636,
+    "title": "Bolo de Queijadinha no Liquidificador"
   }
 ]
