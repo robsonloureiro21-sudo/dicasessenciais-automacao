@@ -2130,5 +2130,14 @@
     "id": "bolo-de-cenoura",
     "quando": "2026-12-12T08:45:24.712469-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "enroladinhos-de-carne-moida",
+    "quando": "2026-12-12T09:20:33.199666-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
