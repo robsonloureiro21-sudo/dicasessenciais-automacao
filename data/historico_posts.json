@@ -2110,5 +2110,11 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "bom_dia",
+    "id": "💛 Bom dia, meus amores! Que esse dia traga tudo de bom — e m",
+    "quando": "2026-12-12T06:45:25.205968-04:00"
   }
 ]
