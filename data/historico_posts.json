@@ -2079,5 +2079,12 @@
     "quando": "2026-12-11T19:17:58.721127-04:00",
     "id_push": 8641,
     "title": "Bolo de Frutas"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "farofa-de-abacaxi",
+    "quando": "2026-12-11T20:30:29.427455-04:00",
+    "posicao": 11
   }
 ]
