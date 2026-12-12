@@ -2093,5 +2093,13 @@
     "id": "curau-de-corte",
     "quando": "2026-12-11T21:45:29.402751-04:00",
     "posicao": 12
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "arroz-chines",
+    "quando": "2026-12-12T02:10:32.167650-04:00",
+    "id_push": 8659,
+    "title": "Arroz Chinês Delicioso"
   }
 ]
