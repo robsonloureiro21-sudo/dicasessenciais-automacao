@@ -2146,5 +2146,12 @@
     "id": "flan-de-baunilha",
     "quando": "2026-12-12T10:00:33.793702-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "marinada-para-chester",
+    "quando": "2026-12-12T11:15:26.541601-04:00",
+    "posicao": 4
   }
 ]
