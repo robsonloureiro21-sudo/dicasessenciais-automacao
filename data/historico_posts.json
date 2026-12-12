@@ -2139,5 +2139,12 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "flan-de-baunilha",
+    "quando": "2026-12-12T10:00:33.793702-04:00",
+    "posicao": 3
   }
 ]
