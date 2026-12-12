@@ -2101,5 +2101,14 @@
     "quando": "2026-12-12T02:10:32.167650-04:00",
     "id_push": 8659,
     "title": "Arroz Chinês Delicioso"
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "biscoito-de-maizena",
+    "quando": "2026-12-12T02:38:19.387045-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
