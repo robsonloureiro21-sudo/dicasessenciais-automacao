@@ -2196,5 +2196,12 @@
     "id": "delicia-cremosa-de-coco",
     "quando": "2026-12-12T18:00:33.960188-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "frango-assado-no-forno",
+    "quando": "2026-12-12T19:15:26.848430-04:00",
+    "posicao": 10
   }
 ]
