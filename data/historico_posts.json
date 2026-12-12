@@ -2123,5 +2123,12 @@
     "id": "lasanha-de-batata",
     "quando": "2026-12-12T07:15:27.346289-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-cenoura",
+    "quando": "2026-12-12T08:45:24.712469-04:00",
+    "posicao": 2
   }
 ]
