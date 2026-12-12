@@ -2167,5 +2167,12 @@
     "id": "pave-de-coco-com-brigadeiro",
     "quando": "2026-12-12T14:00:30.119230-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-algodao",
+    "quando": "2026-12-12T15:15:25.570073-04:00",
+    "posicao": 7
   }
 ]
