@@ -2189,5 +2189,12 @@
     "quando": "2026-12-12T17:58:54.380287-04:00",
     "id_push": 8664,
     "title": "Brownie na frigideira fácil"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "delicia-cremosa-de-coco",
+    "quando": "2026-12-12T18:00:33.960188-04:00",
+    "posicao": 9
   }
 ]
