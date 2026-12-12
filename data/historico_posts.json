@@ -2153,5 +2153,12 @@
     "id": "marinada-para-chester",
     "quando": "2026-12-12T11:15:26.541601-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pizza-zero-carboidrato",
+    "quando": "2026-12-12T12:45:28.445880-04:00",
+    "posicao": 5
   }
 ]
