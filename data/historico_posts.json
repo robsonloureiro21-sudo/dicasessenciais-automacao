@@ -2086,5 +2086,12 @@
     "id": "farofa-de-abacaxi",
     "quando": "2026-12-11T20:30:29.427455-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "curau-de-corte",
+    "quando": "2026-12-11T21:45:29.402751-04:00",
+    "posicao": 12
   }
 ]
