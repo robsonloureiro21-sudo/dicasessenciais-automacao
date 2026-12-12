@@ -2116,5 +2116,12 @@
     "tipo": "bom_dia",
     "id": "💛 Bom dia, meus amores! Que esse dia traga tudo de bom — e m",
     "quando": "2026-12-12T06:45:25.205968-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "lasanha-de-batata",
+    "quando": "2026-12-12T07:15:27.346289-04:00",
+    "posicao": 1
   }
 ]
