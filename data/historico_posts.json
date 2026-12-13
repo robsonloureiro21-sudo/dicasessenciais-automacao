@@ -2254,5 +2254,14 @@
     "id": "escondidinho-de-mandioca",
     "quando": "2026-12-13T09:00:33.810856-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "cocada-cremosa",
+    "quando": "2026-12-13T09:20:34.054693-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
