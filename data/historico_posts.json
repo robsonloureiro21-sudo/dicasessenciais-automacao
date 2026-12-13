@@ -2203,5 +2203,12 @@
     "id": "frango-assado-no-forno",
     "quando": "2026-12-12T19:15:26.848430-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "frango-assado-no-forno",
+    "quando": "2026-12-12T20:30:30.285561-04:00",
+    "posicao": 11
   }
 ]
