@@ -2217,5 +2217,14 @@
     "id": "costelao-na-cebola",
     "quando": "2026-12-12T21:45:25.902610-04:00",
     "posicao": 12
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "torta-de-abobrinha",
+    "quando": "2026-12-13T01:18:01.636719-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
