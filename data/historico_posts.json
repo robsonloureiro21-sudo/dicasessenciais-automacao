@@ -2298,5 +2298,12 @@
     "id": "croquete-de-carne-moida",
     "quando": "2026-12-13T15:15:26.480894-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "mochi-de-maracuja",
+    "quando": "2026-12-13T16:45:24.808879-04:00",
+    "posicao": 8
   }
 ]
