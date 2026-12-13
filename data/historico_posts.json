@@ -2277,5 +2277,12 @@
     "id": "rosca-de-padaria",
     "quando": "2026-12-13T11:15:22.395913-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pera-com-gorgonzola",
+    "quando": "2026-12-13T12:45:25.922639-04:00",
+    "posicao": 5
   }
 ]
