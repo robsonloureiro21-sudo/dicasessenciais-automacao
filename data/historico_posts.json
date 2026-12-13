@@ -2263,5 +2263,12 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "canjica-com-calabresa",
+    "quando": "2026-12-13T10:00:32.515803-04:00",
+    "posicao": 3
   }
 ]
