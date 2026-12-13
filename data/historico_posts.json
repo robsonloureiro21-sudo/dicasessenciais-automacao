@@ -2313,5 +2313,12 @@
     "quando": "2026-12-13T17:21:05.020579-04:00",
     "id_push": 8686,
     "title": "Pudim de Padaria"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "cuca-royal",
+    "quando": "2026-12-13T18:00:26.464700-04:00",
+    "posicao": 9
   }
 ]
