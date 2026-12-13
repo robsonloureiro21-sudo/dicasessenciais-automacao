@@ -2240,5 +2240,12 @@
     "tipo": "bom_dia",
     "id": "🌻 Bom dia! Cozinhar é terapia, e eu preparei umas receitas p",
     "quando": "2026-12-13T06:45:26.407703-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pave-de-baunilha",
+    "quando": "2026-12-13T07:30:37.135450-04:00",
+    "posicao": 1
   }
 ]
