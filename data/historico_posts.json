@@ -2234,5 +2234,11 @@
     "quando": "2026-12-13T02:10:29.677752-04:00",
     "id_push": 8682,
     "title": "Salgado Bomba Delicioso"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "bom_dia",
+    "id": "🌻 Bom dia! Cozinhar é terapia, e eu preparei umas receitas p",
+    "quando": "2026-12-13T06:45:26.407703-04:00"
   }
 ]
