@@ -2270,5 +2270,12 @@
     "id": "canjica-com-calabresa",
     "quando": "2026-12-13T10:00:32.515803-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "rosca-de-padaria",
+    "quando": "2026-12-13T11:15:22.395913-04:00",
+    "posicao": 4
   }
 ]
