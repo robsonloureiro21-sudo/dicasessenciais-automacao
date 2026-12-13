@@ -2247,5 +2247,12 @@
     "id": "pave-de-baunilha",
     "quando": "2026-12-13T07:30:37.135450-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "escondidinho-de-mandioca",
+    "quando": "2026-12-13T09:00:33.810856-04:00",
+    "posicao": 2
   }
 ]
