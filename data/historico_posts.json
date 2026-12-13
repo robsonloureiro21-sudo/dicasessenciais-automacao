@@ -2210,5 +2210,12 @@
     "id": "frango-assado-no-forno",
     "quando": "2026-12-12T20:30:30.285561-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "costelao-na-cebola",
+    "quando": "2026-12-12T21:45:25.902610-04:00",
+    "posicao": 12
   }
 ]
