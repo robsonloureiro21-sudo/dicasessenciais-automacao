@@ -2387,5 +2387,12 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pudim-de-morango",
+    "quando": "2026-12-14T09:54:41.811148-04:00",
+    "posicao": 3
   }
 ]
