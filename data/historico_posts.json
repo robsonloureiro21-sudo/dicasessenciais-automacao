@@ -2378,5 +2378,14 @@
     "id": "arroz-ao-leite-cremoso",
     "quando": "2026-12-14T08:45:22.477750-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "cigarrete-de-queijo",
+    "quando": "2026-12-14T09:20:33.947309-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
