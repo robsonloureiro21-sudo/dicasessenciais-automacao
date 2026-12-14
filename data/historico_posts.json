@@ -2436,5 +2436,12 @@
     "id": "shake-de-manga",
     "quando": "2026-12-14T18:45:31.072528-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "mousse-de-coco",
+    "quando": "2026-12-14T19:15:27.725523-04:00",
+    "posicao": 10
   }
 ]
