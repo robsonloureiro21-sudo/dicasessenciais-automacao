@@ -2408,5 +2408,12 @@
     "id": "pudim-de-maracuja",
     "quando": "2026-12-14T12:45:24.148934-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "massa-podre",
+    "quando": "2026-12-14T14:15:28.461197-04:00",
+    "posicao": 6
   }
 ]
