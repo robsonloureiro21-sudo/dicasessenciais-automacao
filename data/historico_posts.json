@@ -2415,5 +2415,12 @@
     "id": "massa-podre",
     "quando": "2026-12-14T14:15:28.461197-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "selinho-de-marido-2",
+    "quando": "2026-12-14T15:45:31.735841-04:00",
+    "posicao": 7
   }
 ]
