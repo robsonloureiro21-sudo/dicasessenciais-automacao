@@ -2350,5 +2350,13 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "enroladinhos-de-carne-moida",
+    "quando": "2026-12-14T02:10:35.390745-04:00",
+    "id_push": 8705,
+    "title": "Enroladinhos de Carne Moída"
   }
 ]
