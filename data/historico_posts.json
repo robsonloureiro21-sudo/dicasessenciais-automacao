@@ -2334,5 +2334,12 @@
     "id": "brigadeiro-de-maracuja",
     "quando": "2026-12-13T20:30:31.372936-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "salada-de-maionese",
+    "quando": "2026-12-13T21:45:24.835773-04:00",
+    "posicao": 12
   }
 ]
