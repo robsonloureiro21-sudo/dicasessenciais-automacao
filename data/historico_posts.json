@@ -2401,5 +2401,12 @@
     "id": "pao-doce-caseiro",
     "quando": "2026-12-14T11:15:26.971808-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pudim-de-maracuja",
+    "quando": "2026-12-14T12:45:24.148934-04:00",
+    "posicao": 5
   }
 ]
