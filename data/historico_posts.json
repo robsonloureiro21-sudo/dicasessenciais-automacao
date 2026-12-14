@@ -2341,5 +2341,14 @@
     "id": "salada-de-maionese",
     "quando": "2026-12-13T21:45:24.835773-04:00",
     "posicao": 12
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "torta-folhada-de-queijo",
+    "quando": "2026-12-14T00:28:48.706018-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
