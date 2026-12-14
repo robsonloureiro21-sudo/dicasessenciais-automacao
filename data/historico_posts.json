@@ -2394,5 +2394,12 @@
     "id": "pudim-de-morango",
     "quando": "2026-12-14T09:54:41.811148-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pao-doce-caseiro",
+    "quando": "2026-12-14T11:15:26.971808-04:00",
+    "posicao": 4
   }
 ]
