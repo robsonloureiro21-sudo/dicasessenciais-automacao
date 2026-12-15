@@ -2495,5 +2495,12 @@
     "id": "bolo-de-cenoura",
     "quando": "2026-12-15T07:45:27.505580-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "torta-de-abobrinha",
+    "quando": "2026-12-15T08:45:35.591506-04:00",
+    "posicao": 2
   }
 ]
