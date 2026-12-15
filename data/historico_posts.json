@@ -2560,5 +2560,12 @@
     "id": "delicia-cremosa-de-coco",
     "quando": "2026-12-15T18:00:29.006095-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "batata-crocante-na-airfryer",
+    "quando": "2026-12-15T19:15:23.061900-04:00",
+    "posicao": 10
   }
 ]
