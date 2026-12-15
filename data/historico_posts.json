@@ -2539,5 +2539,12 @@
     "id": "macarrao-com-linguicas",
     "quando": "2026-12-15T14:15:30.159509-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "croquete-de-carne-moida",
+    "quando": "2026-12-15T15:28:23.842988-04:00",
+    "posicao": 7
   }
 ]
