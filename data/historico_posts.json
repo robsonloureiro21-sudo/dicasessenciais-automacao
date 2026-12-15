@@ -2458,5 +2458,12 @@
     "quando": "2026-12-14T21:24:17.450171-04:00",
     "id_push": 8740,
     "title": "Bolo de Mandioca"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "chips-de-banana",
+    "quando": "2026-12-14T21:45:25.053118-04:00",
+    "posicao": 12
   }
 ]
