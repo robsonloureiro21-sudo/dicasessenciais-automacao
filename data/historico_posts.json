@@ -2511,5 +2511,12 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "frango-crocante-com-alho",
+    "quando": "2026-12-15T10:00:42.596144-04:00",
+    "posicao": 3
   }
 ]
