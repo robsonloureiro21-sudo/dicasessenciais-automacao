@@ -2488,5 +2488,12 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-cenoura",
+    "quando": "2026-12-15T07:45:27.505580-04:00",
+    "posicao": 1
   }
 ]
