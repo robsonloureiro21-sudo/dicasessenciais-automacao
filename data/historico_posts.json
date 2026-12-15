@@ -2518,5 +2518,12 @@
     "id": "frango-crocante-com-alho",
     "quando": "2026-12-15T10:00:42.596144-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "mungunza-de-milho-amarelo",
+    "quando": "2026-12-15T11:15:29.046318-04:00",
+    "posicao": 4
   }
 ]
