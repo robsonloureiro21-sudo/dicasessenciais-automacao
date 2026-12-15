@@ -2465,5 +2465,13 @@
     "id": "chips-de-banana",
     "quando": "2026-12-14T21:45:25.053118-04:00",
     "posicao": 12
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "queijo-coalho",
+    "quando": "2026-12-15T02:10:35.484174-04:00",
+    "id_push": 8757,
+    "title": "Queijo Coalho com Mel e Tomilho"
   }
 ]
