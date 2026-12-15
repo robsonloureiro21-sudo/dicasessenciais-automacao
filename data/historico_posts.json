@@ -2450,5 +2450,13 @@
     "id": "macarrao-com-creme-de-batata",
     "quando": "2026-12-14T20:30:36.266371-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "bolo-de-mandioca",
+    "quando": "2026-12-14T21:24:17.450171-04:00",
+    "id_push": 8740,
+    "title": "Bolo de Mandioca"
   }
 ]
