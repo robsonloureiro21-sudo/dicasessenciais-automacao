@@ -2553,5 +2553,12 @@
     "id": "sopa-de-legumes-com-carne",
     "quando": "2026-12-15T16:30:33.543383-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "delicia-cremosa-de-coco",
+    "quando": "2026-12-15T18:00:29.006095-04:00",
+    "posicao": 9
   }
 ]
