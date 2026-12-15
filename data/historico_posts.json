@@ -2479,5 +2479,14 @@
     "tipo": "bom_dia",
     "id": "☀️ Bom dia, meus queridos! Que esse dia seja cheio de coisa ",
     "quando": "2026-12-15T06:45:30.133753-04:00"
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "pave-de-limao-cremoso",
+    "quando": "2026-12-15T06:55:00.236830-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
