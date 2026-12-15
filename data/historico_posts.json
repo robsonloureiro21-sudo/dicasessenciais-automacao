@@ -2443,5 +2443,12 @@
     "id": "mousse-de-coco",
     "quando": "2026-12-14T19:15:27.725523-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "macarrao-com-creme-de-batata",
+    "quando": "2026-12-14T20:30:36.266371-04:00",
+    "posicao": 11
   }
 ]
