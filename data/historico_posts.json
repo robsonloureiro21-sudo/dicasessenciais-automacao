@@ -2574,5 +2574,12 @@
     "id": "brownie-na-frigideira-facil",
     "quando": "2026-12-15T20:30:26.201929-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "leite-de-passaro",
+    "quando": "2026-12-15T21:45:48.957512-04:00",
+    "posicao": 12
   }
 ]
