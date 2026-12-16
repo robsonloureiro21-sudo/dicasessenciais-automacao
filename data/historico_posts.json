@@ -2612,5 +2612,12 @@
     "tipo": "bom_dia",
     "id": "☕ Bom dia! Já tô na cozinha, planejando as receitas pra hoje",
     "quando": "2026-12-16T06:45:22.784596-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "sagu-com-frutas",
+    "quando": "2026-12-16T07:41:47.143097-04:00",
+    "posicao": 1
   }
 ]
