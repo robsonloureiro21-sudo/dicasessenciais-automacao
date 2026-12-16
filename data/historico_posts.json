@@ -2626,5 +2626,12 @@
     "id": "arroz-a-grega",
     "quando": "2026-12-16T08:45:23.740079-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "marinada-para-chester",
+    "quando": "2026-12-16T10:00:38.649079-04:00",
+    "posicao": 3
   }
 ]
