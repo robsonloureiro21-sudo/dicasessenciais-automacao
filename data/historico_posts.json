@@ -2633,5 +2633,12 @@
     "id": "marinada-para-chester",
     "quando": "2026-12-16T10:00:38.649079-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "almondegas-de-frango",
+    "quando": "2026-12-16T11:15:26.268392-04:00",
+    "posicao": 4
   }
 ]
