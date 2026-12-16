@@ -2567,5 +2567,12 @@
     "id": "batata-crocante-na-airfryer",
     "quando": "2026-12-15T19:15:23.061900-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "brownie-na-frigideira-facil",
+    "quando": "2026-12-15T20:30:26.201929-04:00",
+    "posicao": 11
   }
 ]
