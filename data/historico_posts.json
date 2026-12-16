@@ -2676,5 +2676,14 @@
     "id": "arroz-de-forno-cremoso",
     "quando": "2026-12-16T16:30:33.460940-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "abobora-com-carne-de-panela",
+    "quando": "2026-12-16T17:51:24.365230-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
