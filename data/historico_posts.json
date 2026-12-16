@@ -2662,5 +2662,12 @@
     "id": "queijo-coalho",
     "quando": "2026-12-16T14:00:32.438293-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "torta-de-ricota",
+    "quando": "2026-12-16T15:15:24.221186-04:00",
+    "posicao": 7
   }
 ]
