@@ -2606,5 +2606,11 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "bom_dia",
+    "id": "☕ Bom dia! Já tô na cozinha, planejando as receitas pra hoje",
+    "quando": "2026-12-16T06:45:22.784596-04:00"
   }
 ]
