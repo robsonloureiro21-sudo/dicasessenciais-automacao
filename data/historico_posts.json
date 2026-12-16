@@ -2640,5 +2640,12 @@
     "id": "almondegas-de-frango",
     "quando": "2026-12-16T11:15:26.268392-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "torta-prestigio-dos-deuses",
+    "quando": "2026-12-16T13:00:39.154167-04:00",
+    "posicao": 5
   }
 ]
