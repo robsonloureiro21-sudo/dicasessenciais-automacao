@@ -2655,5 +2655,12 @@
     "quando": "2026-12-16T13:03:08.196603-04:00",
     "id_push": 8815,
     "title": "Enroladinho de Salsicha com Massa de Pastel"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "queijo-coalho",
+    "quando": "2026-12-16T14:00:32.438293-04:00",
+    "posicao": 6
   }
 ]
