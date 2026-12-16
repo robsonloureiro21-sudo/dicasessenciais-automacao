@@ -2619,5 +2619,12 @@
     "id": "sagu-com-frutas",
     "quando": "2026-12-16T07:41:47.143097-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "arroz-a-grega",
+    "quando": "2026-12-16T08:45:23.740079-04:00",
+    "posicao": 2
   }
 ]
