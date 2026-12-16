@@ -2647,5 +2647,13 @@
     "id": "torta-prestigio-dos-deuses",
     "quando": "2026-12-16T13:00:39.154167-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "enroladinho-de-salsicha",
+    "quando": "2026-12-16T13:03:08.196603-04:00",
+    "id_push": 8815,
+    "title": "Enroladinho de Salsicha com Massa de Pastel"
   }
 ]
