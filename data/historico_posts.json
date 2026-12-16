@@ -2589,5 +2589,13 @@
     "quando": "2026-12-15T22:13:06.588937-04:00",
     "id_push": 8797,
     "title": "Bolo de Chocolate Cremoso"
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "farofa-de-couve",
+    "quando": "2026-12-16T02:10:37.422867-04:00",
+    "id_push": 8814,
+    "title": "Farofa de Couve saborosa e fácil"
   }
 ]
