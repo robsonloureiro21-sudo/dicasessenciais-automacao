@@ -2692,5 +2692,12 @@
     "id": "lombo-de-porco-assado",
     "quando": "2026-12-16T18:00:27.981356-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "massa-de-panqueca-sem-farinha",
+    "quando": "2026-12-16T19:15:26.374050-04:00",
+    "posicao": 10
   }
 ]
