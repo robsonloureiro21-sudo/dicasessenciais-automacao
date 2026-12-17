@@ -2727,5 +2727,12 @@
     "tipo": "bom_dia",
     "id": "🌻 Bom dia, gente linda! Hoje é dia de cozinhar com carinho. ",
     "quando": "2026-12-17T06:45:24.372853-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-frutas",
+    "quando": "2026-12-17T07:15:27.578638-04:00",
+    "posicao": 1
   }
 ]
