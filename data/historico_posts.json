@@ -2713,5 +2713,13 @@
     "id": "bolo-cremoso-de-milho",
     "quando": "2026-12-16T22:00:30.837913-04:00",
     "posicao": 12
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "pao-lingua-de-sogra",
+    "quando": "2026-12-17T02:10:31.147487-04:00",
+    "id_push": 8834,
+    "title": "Pão Língua de Sogra fofinho e recheado"
   }
 ]
