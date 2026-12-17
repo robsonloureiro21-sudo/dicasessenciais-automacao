@@ -2765,5 +2765,12 @@
     "id": "bolo-de-laranja-cremoso",
     "quando": "2026-12-17T10:15:26.450087-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "file-mignon-ao-molho-madeira",
+    "quando": "2026-12-17T11:15:29.813628-04:00",
+    "posicao": 4
   }
 ]
