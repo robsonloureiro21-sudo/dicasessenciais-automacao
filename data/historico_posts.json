@@ -2772,5 +2772,12 @@
     "id": "file-mignon-ao-molho-madeira",
     "quando": "2026-12-17T11:15:29.813628-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "overnight-de-aveia",
+    "quando": "2026-12-17T12:45:33.839095-04:00",
+    "posicao": 5
   }
 ]
