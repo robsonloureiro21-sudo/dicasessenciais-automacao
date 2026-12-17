@@ -2809,5 +2809,12 @@
     "id": "macarrao-com-creme-de-batata",
     "quando": "2026-12-17T16:30:39.450552-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "torta-de-ricota",
+    "quando": "2026-12-17T18:15:33.965380-04:00",
+    "posicao": 9
   }
 ]
