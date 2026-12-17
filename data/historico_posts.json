@@ -2779,5 +2779,12 @@
     "id": "overnight-de-aveia",
     "quando": "2026-12-17T12:45:33.839095-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "sorvetao-de-leite",
+    "quando": "2026-12-17T14:00:30.748998-04:00",
+    "posicao": 6
   }
 ]
