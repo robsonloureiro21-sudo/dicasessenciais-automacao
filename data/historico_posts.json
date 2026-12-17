@@ -2706,5 +2706,12 @@
     "id": "pave-de-coco-com-brigadeiro",
     "quando": "2026-12-16T20:30:29.917383-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-cremoso-de-milho",
+    "quando": "2026-12-16T22:00:30.837913-04:00",
+    "posicao": 12
   }
 ]
