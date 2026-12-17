@@ -2795,5 +2795,12 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pimentao-recheado",
+    "quando": "2026-12-17T15:15:36.165343-04:00",
+    "posicao": 7
   }
 ]
