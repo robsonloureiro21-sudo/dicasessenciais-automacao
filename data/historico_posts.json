@@ -2786,5 +2786,14 @@
     "id": "sorvetao-de-leite",
     "quando": "2026-12-17T14:00:30.748998-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "torta-basca",
+    "quando": "2026-12-17T14:31:07.892290-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
