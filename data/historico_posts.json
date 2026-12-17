@@ -2758,5 +2758,12 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-laranja-cremoso",
+    "quando": "2026-12-17T10:15:26.450087-04:00",
+    "posicao": 3
   }
 ]
