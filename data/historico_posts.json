@@ -2699,5 +2699,12 @@
     "id": "massa-de-panqueca-sem-farinha",
     "quando": "2026-12-16T19:15:26.374050-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pave-de-coco-com-brigadeiro",
+    "quando": "2026-12-16T20:30:29.917383-04:00",
+    "posicao": 11
   }
 ]
