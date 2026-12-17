@@ -2749,5 +2749,14 @@
     "quando": "2026-12-17T08:51:31.250981-04:00",
     "id_push": 8835,
     "title": "Risoto de Filé Mignon com Gorgonzola e Brie"
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "bolo-baeta",
+    "quando": "2026-12-17T09:20:32.958537-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
