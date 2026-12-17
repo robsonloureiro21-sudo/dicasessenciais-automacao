@@ -2734,5 +2734,12 @@
     "id": "bolo-de-frutas",
     "quando": "2026-12-17T07:15:27.578638-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pao-caseiro-fofinho",
+    "quando": "2026-12-17T08:45:24.409621-04:00",
+    "posicao": 2
   }
 ]
