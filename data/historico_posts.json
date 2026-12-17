@@ -2741,5 +2741,13 @@
     "id": "pao-caseiro-fofinho",
     "quando": "2026-12-17T08:45:24.409621-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "risoto-de-file-mignon",
+    "quando": "2026-12-17T08:51:31.250981-04:00",
+    "id_push": 8835,
+    "title": "Risoto de Filé Mignon com Gorgonzola e Brie"
   }
 ]
