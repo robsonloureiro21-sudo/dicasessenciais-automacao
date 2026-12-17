@@ -2802,5 +2802,12 @@
     "id": "pimentao-recheado",
     "quando": "2026-12-17T15:15:36.165343-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "macarrao-com-creme-de-batata",
+    "quando": "2026-12-17T16:30:39.450552-04:00",
+    "posicao": 8
   }
 ]
