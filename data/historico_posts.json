@@ -2902,5 +2902,14 @@
     "id": "cuscuz-de-frigideira",
     "quando": "2026-12-18T14:00:42.950074-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "sopinha-para-bebes",
+    "quando": "2026-12-18T14:13:27.532827-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
