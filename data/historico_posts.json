@@ -2932,5 +2932,12 @@
     "id": "farofa-de-couve",
     "quando": "2026-12-18T18:00:52.468714-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "mousse-de-maracuja-low-carb",
+    "quando": "2026-12-18T19:15:35.750885-04:00",
+    "posicao": 10
   }
 ]
