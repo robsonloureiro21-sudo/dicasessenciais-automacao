@@ -2851,5 +2851,12 @@
     "tipo": "bom_dia",
     "id": "☀️ Bom dia! Se cozinhar é um ato de amor, quem vocês estão a",
     "quando": "2026-12-18T06:45:32.327868-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "batata-crocante-na-airfryer",
+    "quando": "2026-12-18T07:30:45.795815-04:00",
+    "posicao": 1
   }
 ]
