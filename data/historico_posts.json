@@ -2858,5 +2858,12 @@
     "id": "batata-crocante-na-airfryer",
     "quando": "2026-12-18T07:30:45.795815-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pera-com-gorgonzola",
+    "quando": "2026-12-18T08:45:34.034626-04:00",
+    "posicao": 2
   }
 ]
