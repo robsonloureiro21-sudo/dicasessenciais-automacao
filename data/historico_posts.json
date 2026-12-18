@@ -2837,5 +2837,13 @@
     "id": "bolo-de-puba",
     "quando": "2026-12-17T21:45:25.592867-04:00",
     "posicao": 12
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "pudim-de-morango",
+    "quando": "2026-12-18T02:10:37.036261-04:00",
+    "id_push": 8912,
+    "title": "Pudim de Morango com Calda"
   }
 ]
