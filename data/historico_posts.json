@@ -2918,5 +2918,12 @@
     "id": "cuscuz-de-frigideira",
     "quando": "2026-12-18T15:30:38.892805-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-coco-gelado",
+    "quando": "2026-12-18T16:38:54.722446-04:00",
+    "posicao": 8
   }
 ]
