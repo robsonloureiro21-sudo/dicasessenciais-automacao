@@ -2925,5 +2925,12 @@
     "id": "bolo-de-coco-gelado",
     "quando": "2026-12-18T16:38:54.722446-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "farofa-de-couve",
+    "quando": "2026-12-18T18:00:52.468714-04:00",
+    "posicao": 9
   }
 ]
