@@ -2823,5 +2823,12 @@
     "id": "costela-suina",
     "quando": "2026-12-17T19:15:28.743697-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-milho-cremoso",
+    "quando": "2026-12-17T20:45:33.541325-04:00",
+    "posicao": 11
   }
 ]
