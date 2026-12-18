@@ -2911,5 +2911,12 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "cuscuz-de-frigideira",
+    "quando": "2026-12-18T15:30:38.892805-04:00",
+    "posicao": 7
   }
 ]
