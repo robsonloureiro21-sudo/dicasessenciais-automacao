@@ -3056,5 +3056,12 @@
     "id": "croquete-de-carne-moida",
     "quando": "2026-12-19T18:00:30.800269-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "espetinho-de-frango",
+    "quando": "2026-12-19T19:15:33.539736-04:00",
+    "posicao": 10
   }
 ]
