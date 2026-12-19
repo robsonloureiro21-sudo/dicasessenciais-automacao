@@ -2939,5 +2939,12 @@
     "id": "mousse-de-maracuja-low-carb",
     "quando": "2026-12-18T19:15:35.750885-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "sopinha-para-bebes",
+    "quando": "2026-12-18T20:30:33.198794-04:00",
+    "posicao": 11
   }
 ]
