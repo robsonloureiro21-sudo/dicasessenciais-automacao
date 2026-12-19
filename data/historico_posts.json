@@ -2953,5 +2953,13 @@
     "id": "massa-de-panqueca-sem-farinha",
     "quando": "2026-12-18T21:45:32.709224-04:00",
     "posicao": 12
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "bolo-simples-de-abacaxi",
+    "quando": "2026-12-19T02:10:38.605942-04:00",
+    "id_push": 8957,
+    "title": "Bolo Simples de Abacaxi fofinho e caramelizado"
   }
 ]
