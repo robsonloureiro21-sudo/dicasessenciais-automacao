@@ -3042,5 +3042,12 @@
     "id": "bolinho-de-leite",
     "quando": "2026-12-19T15:15:29.255442-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pao-de-lo",
+    "quando": "2026-12-19T16:30:36.518886-04:00",
+    "posicao": 8
   }
 ]
