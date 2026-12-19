@@ -3019,5 +3019,14 @@
     "id": "frango-boca-de-forno",
     "quando": "2026-12-19T12:45:35.809038-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "enroladinho-de-salsicha",
+    "quando": "2026-12-19T13:43:59.512460-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
