@@ -2998,5 +2998,12 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "camaroada-nordestina",
+    "quando": "2026-12-19T10:00:35.451019-04:00",
+    "posicao": 3
   }
 ]
