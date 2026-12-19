@@ -3005,5 +3005,12 @@
     "id": "camaroada-nordestina",
     "quando": "2026-12-19T10:00:35.451019-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-iogurte",
+    "quando": "2026-12-19T11:15:31.601702-04:00",
+    "posicao": 4
   }
 ]
