@@ -3049,5 +3049,12 @@
     "id": "pao-de-lo",
     "quando": "2026-12-19T16:30:36.518886-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "croquete-de-carne-moida",
+    "quando": "2026-12-19T18:00:30.800269-04:00",
+    "posicao": 9
   }
 ]
