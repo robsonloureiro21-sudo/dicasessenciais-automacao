@@ -3035,5 +3035,12 @@
     "id": "sopa-de-mocoto-facil",
     "quando": "2026-12-19T14:00:39.521921-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolinho-de-leite",
+    "quando": "2026-12-19T15:15:29.255442-04:00",
+    "posicao": 7
   }
 ]
