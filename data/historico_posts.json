@@ -2967,5 +2967,12 @@
     "tipo": "bom_dia",
     "id": "🥐 Bom dia! Começar o dia com uma receita boa é meio caminho ",
     "quando": "2026-12-19T06:45:36.233854-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "farofa-de-abacaxi",
+    "quando": "2026-12-19T07:15:27.935503-04:00",
+    "posicao": 1
   }
 ]
