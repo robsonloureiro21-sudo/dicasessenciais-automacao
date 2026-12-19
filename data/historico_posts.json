@@ -2982,5 +2982,12 @@
     "quando": "2026-12-19T07:54:17.016143-04:00",
     "id_push": 8958,
     "title": "Surpreenda a Família com Estes Irresistíveis…"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "doce-donzela",
+    "quando": "2026-12-19T08:45:31.648735-04:00",
+    "posicao": 2
   }
 ]
