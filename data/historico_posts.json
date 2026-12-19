@@ -2946,5 +2946,12 @@
     "id": "sopinha-para-bebes",
     "quando": "2026-12-18T20:30:33.198794-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "massa-de-panqueca-sem-farinha",
+    "quando": "2026-12-18T21:45:32.709224-04:00",
+    "posicao": 12
   }
 ]
