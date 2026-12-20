@@ -3114,5 +3114,12 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "cha-de-folhas",
+    "quando": "2026-12-20T10:00:35.027007-04:00",
+    "posicao": 3
   }
 ]
