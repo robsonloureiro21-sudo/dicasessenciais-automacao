@@ -3135,5 +3135,14 @@
     "id": "crepioca-banoffe",
     "quando": "2026-12-20T12:45:31.168153-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "frango-boca-de-forno",
+    "quando": "2026-12-20T13:51:33.293634-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
