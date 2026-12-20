@@ -3121,5 +3121,12 @@
     "id": "cha-de-folhas",
     "quando": "2026-12-20T10:00:35.027007-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pao-de-queijo-de-frigideira",
+    "quando": "2026-12-20T11:15:29.357637-04:00",
+    "posicao": 4
   }
 ]
