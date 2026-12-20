@@ -3128,5 +3128,12 @@
     "id": "pao-de-queijo-de-frigideira",
     "quando": "2026-12-20T11:15:29.357637-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "crepioca-banoffe",
+    "quando": "2026-12-20T12:45:31.168153-04:00",
+    "posicao": 5
   }
 ]
