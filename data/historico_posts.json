@@ -3070,5 +3070,12 @@
     "id": "panetone-caseiro",
     "quando": "2026-12-19T20:30:38.952289-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "risoto-de-file-mignon",
+    "quando": "2026-12-19T21:45:35.896907-04:00",
+    "posicao": 12
   }
 ]
