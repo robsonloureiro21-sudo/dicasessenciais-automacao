@@ -3077,5 +3077,13 @@
     "id": "risoto-de-file-mignon",
     "quando": "2026-12-19T21:45:35.896907-04:00",
     "posicao": 12
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "batata-crocante-na-airfryer",
+    "quando": "2026-12-20T02:10:31.809309-04:00",
+    "id_push": 8979,
+    "title": "Batata Crocante na Airfryer"
   }
 ]
