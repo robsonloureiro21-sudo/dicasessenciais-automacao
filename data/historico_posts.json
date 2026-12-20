@@ -3172,5 +3172,12 @@
     "id": "peixe-a-delicia",
     "quando": "2026-12-20T18:00:36.168418-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pacoca-caseira",
+    "quando": "2026-12-20T19:15:33.185463-04:00",
+    "posicao": 10
   }
 ]
