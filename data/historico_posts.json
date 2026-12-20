@@ -3151,5 +3151,12 @@
     "id": "feijao-com-maxixe",
     "quando": "2026-12-20T14:00:38.510795-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "brownie-na-frigideira-facil",
+    "quando": "2026-12-20T15:15:32.213797-04:00",
+    "posicao": 7
   }
 ]
