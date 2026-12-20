@@ -3158,5 +3158,12 @@
     "id": "brownie-na-frigideira-facil",
     "quando": "2026-12-20T15:15:32.213797-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "gratinado-de-queijo-cottage",
+    "quando": "2026-12-20T16:30:29.538157-04:00",
+    "posicao": 8
   }
 ]
