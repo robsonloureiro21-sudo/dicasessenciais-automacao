@@ -3063,5 +3063,12 @@
     "id": "espetinho-de-frango",
     "quando": "2026-12-19T19:15:33.539736-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "panetone-caseiro",
+    "quando": "2026-12-19T20:30:38.952289-04:00",
+    "posicao": 11
   }
 ]
