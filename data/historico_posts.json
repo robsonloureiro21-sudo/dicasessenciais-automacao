@@ -3165,5 +3165,12 @@
     "id": "gratinado-de-queijo-cottage",
     "quando": "2026-12-20T16:30:29.538157-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "peixe-a-delicia",
+    "quando": "2026-12-20T18:00:36.168418-04:00",
+    "posicao": 9
   }
 ]
