@@ -3098,5 +3098,12 @@
     "id": "bolo-de-cenoura-com-cobertura-de-brigadeiro",
     "quando": "2026-12-20T07:30:34.896226-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-limao-cremoso",
+    "quando": "2026-12-20T08:45:29.157399-04:00",
+    "posicao": 2
   }
 ]
