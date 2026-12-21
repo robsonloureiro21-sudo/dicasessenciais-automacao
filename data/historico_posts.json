@@ -3237,5 +3237,13 @@
     "id": "pao-doce-caseiro",
     "quando": "2026-12-21T10:00:35.596165-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "bolo-de-kefir",
+    "quando": "2026-12-21T10:56:59.920360-04:00",
+    "id_push": 9005,
+    "title": "Bolo de Kefir com Maçãs fofinho e úmido"
   }
 ]
