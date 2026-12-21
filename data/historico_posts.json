@@ -3252,5 +3252,12 @@
     "id": "bolo-de-abacaxi-com-merengue",
     "quando": "2026-12-21T11:15:33.563651-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-arroz",
+    "quando": "2026-12-21T12:45:28.485202-04:00",
+    "posicao": 5
   }
 ]
