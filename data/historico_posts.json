@@ -3221,5 +3221,14 @@
     "id": "bolo-cremoso-de-milho",
     "quando": "2026-12-21T08:45:33.806346-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "cha-de-folhas",
+    "quando": "2026-12-21T09:20:43.220127-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
