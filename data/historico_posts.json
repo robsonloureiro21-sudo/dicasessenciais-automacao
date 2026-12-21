@@ -3230,5 +3230,12 @@
     "imagem": "receita.jpg",
     "modo": "assistente",
     "fallback": "og_image"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pao-doce-caseiro",
+    "quando": "2026-12-21T10:00:35.596165-04:00",
+    "posicao": 3
   }
 ]
