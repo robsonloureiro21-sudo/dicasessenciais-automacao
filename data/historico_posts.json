@@ -3280,5 +3280,14 @@
     "id": "pave-de-limao-cremoso",
     "quando": "2026-12-21T16:45:33.841140-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "bolo-cha-de-canela",
+    "quando": "2026-12-21T17:44:42.277571-04:00",
+    "imagem": "receita.jpg",
+    "modo": "assistente",
+    "fallback": "og_image"
   }
 ]
