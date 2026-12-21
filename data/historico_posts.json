@@ -3207,5 +3207,12 @@
     "tipo": "bom_dia",
     "id": "🌞 Bom dia! Um dia de cada vez, uma receita de cada vez. Qual",
     "quando": "2026-12-21T06:45:32.139408-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-cenoura-com-milho",
+    "quando": "2026-12-21T07:15:35.429269-04:00",
+    "posicao": 1
   }
 ]
