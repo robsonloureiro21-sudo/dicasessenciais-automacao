@@ -3201,5 +3201,11 @@
     "quando": "2026-12-21T02:10:34.874380-04:00",
     "id_push": 9000,
     "title": "Flan de Baunilha Cremoso"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "bom_dia",
+    "id": "🌞 Bom dia! Um dia de cada vez, uma receita de cada vez. Qual",
+    "quando": "2026-12-21T06:45:32.139408-04:00"
   }
 ]
