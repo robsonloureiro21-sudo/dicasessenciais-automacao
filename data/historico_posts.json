@@ -3266,5 +3266,12 @@
     "id": "brigadeiro-de-maracuja",
     "quando": "2026-12-21T14:00:38.150255-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "escondidinho-de-carne-moida",
+    "quando": "2026-12-21T15:15:32.654050-04:00",
+    "posicao": 7
   }
 ]
