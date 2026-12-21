@@ -3296,5 +3296,12 @@
     "id": "lasanha-de-costela",
     "quando": "2026-12-21T18:00:38.186817-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "geleia-caseira-de-maracuja",
+    "quando": "2026-12-21T19:15:31.652441-04:00",
+    "posicao": 10
   }
 ]
