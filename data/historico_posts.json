@@ -3186,5 +3186,12 @@
     "id": "bolo-de-queijadinha",
     "quando": "2026-12-20T20:45:33.446593-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pave-olho-de-sogra",
+    "quando": "2026-12-20T22:00:36.455325-04:00",
+    "posicao": 12
   }
 ]
