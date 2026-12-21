@@ -3179,5 +3179,12 @@
     "id": "pacoca-caseira",
     "quando": "2026-12-20T19:15:33.185463-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-queijadinha",
+    "quando": "2026-12-20T20:45:33.446593-04:00",
+    "posicao": 11
   }
 ]
