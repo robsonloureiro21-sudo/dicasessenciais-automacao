@@ -3374,5 +3374,12 @@
     "id": "costela-suina",
     "quando": "2026-12-22T12:45:34.299714-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-mandioca",
+    "quando": "2026-12-22T14:00:40.056126-04:00",
+    "posicao": 6
   }
 ]
