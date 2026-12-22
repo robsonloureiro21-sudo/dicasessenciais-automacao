@@ -3381,5 +3381,12 @@
     "id": "bolo-de-mandioca",
     "quando": "2026-12-22T14:00:40.056126-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "mochi-de-maracuja",
+    "quando": "2026-12-22T15:15:32.737469-04:00",
+    "posicao": 7
   }
 ]
