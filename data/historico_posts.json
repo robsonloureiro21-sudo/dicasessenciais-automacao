@@ -3367,5 +3367,12 @@
     "id": "rabanada-de-forno",
     "quando": "2026-12-22T11:15:37.841580-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "costela-suina",
+    "quando": "2026-12-22T12:45:34.299714-04:00",
+    "posicao": 5
   }
 ]
