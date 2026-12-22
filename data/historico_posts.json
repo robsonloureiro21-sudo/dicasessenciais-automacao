@@ -3338,5 +3338,12 @@
     "id": "gratinado-de-queijo-cottage",
     "quando": "2026-12-22T07:30:28.483067-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "rabanada-de-forno",
+    "quando": "2026-12-22T08:45:30.162367-04:00",
+    "posicao": 2
   }
 ]
