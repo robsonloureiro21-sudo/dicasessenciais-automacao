@@ -3325,5 +3325,11 @@
     "quando": "2026-12-22T02:10:41.825324-04:00",
     "id_push": 9079,
     "title": "A Torta Salgada de Liquidificador que Some da Mesa"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "bom_dia",
+    "id": "☕ Bom dia! Acabei de passar o café e já venho correndo com a",
+    "quando": "2026-12-22T06:45:32.414214-04:00"
   }
 ]
