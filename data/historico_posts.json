@@ -3331,5 +3331,12 @@
     "tipo": "bom_dia",
     "id": "☕ Bom dia! Acabei de passar o café e já venho correndo com a",
     "quando": "2026-12-22T06:45:32.414214-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "gratinado-de-queijo-cottage",
+    "quando": "2026-12-22T07:30:28.483067-04:00",
+    "posicao": 1
   }
 ]
