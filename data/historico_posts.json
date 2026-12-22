@@ -3310,5 +3310,12 @@
     "id": "cuscuz-de-frigideira",
     "quando": "2026-12-21T20:30:36.368663-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "torta-de-ricota",
+    "quando": "2026-12-21T21:45:28.820002-04:00",
+    "posicao": 12
   }
 ]
