@@ -3345,5 +3345,13 @@
     "id": "rabanada-de-forno",
     "quando": "2026-12-22T08:45:30.162367-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "bolo-de-chocolate-com-brigadeiro",
+    "quando": "2026-12-22T09:52:24.475643-04:00",
+    "id_push": 9080,
+    "title": "Bolo de Chocolate com Brigadeiro e Creme"
   }
 ]
