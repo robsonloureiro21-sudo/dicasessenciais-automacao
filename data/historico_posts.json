@@ -3388,5 +3388,12 @@
     "id": "mochi-de-maracuja",
     "quando": "2026-12-22T15:15:32.737469-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pave-natalino-cremoso",
+    "quando": "2026-12-22T16:30:35.992104-04:00",
+    "posicao": 8
   }
 ]
