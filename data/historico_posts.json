@@ -3395,5 +3395,12 @@
     "id": "pave-natalino-cremoso",
     "quando": "2026-12-22T16:30:35.992104-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-iogurte",
+    "quando": "2026-12-22T18:00:36.431495-04:00",
+    "posicao": 9
   }
 ]
