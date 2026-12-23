@@ -3510,5 +3510,12 @@
     "id": "pe-de-moleque-do-amazonas",
     "quando": "2026-12-23T16:30:30.584150-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "camarao-cremoso-ao-alho",
+    "quando": "2026-12-23T18:00:06.974471-04:00",
+    "posicao": 9
   }
 ]
