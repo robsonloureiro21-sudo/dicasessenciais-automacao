@@ -3474,5 +3474,12 @@
     "id": "geleia-caseira-de-maracuja",
     "quando": "2026-12-23T11:15:30.860639-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "abobora-com-carne-de-panela",
+    "quando": "2026-12-23T12:45:33.887476-04:00",
+    "posicao": 5
   }
 ]
