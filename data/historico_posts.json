@@ -3467,5 +3467,12 @@
     "id": "feijao-com-maxixe",
     "quando": "2026-12-23T10:00:41.587599-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "geleia-caseira-de-maracuja",
+    "quando": "2026-12-23T11:15:30.860639-04:00",
+    "posicao": 4
   }
 ]
