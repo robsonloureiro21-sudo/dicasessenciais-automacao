@@ -3495,5 +3495,13 @@
     "id": "pizza-zero-carboidrato",
     "quando": "2026-12-23T15:15:33.016213-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "pave-natalino-de-frutas",
+    "quando": "2026-12-23T15:39:04.570474-04:00",
+    "imagem": "pave natalino.png",
+    "modo": "assistente"
   }
 ]
