@@ -3460,5 +3460,12 @@
     "quando": "2026-12-23T09:36:13.510639-04:00",
     "id_push": 9116,
     "title": "Escondidinho de Costela"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "feijao-com-maxixe",
+    "quando": "2026-12-23T10:00:41.587599-04:00",
+    "posicao": 3
   }
 ]
