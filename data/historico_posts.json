@@ -3436,5 +3436,12 @@
     "id": "arroz-com-ossobuco",
     "quando": "2026-12-23T07:15:30.803536-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "arroz-ao-leite-cremoso",
+    "quando": "2026-12-23T08:45:31.723845-04:00",
+    "posicao": 2
   }
 ]
