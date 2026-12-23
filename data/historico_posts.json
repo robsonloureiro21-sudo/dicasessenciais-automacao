@@ -3429,5 +3429,12 @@
     "tipo": "bom_dia",
     "id": "🌼 Bom dia! A cozinha é meu lugar favorito pra pensar. Hoje p",
     "quando": "2026-12-23T06:45:34.462621-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "arroz-com-ossobuco",
+    "quando": "2026-12-23T07:15:30.803536-04:00",
+    "posicao": 1
   }
 ]
