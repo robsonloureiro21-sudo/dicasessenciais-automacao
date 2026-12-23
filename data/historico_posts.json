@@ -3517,5 +3517,12 @@
     "id": "camarao-cremoso-ao-alho",
     "quando": "2026-12-23T18:00:06.974471-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "creme-de-frango",
+    "quando": "2026-12-23T19:15:31.234190-04:00",
+    "posicao": 10
   }
 ]
