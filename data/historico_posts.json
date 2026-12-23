@@ -3416,5 +3416,12 @@
     "id": "pave-olho-de-sogra",
     "quando": "2026-12-22T20:30:32.318490-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pave-de-baunilha",
+    "quando": "2026-12-22T21:45:29.417977-04:00",
+    "posicao": 12
   }
 ]
