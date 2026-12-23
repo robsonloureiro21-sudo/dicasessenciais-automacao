@@ -3503,5 +3503,12 @@
     "quando": "2026-12-23T15:39:04.570474-04:00",
     "imagem": "pave natalino.png",
     "modo": "assistente"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pe-de-moleque-do-amazonas",
+    "quando": "2026-12-23T16:30:30.584150-04:00",
+    "posicao": 8
   }
 ]
