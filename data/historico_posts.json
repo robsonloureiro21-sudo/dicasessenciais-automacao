@@ -3488,5 +3488,12 @@
     "id": "arroz-chines",
     "quando": "2026-12-23T14:00:40.145194-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pizza-zero-carboidrato",
+    "quando": "2026-12-23T15:15:33.016213-04:00",
+    "posicao": 7
   }
 ]
