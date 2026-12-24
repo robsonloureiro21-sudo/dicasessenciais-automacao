@@ -3552,5 +3552,12 @@
     "tipo": "bom_dia",
     "id": "☀️ Bom dia, pessoal! Hora de encher a casa de cheiro gostoso",
     "quando": "2026-12-24T06:45:29.586583-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "mousse-de-abacaxi",
+    "quando": "2026-12-24T07:15:28.523368-04:00",
+    "posicao": 1
   }
 ]
