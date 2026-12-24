@@ -3589,5 +3589,12 @@
     "id": "pudim-de-morango",
     "quando": "2026-12-24T10:15:30.322721-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "creme-de-milho-caseiro",
+    "quando": "2026-12-24T11:15:32.727853-04:00",
+    "posicao": 4
   }
 ]
