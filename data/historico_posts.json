@@ -3582,5 +3582,12 @@
     "quando": "2026-12-24T09:41:38.921048-04:00",
     "id_push": 9200,
     "title": "Bolo de Algodão Fofinho"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pudim-de-morango",
+    "quando": "2026-12-24T10:15:30.322721-04:00",
+    "posicao": 3
   }
 ]
