@@ -3524,5 +3524,12 @@
     "id": "creme-de-frango",
     "quando": "2026-12-23T19:15:31.234190-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bife-na-manteiga",
+    "quando": "2026-12-23T20:30:34.382559-04:00",
+    "posicao": 11
   }
 ]
