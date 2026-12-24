@@ -3617,5 +3617,13 @@
     "id": "mousse-de-abacaxi",
     "quando": "2026-12-24T15:15:27.757073-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "marinada-para-chester",
+    "quando": "2026-12-24T15:36:05.254504-04:00",
+    "imagem": "marinada para chester.png",
+    "modo": "assistente"
   }
 ]
