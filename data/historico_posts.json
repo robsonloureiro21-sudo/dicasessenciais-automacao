@@ -3639,5 +3639,12 @@
     "id": "batata-gratinada",
     "quando": "2026-12-24T18:00:35.345519-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "carne-assada-de-panela",
+    "quando": "2026-12-24T19:15:30.912745-04:00",
+    "posicao": 10
   }
 ]
