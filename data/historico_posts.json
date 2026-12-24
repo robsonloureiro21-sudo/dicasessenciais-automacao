@@ -3559,5 +3559,12 @@
     "id": "mousse-de-abacaxi",
     "quando": "2026-12-24T07:15:28.523368-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "cigarrete-de-queijo",
+    "quando": "2026-12-24T09:00:41.212099-04:00",
+    "posicao": 2
   }
 ]
