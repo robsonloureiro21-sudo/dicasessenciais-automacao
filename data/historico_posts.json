@@ -3531,5 +3531,12 @@
     "id": "bife-na-manteiga",
     "quando": "2026-12-23T20:30:34.382559-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-iogurte",
+    "quando": "2026-12-23T21:45:31.572430-04:00",
+    "posicao": 12
   }
 ]
