@@ -3632,5 +3632,12 @@
     "id": "batida-de-maracuja",
     "quando": "2026-12-24T16:30:35.352154-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "batata-gratinada",
+    "quando": "2026-12-24T18:00:35.345519-04:00",
+    "posicao": 9
   }
 ]
