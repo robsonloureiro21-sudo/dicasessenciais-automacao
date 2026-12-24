@@ -3596,5 +3596,12 @@
     "id": "creme-de-milho-caseiro",
     "quando": "2026-12-24T11:15:32.727853-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "feijoada-saborosa",
+    "quando": "2026-12-24T13:00:39.386590-04:00",
+    "posicao": 5
   }
 ]
