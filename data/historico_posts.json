@@ -3574,5 +3574,13 @@
     "quando": "2026-12-24T09:20:43.639055-04:00",
     "imagem": "peixe a delicia.png",
     "modo": "assistente"
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "bolo-de-algodao",
+    "quando": "2026-12-24T09:41:38.921048-04:00",
+    "id_push": 9200,
+    "title": "Bolo de Algodão Fofinho"
   }
 ]
