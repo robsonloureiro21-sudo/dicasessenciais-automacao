@@ -3538,5 +3538,13 @@
     "id": "bolo-de-iogurte",
     "quando": "2026-12-23T21:45:31.572430-04:00",
     "posicao": 12
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "mochi-de-maracuja",
+    "quando": "2026-12-24T02:10:39.155171-04:00",
+    "id_push": 9199,
+    "title": "Mochi de Maracujá que Estica e Derrete na Boca"
   }
 ]
