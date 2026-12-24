@@ -3603,5 +3603,12 @@
     "id": "feijoada-saborosa",
     "quando": "2026-12-24T13:00:39.386590-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "torta-de-sorvete",
+    "quando": "2026-12-24T14:00:39.977410-04:00",
+    "posicao": 6
   }
 ]
