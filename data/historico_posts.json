@@ -3610,5 +3610,12 @@
     "id": "torta-de-sorvete",
     "quando": "2026-12-24T14:00:39.977410-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "mousse-de-abacaxi",
+    "quando": "2026-12-24T15:15:27.757073-04:00",
+    "posicao": 7
   }
 ]
