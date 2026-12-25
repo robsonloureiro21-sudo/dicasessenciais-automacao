@@ -3688,5 +3688,13 @@
     "id": "bolo-cha-de-canela",
     "quando": "2026-12-25T08:45:24.419695-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "leite-de-passaro",
+    "quando": "2026-12-25T09:20:37.177268-04:00",
+    "imagem": "Leite de Passaro.png",
+    "modo": "assistente"
   }
 ]
