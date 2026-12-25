@@ -3653,5 +3653,12 @@
     "id": "bolo-de-chocolate-da-matilda",
     "quando": "2026-12-24T20:30:36.872872-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bife-na-manteiga",
+    "quando": "2026-12-24T21:45:29.703458-04:00",
+    "posicao": 12
   }
 ]
