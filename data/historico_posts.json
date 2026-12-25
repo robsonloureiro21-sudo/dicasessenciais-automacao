@@ -3711,5 +3711,12 @@
     "id": "overnight-de-aveia",
     "quando": "2026-12-25T10:00:35.689522-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "estrogonofe-de-carne",
+    "quando": "2026-12-25T11:15:34.050235-04:00",
+    "posicao": 4
   }
 ]
