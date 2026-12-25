@@ -3747,5 +3747,12 @@
     "quando": "2026-12-25T15:23:10.511570-04:00",
     "imagem": "bolo queijadinha.png",
     "modo": "assistente"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "manchas-e-rugas",
+    "quando": "2026-12-25T16:30:33.056408-04:00",
+    "posicao": 8
   }
 ]
