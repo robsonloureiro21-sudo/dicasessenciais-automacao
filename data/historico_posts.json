@@ -3761,5 +3761,12 @@
     "id": "berinjela-assada",
     "quando": "2026-12-25T18:00:10.755356-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-morango-com-chiffon",
+    "quando": "2026-12-25T19:15:32.036508-04:00",
+    "posicao": 10
   }
 ]
