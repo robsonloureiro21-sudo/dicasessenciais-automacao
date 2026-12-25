@@ -3681,5 +3681,12 @@
     "id": "peixe-empanado",
     "quando": "2026-12-25T07:15:27.463858-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-cha-de-canela",
+    "quando": "2026-12-25T08:45:24.419695-04:00",
+    "posicao": 2
   }
 ]
