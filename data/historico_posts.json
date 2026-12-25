@@ -3754,5 +3754,12 @@
     "id": "manchas-e-rugas",
     "quando": "2026-12-25T16:30:33.056408-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "berinjela-assada",
+    "quando": "2026-12-25T18:00:10.755356-04:00",
+    "posicao": 9
   }
 ]
