@@ -3704,5 +3704,12 @@
     "quando": "2026-12-25T09:33:28.948993-04:00",
     "id_push": 9218,
     "title": "A sobremesa de churrasco que faz todo mundo…"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "overnight-de-aveia",
+    "quando": "2026-12-25T10:00:35.689522-04:00",
+    "posicao": 3
   }
 ]
