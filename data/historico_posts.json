@@ -3696,5 +3696,13 @@
     "quando": "2026-12-25T09:20:37.177268-04:00",
     "imagem": "Leite de Passaro.png",
     "modo": "assistente"
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "sobremesa-de-churrasco",
+    "quando": "2026-12-25T09:33:28.948993-04:00",
+    "id_push": 9218,
+    "title": "A sobremesa de churrasco que faz todo mundo…"
   }
 ]
