@@ -3725,5 +3725,12 @@
     "id": "escondidinho-de-carne-moida",
     "quando": "2026-12-25T12:45:30.802368-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "creme-de-milho-caseiro",
+    "quando": "2026-12-25T14:00:50.082942-04:00",
+    "posicao": 6
   }
 ]
