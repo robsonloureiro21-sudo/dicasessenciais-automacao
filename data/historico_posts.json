@@ -3739,5 +3739,13 @@
     "id": "peixe-a-delicia",
     "quando": "2026-12-25T15:15:40.426074-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "bolo-de-queijadinha",
+    "quando": "2026-12-25T15:23:10.511570-04:00",
+    "imagem": "bolo queijadinha.png",
+    "modo": "assistente"
   }
 ]
