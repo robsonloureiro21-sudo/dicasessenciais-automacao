@@ -3674,5 +3674,12 @@
     "tipo": "bom_dia",
     "id": "🍞 Bom dia! Nada melhor que começar o dia com um café quentin",
     "quando": "2026-12-25T06:45:30.067717-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "peixe-empanado",
+    "quando": "2026-12-25T07:15:27.463858-04:00",
+    "posicao": 1
   }
 ]
