@@ -3718,5 +3718,12 @@
     "id": "estrogonofe-de-carne",
     "quando": "2026-12-25T11:15:34.050235-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "escondidinho-de-carne-moida",
+    "quando": "2026-12-25T12:45:30.802368-04:00",
+    "posicao": 5
   }
 ]
