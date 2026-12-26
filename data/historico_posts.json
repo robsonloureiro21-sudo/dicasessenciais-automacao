@@ -3847,5 +3847,12 @@
     "id": "cha-de-folhas",
     "quando": "2026-12-26T12:45:34.560423-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "cafe-da-manha",
+    "quando": "2026-12-26T14:00:38.153330-04:00",
+    "posicao": 6
   }
 ]
