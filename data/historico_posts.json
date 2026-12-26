@@ -3840,5 +3840,12 @@
     "id": "pudim-de-morango",
     "quando": "2026-12-26T11:15:32.498629-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "cha-de-folhas",
+    "quando": "2026-12-26T12:45:34.560423-04:00",
+    "posicao": 5
   }
 ]
