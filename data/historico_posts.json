@@ -3818,5 +3818,13 @@
     "quando": "2026-12-26T08:51:47.781089-04:00",
     "id_push": 9236,
     "title": "Pudim cremoso de chia"
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "selinho-de-marido",
+    "quando": "2026-12-26T09:20:48.208960-04:00",
+    "imagem": "Selinho de Marido.jpeg",
+    "modo": "assistente"
   }
 ]
