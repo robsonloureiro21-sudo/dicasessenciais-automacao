@@ -3768,5 +3768,12 @@
     "id": "bolo-de-morango-com-chiffon",
     "quando": "2026-12-25T19:15:32.036508-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-coco-gelado",
+    "quando": "2026-12-25T20:30:35.612598-04:00",
+    "posicao": 11
   }
 ]
