@@ -3869,5 +3869,12 @@
     "id": "bolo-de-arroz",
     "quando": "2026-12-26T15:15:32.207985-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "escondidinho-de-costela",
+    "quando": "2026-12-26T16:45:51.223223-04:00",
+    "posicao": 8
   }
 ]
