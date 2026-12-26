@@ -3782,5 +3782,13 @@
     "id": "cigarrete-de-queijo",
     "quando": "2026-12-25T21:45:36.634053-04:00",
     "posicao": 12
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "bolo-de-morango-com-chiffon",
+    "quando": "2026-12-26T02:10:39.710584-04:00",
+    "id_push": 9235,
+    "title": "Bolo de Morango com Chiffon de Chocolate"
   }
 ]
