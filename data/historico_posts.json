@@ -3833,5 +3833,12 @@
     "id": "selinho-de-marido",
     "quando": "2026-12-26T10:00:30.950838-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pudim-de-morango",
+    "quando": "2026-12-26T11:15:32.498629-04:00",
+    "posicao": 4
   }
 ]
