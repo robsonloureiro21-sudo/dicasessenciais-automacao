@@ -3862,5 +3862,12 @@
     "quando": "2026-12-26T14:14:09.098874-04:00",
     "imagem": "Amarula Caseira.jpeg",
     "modo": "assistente"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-arroz",
+    "quando": "2026-12-26T15:15:32.207985-04:00",
+    "posicao": 7
   }
 ]
