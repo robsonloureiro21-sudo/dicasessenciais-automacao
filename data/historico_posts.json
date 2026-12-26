@@ -3883,5 +3883,12 @@
     "id": "arroz-ao-leite-cremoso",
     "quando": "2026-12-26T18:00:38.048051-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "mungunza-de-milho-amarelo",
+    "quando": "2026-12-26T19:15:27.388618-04:00",
+    "posicao": 10
   }
 ]
