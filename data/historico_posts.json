@@ -3796,5 +3796,12 @@
     "tipo": "bom_dia",
     "id": "🌅 Bom dia! Hoje vou mandar sugestões pra café, almoço, lanch",
     "quando": "2026-12-26T06:45:31.874273-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pudim-de-maracuja",
+    "quando": "2026-12-26T07:15:34.357816-04:00",
+    "posicao": 1
   }
 ]
