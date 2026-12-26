@@ -3876,5 +3876,12 @@
     "id": "escondidinho-de-costela",
     "quando": "2026-12-26T16:45:51.223223-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "arroz-ao-leite-cremoso",
+    "quando": "2026-12-26T18:00:38.048051-04:00",
+    "posicao": 9
   }
 ]
