@@ -3826,5 +3826,12 @@
     "quando": "2026-12-26T09:20:48.208960-04:00",
     "imagem": "Selinho de Marido.jpeg",
     "modo": "assistente"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "selinho-de-marido",
+    "quando": "2026-12-26T10:00:30.950838-04:00",
+    "posicao": 3
   }
 ]
