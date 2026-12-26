@@ -3854,5 +3854,13 @@
     "id": "cafe-da-manha",
     "quando": "2026-12-26T14:00:38.153330-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "amarula-caseira",
+    "quando": "2026-12-26T14:14:09.098874-04:00",
+    "imagem": "Amarula Caseira.jpeg",
+    "modo": "assistente"
   }
 ]
