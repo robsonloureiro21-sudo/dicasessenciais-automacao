@@ -3810,5 +3810,13 @@
     "id": "bolo-de-abacaxi-com-merengue",
     "quando": "2026-12-26T08:45:30.920054-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "pudim-cremoso-de-chia",
+    "quando": "2026-12-26T08:51:47.781089-04:00",
+    "id_push": 9236,
+    "title": "Pudim cremoso de chia"
   }
 ]
