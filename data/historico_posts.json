@@ -3897,5 +3897,12 @@
     "id": "polenta-cremosa",
     "quando": "2026-12-26T20:30:34.739989-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "torta-de-ricota",
+    "quando": "2026-12-26T21:45:26.482691-04:00",
+    "posicao": 12
   }
 ]
