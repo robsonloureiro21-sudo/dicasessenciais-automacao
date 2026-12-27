@@ -3940,5 +3940,12 @@
     "quando": "2026-12-27T09:20:37.504867-04:00",
     "imagem": "batata gratinada.png",
     "modo": "assistente"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "arroz-de-rabada",
+    "quando": "2026-12-27T10:15:33.781190-04:00",
+    "posicao": 3
   }
 ]
