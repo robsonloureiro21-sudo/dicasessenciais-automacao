@@ -3947,5 +3947,12 @@
     "id": "arroz-de-rabada",
     "quando": "2026-12-27T10:15:33.781190-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "mochi-de-maracuja",
+    "quando": "2026-12-27T11:15:29.938416-04:00",
+    "posicao": 4
   }
 ]
