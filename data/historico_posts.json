@@ -3976,5 +3976,12 @@
     "quando": "2026-12-27T14:31:44.461487-04:00",
     "imagem": "creme de alho com torradas.png",
     "modo": "assistente"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pudim-de-laranja",
+    "quando": "2026-12-27T15:15:29.660142-04:00",
+    "posicao": 7
   }
 ]
