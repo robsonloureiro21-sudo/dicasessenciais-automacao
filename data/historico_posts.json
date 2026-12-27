@@ -3997,5 +3997,12 @@
     "id": "manchas-e-rugas",
     "quando": "2026-12-27T18:00:36.852969-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "frango-assado-no-forno",
+    "quando": "2026-12-27T19:15:28.471750-04:00",
+    "posicao": 10
   }
 ]
