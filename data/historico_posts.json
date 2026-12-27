@@ -3924,5 +3924,13 @@
     "id": "panqueca-de-mil",
     "quando": "2026-12-27T08:45:31.715995-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "bolo-de-milho-cremoso",
+    "quando": "2026-12-27T09:01:53.069222-04:00",
+    "id_push": 9258,
+    "title": "Bolo de Milho Cremoso"
   }
 ]
