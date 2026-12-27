@@ -3990,5 +3990,12 @@
     "id": "pizza-zero-carboidrato",
     "quando": "2026-12-27T16:45:32.407883-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "manchas-e-rugas",
+    "quando": "2026-12-27T18:00:36.852969-04:00",
+    "posicao": 9
   }
 ]
