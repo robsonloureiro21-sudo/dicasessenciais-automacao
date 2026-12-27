@@ -3910,5 +3910,12 @@
     "tipo": "bom_dia",
     "id": "💛 Bom dia, meus amores! Que esse dia traga tudo de bom — e m",
     "quando": "2026-12-27T06:45:37.266761-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-nozes-cremoso",
+    "quando": "2026-12-27T07:15:27.487671-04:00",
+    "posicao": 1
   }
 ]
