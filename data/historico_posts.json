@@ -3968,5 +3968,13 @@
     "id": "panqueca-de-mil",
     "quando": "2026-12-27T14:00:39.331189-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "creme-de-alho-com-torradas",
+    "quando": "2026-12-27T14:31:44.461487-04:00",
+    "imagem": "creme de alho com torradas.png",
+    "modo": "assistente"
   }
 ]
