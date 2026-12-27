@@ -3954,5 +3954,12 @@
     "id": "mochi-de-maracuja",
     "quando": "2026-12-27T11:15:29.938416-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "creme-de-alho-com-torradas",
+    "quando": "2026-12-27T12:56:00.934051-04:00",
+    "posicao": 5
   }
 ]
