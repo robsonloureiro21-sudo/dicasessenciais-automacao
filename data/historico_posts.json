@@ -3983,5 +3983,12 @@
     "id": "pudim-de-laranja",
     "quando": "2026-12-27T15:15:29.660142-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pizza-zero-carboidrato",
+    "quando": "2026-12-27T16:45:32.407883-04:00",
+    "posicao": 8
   }
 ]
