@@ -3917,5 +3917,12 @@
     "id": "bolo-de-nozes-cremoso",
     "quando": "2026-12-27T07:15:27.487671-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "panqueca-de-mil",
+    "quando": "2026-12-27T08:45:31.715995-04:00",
+    "posicao": 2
   }
 ]
