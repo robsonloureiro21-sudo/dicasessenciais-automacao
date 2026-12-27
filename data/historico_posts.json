@@ -3932,5 +3932,13 @@
     "quando": "2026-12-27T09:01:53.069222-04:00",
     "id_push": 9258,
     "title": "Bolo de Milho Cremoso"
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "batata-gratinada",
+    "quando": "2026-12-27T09:20:37.504867-04:00",
+    "imagem": "batata gratinada.png",
+    "modo": "assistente"
   }
 ]
