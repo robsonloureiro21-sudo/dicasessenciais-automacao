@@ -4011,5 +4011,12 @@
     "id": "abobora-com-carne-de-panela",
     "quando": "2026-12-27T20:30:30.659526-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "abobora-com-carne-de-panela",
+    "quando": "2026-12-27T21:45:32.302875-04:00",
+    "posicao": 12
   }
 ]
