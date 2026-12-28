@@ -4046,5 +4046,13 @@
     "id": "mochi-de-maracuja",
     "quando": "2026-12-28T08:45:35.508581-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "curau-de-corte",
+    "quando": "2026-12-28T09:20:36.486662-04:00",
+    "imagem": "curau de corte.png",
+    "modo": "assistente"
   }
 ]
