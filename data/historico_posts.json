@@ -4076,5 +4076,12 @@
     "quando": "2026-12-28T12:21:58.284052-04:00",
     "id_push": 9288,
     "title": "Almôndegas de Frango com Batata"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "moela-de-frango",
+    "quando": "2026-12-28T12:45:29.863827-04:00",
+    "posicao": 5
   }
 ]
