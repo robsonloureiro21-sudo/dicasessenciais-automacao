@@ -4118,5 +4118,13 @@
     "id": "pave-olho-de-sogra",
     "quando": "2026-12-28T19:15:29.407651-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "biscoito-caseiro",
+    "quando": "2026-12-28T19:26:50.240786-04:00",
+    "imagem": "biscoito caseiro.png",
+    "modo": "assistente"
   }
 ]
