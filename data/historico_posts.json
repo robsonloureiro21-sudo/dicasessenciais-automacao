@@ -4032,5 +4032,12 @@
     "tipo": "bom_dia",
     "id": "🌻 Bom dia! Cozinhar é terapia, e eu preparei umas receitas p",
     "quando": "2026-12-28T06:45:30.128123-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "torta-de-ricota",
+    "quando": "2026-12-28T07:15:33.185114-04:00",
+    "posicao": 1
   }
 ]
