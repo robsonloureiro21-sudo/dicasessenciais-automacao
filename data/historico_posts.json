@@ -4039,5 +4039,12 @@
     "id": "torta-de-ricota",
     "quando": "2026-12-28T07:15:33.185114-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "mochi-de-maracuja",
+    "quando": "2026-12-28T08:45:35.508581-04:00",
+    "posicao": 2
   }
 ]
