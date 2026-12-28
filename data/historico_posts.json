@@ -4054,5 +4054,12 @@
     "quando": "2026-12-28T09:20:36.486662-04:00",
     "imagem": "curau de corte.png",
     "modo": "assistente"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-chocolate",
+    "quando": "2026-12-28T10:00:40.604449-04:00",
+    "posicao": 3
   }
 ]
