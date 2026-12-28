@@ -4104,5 +4104,12 @@
     "id": "baiao-de-dois-saboroso",
     "quando": "2026-12-28T16:30:30.737290-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolotone-de-liquidificador",
+    "quando": "2026-12-28T18:00:58.230408-04:00",
+    "posicao": 9
   }
 ]
