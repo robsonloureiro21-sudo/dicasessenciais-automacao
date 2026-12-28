@@ -4068,5 +4068,13 @@
     "id": "pave-natalino-de-frutas",
     "quando": "2026-12-28T11:15:33.486697-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "almondegas-de-frango",
+    "quando": "2026-12-28T12:21:58.284052-04:00",
+    "id_push": 9288,
+    "title": "Almôndegas de Frango com Batata"
   }
 ]
