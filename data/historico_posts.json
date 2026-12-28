@@ -4061,5 +4061,12 @@
     "id": "bolo-de-chocolate",
     "quando": "2026-12-28T10:00:40.604449-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pave-natalino-de-frutas",
+    "quando": "2026-12-28T11:15:33.486697-04:00",
+    "posicao": 4
   }
 ]
