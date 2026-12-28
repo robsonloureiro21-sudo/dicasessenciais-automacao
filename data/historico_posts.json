@@ -4097,5 +4097,12 @@
     "id": "sopa-de-mocoto-facil",
     "quando": "2026-12-28T15:15:29.342320-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "baiao-de-dois-saboroso",
+    "quando": "2026-12-28T16:30:30.737290-04:00",
+    "posicao": 8
   }
 ]
