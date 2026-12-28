@@ -4004,5 +4004,12 @@
     "id": "frango-assado-no-forno",
     "quando": "2026-12-27T19:15:28.471750-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "abobora-com-carne-de-panela",
+    "quando": "2026-12-27T20:30:30.659526-04:00",
+    "posicao": 11
   }
 ]
