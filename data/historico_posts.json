@@ -4111,5 +4111,12 @@
     "id": "bolotone-de-liquidificador",
     "quando": "2026-12-28T18:00:58.230408-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pave-olho-de-sogra",
+    "quando": "2026-12-28T19:15:29.407651-04:00",
+    "posicao": 10
   }
 ]
