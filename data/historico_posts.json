@@ -4241,5 +4241,12 @@
     "id": "curau-de-corte",
     "quando": "2026-12-29T18:00:46.918819-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-algodao",
+    "quando": "2026-12-29T19:15:31.973243-04:00",
+    "posicao": 10
   }
 ]
