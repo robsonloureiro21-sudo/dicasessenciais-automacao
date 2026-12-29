@@ -4219,5 +4219,12 @@
     "id": "crepioca-banoffe",
     "quando": "2026-12-29T15:15:32.668582-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "tirinhas-de-carne",
+    "quando": "2026-12-29T16:30:36.011170-04:00",
+    "posicao": 8
   }
 ]
