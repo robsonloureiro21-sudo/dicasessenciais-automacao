@@ -4154,5 +4154,12 @@
     "tipo": "bom_dia",
     "id": "☀️ Bom dia! Levanta, estica, bebe uma água e vem comigo pra ",
     "quando": "2026-12-29T06:45:40.951120-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "torta-de-ricota",
+    "quando": "2026-12-29T07:15:33.147977-04:00",
+    "posicao": 1
   }
 ]
