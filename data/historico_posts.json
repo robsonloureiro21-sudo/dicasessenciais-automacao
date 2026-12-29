@@ -4133,5 +4133,12 @@
     "id": "arroz-de-forno-cremoso",
     "quando": "2026-12-28T20:30:46.535093-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "fricasse-de-frango",
+    "quando": "2026-12-28T21:45:27.443807-04:00",
+    "posicao": 12
   }
 ]
