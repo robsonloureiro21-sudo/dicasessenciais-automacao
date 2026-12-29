@@ -4126,5 +4126,12 @@
     "quando": "2026-12-28T19:26:50.240786-04:00",
     "imagem": "biscoito caseiro.png",
     "modo": "assistente"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "arroz-de-forno-cremoso",
+    "quando": "2026-12-28T20:30:46.535093-04:00",
+    "posicao": 11
   }
 ]
