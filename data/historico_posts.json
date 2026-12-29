@@ -4168,5 +4168,13 @@
     "id": "overnight-de-aveia",
     "quando": "2026-12-29T08:45:29.982993-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "pepino-agridoce",
+    "quando": "2026-12-29T09:20:37.098610-04:00",
+    "imagem": "Pepino Agridoce.png",
+    "modo": "assistente"
   }
 ]
