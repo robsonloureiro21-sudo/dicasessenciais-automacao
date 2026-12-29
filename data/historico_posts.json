@@ -4234,5 +4234,12 @@
     "quando": "2026-12-29T16:52:28.347391-04:00",
     "imagem": "kibe de forno.png",
     "modo": "assistente"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "curau-de-corte",
+    "quando": "2026-12-29T18:00:46.918819-04:00",
+    "posicao": 9
   }
 ]
