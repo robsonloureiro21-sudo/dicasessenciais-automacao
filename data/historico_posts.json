@@ -4183,5 +4183,13 @@
     "id": "sopa-de-legumes-com-carne",
     "quando": "2026-12-29T10:00:35.526126-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "cuca-royal",
+    "quando": "2026-12-29T10:54:29.939914-04:00",
+    "id_push": 11137,
+    "title": "Cuca Royal"
   }
 ]
