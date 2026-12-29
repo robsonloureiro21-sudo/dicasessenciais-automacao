@@ -4226,5 +4226,13 @@
     "id": "tirinhas-de-carne",
     "quando": "2026-12-29T16:30:36.011170-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "kibe-de-forno-recheado",
+    "quando": "2026-12-29T16:52:28.347391-04:00",
+    "imagem": "kibe de forno.png",
+    "modo": "assistente"
   }
 ]
