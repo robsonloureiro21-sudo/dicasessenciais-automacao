@@ -4161,5 +4161,12 @@
     "id": "torta-de-ricota",
     "quando": "2026-12-29T07:15:33.147977-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "overnight-de-aveia",
+    "quando": "2026-12-29T08:45:29.982993-04:00",
+    "posicao": 2
   }
 ]
