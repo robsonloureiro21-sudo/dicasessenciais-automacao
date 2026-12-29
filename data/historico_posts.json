@@ -4205,5 +4205,12 @@
     "id": "moqueca-de-peixe",
     "quando": "2026-12-29T12:45:32.653012-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolinho-de-leite",
+    "quando": "2026-12-29T13:55:38.470907-04:00",
+    "posicao": 6
   }
 ]
