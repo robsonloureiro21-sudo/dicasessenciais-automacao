@@ -4176,5 +4176,12 @@
     "quando": "2026-12-29T09:20:37.098610-04:00",
     "imagem": "Pepino Agridoce.png",
     "modo": "assistente"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "sopa-de-legumes-com-carne",
+    "quando": "2026-12-29T10:00:35.526126-04:00",
+    "posicao": 3
   }
 ]
