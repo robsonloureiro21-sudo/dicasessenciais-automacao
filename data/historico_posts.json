@@ -4255,5 +4255,12 @@
     "id": "delicia-cremosa-de-coco",
     "quando": "2026-12-29T20:30:33.147983-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "kibe-frito-na-airfryer",
+    "quando": "2026-12-29T21:45:34.301441-04:00",
+    "posicao": 12
   }
 ]
