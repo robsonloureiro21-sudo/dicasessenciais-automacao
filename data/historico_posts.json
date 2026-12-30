@@ -4262,5 +4262,13 @@
     "id": "kibe-frito-na-airfryer",
     "quando": "2026-12-29T21:45:34.301441-04:00",
     "posicao": 12
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "selinho-de-marido-2",
+    "quando": "2026-12-30T02:10:37.738653-04:00",
+    "id_push": 11161,
+    "title": "Selinho de Marido"
   }
 ]
