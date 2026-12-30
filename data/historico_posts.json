@@ -4290,5 +4290,13 @@
     "id": "pudim-de-padaria",
     "quando": "2026-12-30T08:45:34.735947-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "bolo-de-limao-cremoso",
+    "quando": "2026-12-30T09:20:50.831172-04:00",
+    "imagem": "bolo de limao.png",
+    "modo": "assistente"
   }
 ]
