@@ -4363,5 +4363,12 @@
     "id": "gratinado-de-queijo-cottage",
     "quando": "2026-12-30T18:00:32.490256-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "sopa-de-mocoto-facil",
+    "quando": "2026-12-30T19:15:31.752407-04:00",
+    "posicao": 10
   }
 ]
