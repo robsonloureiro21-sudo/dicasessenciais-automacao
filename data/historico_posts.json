@@ -4248,5 +4248,12 @@
     "id": "bolo-de-algodao",
     "quando": "2026-12-29T19:15:31.973243-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "delicia-cremosa-de-coco",
+    "quando": "2026-12-29T20:30:33.147983-04:00",
+    "posicao": 11
   }
 ]
