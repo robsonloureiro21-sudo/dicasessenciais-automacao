@@ -4327,5 +4327,12 @@
     "id": "arroz-de-toscana",
     "quando": "2026-12-30T12:45:32.020846-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-mandioca",
+    "quando": "2026-12-30T14:00:40.246487-04:00",
+    "posicao": 6
   }
 ]
