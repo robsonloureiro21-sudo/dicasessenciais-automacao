@@ -4320,5 +4320,12 @@
     "id": "abobora-com-carne-de-panela",
     "quando": "2026-12-30T11:15:34.445007-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "arroz-de-toscana",
+    "quando": "2026-12-30T12:45:32.020846-04:00",
+    "posicao": 5
   }
 ]
