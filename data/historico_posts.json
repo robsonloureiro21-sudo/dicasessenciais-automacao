@@ -4298,5 +4298,12 @@
     "quando": "2026-12-30T09:20:50.831172-04:00",
     "imagem": "bolo de limao.png",
     "modo": "assistente"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-kefir",
+    "quando": "2026-12-30T10:00:34.062934-04:00",
+    "posicao": 3
   }
 ]
