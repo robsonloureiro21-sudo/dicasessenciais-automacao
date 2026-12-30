@@ -4334,5 +4334,12 @@
     "id": "bolo-de-mandioca",
     "quando": "2026-12-30T14:00:40.246487-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pao-de-lo",
+    "quando": "2026-12-30T15:15:28.360417-04:00",
+    "posicao": 7
   }
 ]
