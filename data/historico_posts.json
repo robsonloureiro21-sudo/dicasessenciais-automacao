@@ -4283,5 +4283,12 @@
     "id": "escondidinho-de-mandioca",
     "quando": "2026-12-30T07:15:27.251808-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pudim-de-padaria",
+    "quando": "2026-12-30T08:45:34.735947-04:00",
+    "posicao": 2
   }
 ]
