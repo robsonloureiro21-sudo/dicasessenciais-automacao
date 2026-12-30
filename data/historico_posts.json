@@ -4276,5 +4276,12 @@
     "tipo": "bom_dia",
     "id": "☀️ Bom dia, meus queridos! Que esse dia seja cheio de coisa ",
     "quando": "2026-12-30T06:45:29.928276-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "escondidinho-de-mandioca",
+    "quando": "2026-12-30T07:15:27.251808-04:00",
+    "posicao": 1
   }
 ]
