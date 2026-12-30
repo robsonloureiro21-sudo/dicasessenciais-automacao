@@ -4341,5 +4341,13 @@
     "id": "pao-de-lo",
     "quando": "2026-12-30T15:15:28.360417-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "torta-salgada-de-liquidificador",
+    "quando": "2026-12-30T16:19:52.206119-04:00",
+    "imagem": "torta liquidificador.png",
+    "modo": "assistente"
   }
 ]
