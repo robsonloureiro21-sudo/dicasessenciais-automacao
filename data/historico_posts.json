@@ -4313,5 +4313,12 @@
     "quando": "2026-12-30T10:06:38.892679-04:00",
     "id_push": 11171,
     "title": "Bolo de Laranja Cremoso"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "abobora-com-carne-de-panela",
+    "quando": "2026-12-30T11:15:34.445007-04:00",
+    "posicao": 4
   }
 ]
