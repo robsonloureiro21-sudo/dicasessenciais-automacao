@@ -4420,5 +4420,12 @@
     "quando": "2026-12-31T09:20:36.396169-04:00",
     "imagem": "leite passaro.png",
     "modo": "assistente"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "canja-de-galinha",
+    "quando": "2026-12-31T10:00:38.365255-04:00",
+    "posicao": 3
   }
 ]
