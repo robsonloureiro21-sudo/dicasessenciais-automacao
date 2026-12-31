@@ -4449,5 +4449,12 @@
     "id": "tilapia-com-batatas",
     "quando": "2026-12-31T12:45:23.772858-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "sopinha-para-bebes",
+    "quando": "2026-12-31T14:00:34.881374-04:00",
+    "posicao": 6
   }
 ]
