@@ -4384,5 +4384,13 @@
     "id": "sopa-de-mocoto-facil",
     "quando": "2026-12-30T21:45:22.771563-04:00",
     "posicao": 12
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "tirinhas-de-carne",
+    "quando": "2026-12-31T02:10:58.623794-04:00",
+    "id_push": 11191,
+    "title": "Tirinhas de Carne ao Creme de Batata"
   }
 ]
