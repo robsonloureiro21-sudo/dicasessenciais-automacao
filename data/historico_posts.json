@@ -4442,5 +4442,12 @@
     "id": "escondidinhos-de-camarao",
     "quando": "2026-12-31T11:15:30.764837-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "tilapia-com-batatas",
+    "quando": "2026-12-31T12:45:23.772858-04:00",
+    "posicao": 5
   }
 ]
