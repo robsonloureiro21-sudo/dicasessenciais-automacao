@@ -4478,5 +4478,12 @@
     "quando": "2026-12-31T16:37:15.263969-04:00",
     "imagem": "rabanada.png",
     "modo": "assistente"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "feijoada-saborosa",
+    "quando": "2026-12-31T18:15:28.202073-04:00",
+    "posicao": 9
   }
 ]
