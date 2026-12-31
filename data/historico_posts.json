@@ -4405,5 +4405,12 @@
     "id": "pepino-agridoce",
     "quando": "2026-12-31T07:15:26.921311-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "moela-de-frango",
+    "quando": "2026-12-31T08:45:31.396491-04:00",
+    "posicao": 2
   }
 ]
