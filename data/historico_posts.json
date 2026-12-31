@@ -4427,5 +4427,13 @@
     "id": "canja-de-galinha",
     "quando": "2026-12-31T10:00:38.365255-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "escondidinho-de-carne-moida",
+    "quando": "2026-12-31T10:20:47.170808-04:00",
+    "id_push": 11193,
+    "title": "Escondidinho de Carne Moída Cremoso e Irresistível"
   }
 ]
