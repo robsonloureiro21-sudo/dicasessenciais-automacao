@@ -4412,5 +4412,13 @@
     "id": "moela-de-frango",
     "quando": "2026-12-31T08:45:31.396491-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "leite-de-passaro",
+    "quando": "2026-12-31T09:20:36.396169-04:00",
+    "imagem": "leite passaro.png",
+    "modo": "assistente"
   }
 ]
