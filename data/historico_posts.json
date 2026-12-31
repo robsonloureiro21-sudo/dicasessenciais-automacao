@@ -4463,5 +4463,12 @@
     "id": "cocada-cremosa",
     "quando": "2026-12-31T15:15:31.296186-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-olho-de-sogra",
+    "quando": "2026-12-31T16:30:24.752119-04:00",
+    "posicao": 8
   }
 ]
