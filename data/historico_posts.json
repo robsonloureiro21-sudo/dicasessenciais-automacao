@@ -4370,5 +4370,12 @@
     "id": "sopa-de-mocoto-facil",
     "quando": "2026-12-30T19:15:31.752407-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "mungunza-de-milho-amarelo",
+    "quando": "2026-12-30T20:30:40.764592-04:00",
+    "posicao": 11
   }
 ]
