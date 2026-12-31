@@ -4398,5 +4398,12 @@
     "tipo": "bom_dia",
     "id": "☕ Bom dia! Já tô na cozinha, planejando as receitas pra hoje",
     "quando": "2026-12-31T06:45:50.117241-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pepino-agridoce",
+    "quando": "2026-12-31T07:15:26.921311-04:00",
+    "posicao": 1
   }
 ]
