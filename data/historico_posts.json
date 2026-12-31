@@ -4435,5 +4435,12 @@
     "quando": "2026-12-31T10:20:47.170808-04:00",
     "id_push": 11193,
     "title": "Escondidinho de Carne Moída Cremoso e Irresistível"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "escondidinhos-de-camarao",
+    "quando": "2026-12-31T11:15:30.764837-04:00",
+    "posicao": 4
   }
 ]
