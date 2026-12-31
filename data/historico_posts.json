@@ -4485,5 +4485,12 @@
     "id": "feijoada-saborosa",
     "quando": "2026-12-31T18:15:28.202073-04:00",
     "posicao": 9
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "enroladinho-de-salsicha",
+    "quando": "2026-12-31T19:07:52.514701-04:00",
+    "posicao": 10
   }
 ]
