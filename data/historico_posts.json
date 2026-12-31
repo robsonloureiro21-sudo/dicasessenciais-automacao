@@ -4470,5 +4470,13 @@
     "id": "bolo-olho-de-sogra",
     "quando": "2026-12-31T16:30:24.752119-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "rabanada-de-forno",
+    "quando": "2026-12-31T16:37:15.263969-04:00",
+    "imagem": "rabanada.png",
+    "modo": "assistente"
   }
 ]
