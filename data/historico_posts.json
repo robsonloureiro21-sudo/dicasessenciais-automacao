@@ -4527,5 +4527,12 @@
     "id": "bolo-de-leite-condensado",
     "quando": "2027-01-01T07:15:26.611258-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "torta-folhada-de-queijo",
+    "quando": "2027-01-01T08:45:26.507057-04:00",
+    "posicao": 2
   }
 ]
