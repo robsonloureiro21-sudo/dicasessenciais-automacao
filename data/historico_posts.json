@@ -4499,5 +4499,12 @@
     "id": "pudim-de-maracuja",
     "quando": "2026-12-31T20:30:38.101561-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "doce-donzela",
+    "quando": "2026-12-31T22:00:32.054708-04:00",
+    "posicao": 12
   }
 ]
