@@ -4571,5 +4571,12 @@
     "id": "creme-gelado-de-coco",
     "quando": "2027-01-01T12:45:37.224615-04:00",
     "posicao": 5
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "farofa-de-couve",
+    "quando": "2027-01-01T14:00:32.910261-04:00",
+    "posicao": 6
   }
 ]
