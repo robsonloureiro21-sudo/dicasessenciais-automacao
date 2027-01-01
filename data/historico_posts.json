@@ -4492,5 +4492,12 @@
     "id": "enroladinho-de-salsicha",
     "quando": "2026-12-31T19:07:52.514701-04:00",
     "posicao": 10
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pudim-de-maracuja",
+    "quando": "2026-12-31T20:30:38.101561-04:00",
+    "posicao": 11
   }
 ]
