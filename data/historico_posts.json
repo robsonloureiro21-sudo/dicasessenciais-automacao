@@ -4585,5 +4585,12 @@
     "id": "bolo-de-coco-gelado",
     "quando": "2027-01-01T15:15:25.769590-04:00",
     "posicao": 7
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-chocolate",
+    "quando": "2027-01-01T16:30:31.762600-04:00",
+    "posicao": 8
   }
 ]
