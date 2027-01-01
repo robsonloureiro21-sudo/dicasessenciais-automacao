@@ -4549,5 +4549,13 @@
     "id": "escondidinho-de-costela",
     "quando": "2027-01-01T10:00:30.289721-04:00",
     "posicao": 3
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "canja-de-galinha",
+    "quando": "2027-01-01T10:51:36.773752-04:00",
+    "id_push": 11271,
+    "title": "Canja de Galinha Reforçada"
   }
 ]
