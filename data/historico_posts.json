@@ -4520,5 +4520,12 @@
     "tipo": "bom_dia",
     "id": "🌻 Bom dia, gente linda! Hoje é dia de cozinhar com carinho. ",
     "quando": "2027-01-01T06:45:24.181958-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-leite-condensado",
+    "quando": "2027-01-01T07:15:26.611258-04:00",
+    "posicao": 1
   }
 ]
