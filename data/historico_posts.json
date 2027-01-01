@@ -4592,5 +4592,12 @@
     "id": "bolo-de-chocolate",
     "quando": "2027-01-01T16:30:31.762600-04:00",
     "posicao": 8
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "torta-basca",
+    "quando": "2027-01-01T18:00:31.451792-04:00",
+    "posicao": 9
   }
 ]
