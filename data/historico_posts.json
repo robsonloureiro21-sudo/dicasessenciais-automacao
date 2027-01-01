@@ -4542,5 +4542,12 @@
     "quando": "2027-01-01T09:20:36.463239-04:00",
     "imagem": "pave napolitano.png",
     "modo": "assistente"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "escondidinho-de-costela",
+    "quando": "2027-01-01T10:00:30.289721-04:00",
+    "posicao": 3
   }
 ]
