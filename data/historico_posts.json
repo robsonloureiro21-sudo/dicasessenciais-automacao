@@ -4641,5 +4641,12 @@
     "id": "pudim-de-leite-condensado",
     "quando": "2027-01-02T07:15:29.552004-04:00",
     "posicao": 1
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-mandioca",
+    "quando": "2027-01-02T08:45:31.613977-04:00",
+    "posicao": 2
   }
 ]
