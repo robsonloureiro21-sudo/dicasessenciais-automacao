@@ -4613,5 +4613,12 @@
     "id": "massa-de-pastel",
     "quando": "2027-01-01T20:30:29.897835-04:00",
     "posicao": 11
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pave-natalino-cremoso",
+    "quando": "2027-01-01T21:45:22.935795-04:00",
+    "posicao": 12
   }
 ]
