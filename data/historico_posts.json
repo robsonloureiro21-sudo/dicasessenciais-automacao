@@ -4700,5 +4700,12 @@
     "quando": "2027-01-02T14:59:43.287443-04:00",
     "imagem": "bolo leite condensado.png",
     "modo": "assistente"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "farofa-de-banana-da-terra",
+    "quando": "2027-01-02T15:15:29.033015-04:00",
+    "posicao": 7
   }
 ]
