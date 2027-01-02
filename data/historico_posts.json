@@ -4634,5 +4634,12 @@
     "tipo": "bom_dia",
     "id": "☀️ Bom dia! Se cozinhar é um ato de amor, quem vocês estão a",
     "quando": "2027-01-02T06:45:28.314946-04:00"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pudim-de-leite-condensado",
+    "quando": "2027-01-02T07:15:29.552004-04:00",
+    "posicao": 1
   }
 ]
