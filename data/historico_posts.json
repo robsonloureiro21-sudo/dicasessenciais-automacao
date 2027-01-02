@@ -4664,5 +4664,12 @@
     "quando": "2027-01-02T09:29:53.948548-04:00",
     "id_push": 11420,
     "title": "Quando passo esse Creme Contra Manchas e Rugas…"
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "pera-com-gorgonzola",
+    "quando": "2027-01-02T10:00:33.910196-04:00",
+    "posicao": 3
   }
 ]
