@@ -4656,5 +4656,13 @@
     "quando": "2027-01-02T09:20:29.081777-04:00",
     "imagem": "cuca royal 02.png",
     "modo": "assistente"
+  },
+  {
+    "canal": "push_sendwebpush",
+    "tipo": "receita",
+    "id": "manchas-e-rugas",
+    "quando": "2027-01-02T09:29:53.948548-04:00",
+    "id_push": 11420,
+    "title": "Quando passo esse Creme Contra Manchas e Rugas…"
   }
 ]
