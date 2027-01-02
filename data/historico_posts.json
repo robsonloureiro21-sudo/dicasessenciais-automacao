@@ -4692,5 +4692,13 @@
     "id": "kibe-de-forno-recheado",
     "quando": "2027-01-02T14:00:43.249147-04:00",
     "posicao": 6
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "bolo-de-leite-condensado",
+    "quando": "2027-01-02T14:59:43.287443-04:00",
+    "imagem": "bolo leite condensado.png",
+    "modo": "assistente"
   }
 ]
