@@ -4678,5 +4678,12 @@
     "id": "bolo-olho-de-sogra",
     "quando": "2027-01-02T11:15:28.248024-04:00",
     "posicao": 4
+  },
+  {
+    "canal": "telegram",
+    "tipo": "receita",
+    "id": "bolo-de-semola",
+    "quando": "2027-01-02T12:45:24.766365-04:00",
+    "posicao": 5
   }
 ]
