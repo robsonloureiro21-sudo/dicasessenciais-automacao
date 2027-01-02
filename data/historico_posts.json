@@ -4648,5 +4648,13 @@
     "id": "bolo-de-mandioca",
     "quando": "2027-01-02T08:45:31.613977-04:00",
     "posicao": 2
+  },
+  {
+    "canal": "facebook_page",
+    "tipo": "receita",
+    "id": "cuca-royal",
+    "quando": "2027-01-02T09:20:29.081777-04:00",
+    "imagem": "cuca royal 02.png",
+    "modo": "assistente"
   }
 ]
